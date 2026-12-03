@@ -46,3 +46,6 @@ pnpm-debug.log*
 *.swp
 .DS_Store
 Thumbs.db
+
+# Local story drafts (reviewed before they become GitHub issues)
+user-stories/
