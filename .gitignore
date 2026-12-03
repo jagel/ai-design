@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+out-tsc/
+storybook-static/
+*.tsbuildinfo
+*.tgz
+
+# Framework and tool caches
+.angular/
+.vite/
+.cache/
+.turbo/
+.nx/
+.eslintcache
+.stylelintcache
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Local AI tooling
+.aider*
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

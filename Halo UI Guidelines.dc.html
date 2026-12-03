@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="9ea339d3-7239-46ae-a1d1-f2927231ff2b"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+<style>
+:root,[data-theme="dark"]{--bg:#0E0B14;--surface:#16121F;--surface-2:#1F1A2B;--surface-3:#2A2338;--border:#2B2439;--border-strong:#43395A;--text:#EEEAF5;--muted:#A49CB5;--subtle:#7D7592;--primary:#7C4DFF;--on-primary:#FFFFFF;--primary-soft:rgba(124,77,255,.2);--primary-text:#B9A0FF;--secondary:#F472B6;--on-secondary:#2A0A1B;--secondary-soft:rgba(244,114,182,.16);--secondary-text:#F9A8D4;--warning:#F5B83D;--on-warning:#2A1C00;--warning-soft:rgba(245,184,61,.16);--warning-text:#FACC6B;--error:#F87171;--on-error:#2B0909;--error-soft:rgba(248,113,113,.16);--error-text:#FCA5A5;--focus:#38BDF8;--on-focus:#03263A;--focus-soft:rgba(56,189,248,.2);--focus-text:#7DD3FC;--shadow:0 16px 40px rgba(0,0,0,.55);--scrim:rgba(6,4,12,.6)}
+[data-theme="light"]{--bg:#FAF9FD;--surface:#FFFFFF;--surface-2:#F4F1FA;--surface-3:#EAE4F6;--border:#E6E1F0;--border-strong:#CEC6DE;--text:#1A1523;--muted:#625B70;--subtle:#8B8499;--primary:#6D3FE0;--on-primary:#FFFFFF;--primary-soft:#EFE8FF;--primary-text:#5A2DCB;--secondary:#BE185D;--on-secondary:#FFFFFF;--secondary-soft:#FCE7F1;--secondary-text:#9D174D;--warning:#B45309;--on-warning:#FFFFFF;--warning-soft:#FEF3C7;--warning-text:#92400E;--error:#DC2626;--on-error:#FFFFFF;--error-soft:#FEE2E2;--error-text:#B91C1C;--focus:#0284C7;--on-focus:#FFFFFF;--focus-soft:#E0F2FE;--focus-text:#0369A1;--shadow:0 16px 40px rgba(45,20,90,.14);--scrim:rgba(26,21,35,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s}
+a{color:var(--primary-text);text-decoration:none}
+a:hover{color:var(--text)}
+::selection{background:var(--primary-soft)}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh">
+<aside style="flex:0 0 232px;position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--border);padding:28px 16px;display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;align-items:center;gap:10px;padding:0 10px">
+    <span style="width:24px;height:24px;border-radius:7px;background:var(--primary)"></span>
+    <span style="font-weight:600;font-size:15px">Halo UI</span>
+    <span style="font:500 11px 'Geist Mono',monospace;color:var(--subtle)">v1.0</span>
+  </div>
+  <nav style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="padding:0 10px 6px;font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">FOUNDATIONS</span>
+      <a href="#colors" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">Colors</a>
+      <a href="#type" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">Type &amp; shape</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="padding:0 10px 6px;font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COMPONENTS</span>
+      <a href="#button" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">Button</a>
+      <a href="#iconbutton" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">IconButton</a>
+      <a href="#textline" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">Textline</a>
+      <a href="#dropdown" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">Dropdown</a>
+      <a href="#navbar" style="padding:7px 10px;border-radius:8px;font-size:14px;color:var(--muted)" style-hover="background:var(--surface-2);color:var(--text)">NavBar</a>
+    </div>
+  </nav>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:0 10px">
+    <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">THEME</span>
+    <div style="display:flex;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)">
+      <button type="button" onClick="{{ setDark }}" style="flex:1;height:30px;border:0;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ seg.dark.bg }};color:{{ seg.dark.color }};box-shadow:{{ seg.dark.shadow }}">Dark</button>
+      <button type="button" onClick="{{ setLight }}" style="flex:1;height:30px;border:0;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ seg.light.bg }};color:{{ seg.light.color }};box-shadow:{{ seg.light.shadow }}">Light</button>
+    </div>
+  </div>
+</aside>
+
+<main style="flex:1 1 0;min-width:0;padding:64px clamp(20px,5vw,64px) 140px">
+<div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:104px">
+
+<section style="display:flex;flex-direction:column;gap:16px">
+  <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--primary-text)">HALO UI · GUIDELINES</span>
+  <h1 style="margin:0;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.03em">One interface language for every Halo product.</h1>
+  <p style="margin:0;max-width:620px;font-size:16px;line-height:1.6;color:var(--muted);text-wrap:pretty">Each component lists its preview, usage, API and implementation rules. Developers and AI agents should build pages only from these components and tokens.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">
+    <code style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font:13px 'Geist Mono',monospace;color:var(--text)">npm i @halo/ui @mdi/font</code>
+    <code style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font:13px 'Geist Mono',monospace;color:var(--muted)">&lt;html data-theme="dark | light"&gt;</code>
+  </div>
+</section>
+
+<section id="colors" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">FOUNDATIONS · 01</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Colors</h2>
+    <p style="margin:0;max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty">Five palette roles, each defined for dark and light. Dark theme leans on saturated purple; light theme keeps purple as the highlight over pale lavender surfaces. Every role ships four tokens: base, on-color, soft and text.</p>
+  </header>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:12px">
+    <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5">
+      <div style="border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface)">
+        <div style="height:96px;background:{{ r.swatch }};color:{{ r.on }};padding:14px;display:flex;align-items:flex-end;justify-content:space-between;font-weight:600">
+          <span style="font-size:22px">Aa</span>
+          <span style="font:500 11px 'Geist Mono',monospace">{{ r.token }}</span>
+        </div>
+        <div style="height:28px;background:{{ r.soft }};color:{{ r.text }};display:flex;align-items:center;padding:0 14px;font:500 11px 'Geist Mono',monospace">{{ r.token }}-soft</div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-weight:600;font-size:14px">{{ r.name }}</span>
+          <span style="font-size:12.5px;line-height:1.5;color:var(--muted)">{{ r.use }}</span>
+          <div style="display:flex;flex-direction:column;gap:2px;font:12px 'Geist Mono',monospace;color:var(--subtle)">
+            <span>dark  {{ r.dark }}</span>
+            <span>light {{ r.light }}</span>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px">
+    <sc-for list="{{ neutrals }}" as="n" hint-placeholder-count="6">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:12px">
+        <span style="width:28px;height:28px;border-radius:8px;flex:none;background:{{ n.v }};border:1px solid var(--border-strong)"></span>
+        <span style="font:12px 'Geist Mono',monospace;color:var(--muted)">{{ n.token }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="type" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">FOUNDATIONS · 02</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Type &amp; shape</h2>
+  </header>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <div style="border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:28px;font-weight:600;letter-spacing:-.02em">Heading</span><span style="font:12px 'Geist Mono',monospace;color:var(--subtle)">600 · 28/1.2</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:17px;font-weight:600">Title</span><span style="font:12px 'Geist Mono',monospace;color:var(--subtle)">600 · 17/1.3</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:15px">Body text</span><span style="font:12px 'Geist Mono',monospace;color:var(--subtle)">400 · 15/1.6</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-size:13px;color:var(--muted)">Caption, helper</span><span style="font:12px 'Geist Mono',monospace;color:var(--subtle)">400 · 13/1.5</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:13px 'Geist Mono',monospace">code.mono</span><span style="font:12px 'Geist Mono',monospace;color:var(--subtle)">Geist Mono · 13</span></div>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:24px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:flex-end;gap:14px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:48px;height:48px;border-radius:8px;background:var(--primary-soft);border:1px solid var(--primary)"></span><span style="font:11px 'Geist Mono',monospace;color:var(--subtle)">8</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:48px;height:48px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary)"></span><span style="font:11px 'Geist Mono',monospace;color:var(--subtle)">12</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:48px;height:48px;border-radius:16px;background:var(--primary-soft);border:1px solid var(--primary)"></span><span style="font:11px 'Geist Mono',monospace;color:var(--subtle)">16</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:72px;height:48px;border-radius:999px;background:var(--primary-soft);border:1px solid var(--primary)"></span><span style="font:11px 'Geist Mono',monospace;color:var(--subtle)">full</span></div>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:1.6;color:var(--muted)">Radius 8: menu items · 12: fields, code, tables · 16: cards, popovers · full: buttons, chips. Control heights: 32 / 40 / 48 (sm / md / lg), fields 56. Spacing scale: 4, 8, 12, 16, 24, 32, 48.</p>
+    </div>
+  </div>
+</section>
+
+<section id="button" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COMPONENT · 01</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Button</h2>
+    <p style="margin:0;max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty">Triggers an action. Fully rounded, three sizes, medium by default. On focus the button shows a ring in the Focus color. Tab through the preview to see it.</p>
+  </header>
+  <div style="border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:28px;display:flex;flex-direction:column;gap:26px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">SIZE</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;font-size:13px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--primary);color:var(--on-primary)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Small</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--primary);color:var(--on-primary)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Medium</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;font-size:16px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--primary);color:var(--on-primary)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Big</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COLOR</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--primary);color:var(--on-primary)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Primary</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--secondary);color:var(--on-secondary)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Secondary</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--warning);color:var(--on-warning)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Warning</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--error);color:var(--on-error)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Error</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">VARIANT &amp; STATE</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,filter .15s;background:var(--primary);color:var(--on-primary)" style-hover="filter:brightness(1.1)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi mdi-plus" style="font-size:18px;margin-left:-4px"></i>Solid</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid var(--primary);font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,background-color .15s;background:transparent;color:var(--primary-text)" style-hover="background:var(--primary-soft)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Outline</button>
+        <button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:box-shadow .15s,background-color .15s;background:transparent;color:var(--primary-text)" style-hover="background:var(--primary-soft)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)">Ghost<i class="mdi mdi-arrow-right" style="font-size:18px;margin-right:-4px"></i></button>
+        <button type="button" disabled="{{ true }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;font-size:14px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-weight:500;cursor:not-allowed;outline:none;background:var(--primary);color:var(--on-primary);opacity:.4">Disabled</button>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px">
+    <div style="border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow:hidden;min-width:0">
+      <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">USAGE</div>
+      <pre style="margin:0;padding:16px;overflow-x:auto;font:12.5px/1.7 'Geist Mono',monospace;color:var(--text)">{{ docs.button.code }}</pre>
+    </div>
+    <sc-if value="{{ showGuidelines }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">RULES</div>
+        <ul style="margin:0;padding:14px 16px 14px 34px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55;color:var(--muted)">
+          <sc-for list="{{ docs.button.rules }}" as="g" hint-placeholder-count="4"><li>{{ g }}</li></sc-for>
+        </ul>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow-x:auto">
+    <div style="min-width:720px">
+      <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:10px 16px;background:var(--surface-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)"><span>PROP</span><span>TYPE</span><span>DEFAULT</span><span>DESCRIPTION</span></div>
+      <sc-for list="{{ docs.button.props }}" as="p" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:11px 16px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.5;align-items:baseline">
+          <span style="font:500 13px 'Geist Mono',monospace;color:var(--primary-text)">{{ p.name }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted);word-break:break-word">{{ p.type }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted)">{{ p.def }}</span>
+          <span style="color:var(--muted)">{{ p.desc }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="iconbutton" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COMPONENT · 02</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">IconButton</h2>
+    <p style="margin:0;max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty">A circular button holding a single MDI icon. The tooltip text describes the action on hover and focus, and is used as the accessible label.</p>
+  </header>
+  <div style="border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:44px 28px 28px;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">VARIANT · COLOR</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+        <sc-for list="{{ ibVariants }}" as="b" hint-placeholder-count="6">
+          <span style="position:relative;display:inline-flex">
+            <button type="button" aria-label="{{ b.tip }}" onMouseEnter="{{ b.onEnter }}" onMouseLeave="{{ b.onLeave }}" onFocus="{{ b.onEnter }}" onBlur="{{ b.onLeave }}" style="width:{{ b.dim }};height:{{ b.dim }};font-size:{{ b.icon }};display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;background:{{ b.bg }};color:{{ b.fg }};transition:box-shadow .15s,filter .15s" style-hover="filter:brightness(1.15)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi {{ b.mdi }}"></i></button>
+            <span role="tooltip" style="position:absolute;bottom:calc(100% + 8px);left:50%;padding:5px 9px;border-radius:6px;background:var(--text);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:{{ b.tipOpacity }};transform:{{ b.tipTransform }};transition:opacity .15s,transform .15s">{{ b.tip }}</span>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">SIZE</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+        <sc-for list="{{ ibSizes }}" as="b" hint-placeholder-count="3">
+          <span style="position:relative;display:inline-flex">
+            <button type="button" aria-label="{{ b.tip }}" onMouseEnter="{{ b.onEnter }}" onMouseLeave="{{ b.onLeave }}" onFocus="{{ b.onEnter }}" onBlur="{{ b.onLeave }}" style="width:{{ b.dim }};height:{{ b.dim }};font-size:{{ b.icon }};display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;background:{{ b.bg }};color:{{ b.fg }};transition:box-shadow .15s,filter .15s" style-hover="filter:brightness(1.15)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi {{ b.mdi }}"></i></button>
+            <span role="tooltip" style="position:absolute;bottom:calc(100% + 8px);left:50%;padding:5px 9px;border-radius:6px;background:var(--text);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:{{ b.tipOpacity }};transform:{{ b.tipTransform }};transition:opacity .15s,transform .15s">{{ b.tip }}</span>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px">
+    <div style="border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow:hidden;min-width:0">
+      <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">USAGE</div>
+      <pre style="margin:0;padding:16px;overflow-x:auto;font:12.5px/1.7 'Geist Mono',monospace;color:var(--text)">{{ docs.iconbutton.code }}</pre>
+    </div>
+    <sc-if value="{{ showGuidelines }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">RULES</div>
+        <ul style="margin:0;padding:14px 16px 14px 34px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55;color:var(--muted)">
+          <sc-for list="{{ docs.iconbutton.rules }}" as="g" hint-placeholder-count="4"><li>{{ g }}</li></sc-for>
+        </ul>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow-x:auto">
+    <div style="min-width:720px">
+      <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:10px 16px;background:var(--surface-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)"><span>PROP</span><span>TYPE</span><span>DEFAULT</span><span>DESCRIPTION</span></div>
+      <sc-for list="{{ docs.iconbutton.props }}" as="p" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:11px 16px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.5;align-items:baseline">
+          <span style="font:500 13px 'Geist Mono',monospace;color:var(--primary-text)">{{ p.name }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted);word-break:break-word">{{ p.type }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted)">{{ p.def }}</span>
+          <span style="color:var(--muted)">{{ p.desc }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="textline" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COMPONENT · 03</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Textline</h2>
+    <p style="margin:0;max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty">Single-line text input. The label sits centered in the field and moves to the top when the field is focused or has a value. With hasErrors the border, label and helper switch to the Error palette.</p>
+  </header>
+  <div style="border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 16px">
+    <sc-for list="{{ fields }}" as="f" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0;opacity:{{ f.opacity }}">
+        <div style="position:relative;height:56px;border-radius:12px;background:var(--bg);border:1px solid {{ f.border }};box-shadow:{{ f.ring }};transition:border-color .2s ease,box-shadow .2s ease">
+          <label for="{{ f.inputId }}" style="position:absolute;left:16px;top:0;line-height:20px;font-size:15px;white-space:nowrap;pointer-events:none;transform-origin:left top;color:{{ f.labelColor }};transform:{{ f.labelTransform }};transition:transform .22s cubic-bezier(.2,0,0,1),color .2s ease">{{ f.label }}</label>
+          <input id="{{ f.inputId }}" type="{{ f.type }}" value="{{ f.value }}" disabled="{{ f.disabled }}" onChange="{{ f.onChange }}" onFocus="{{ f.onFocus }}" onBlur="{{ f.onBlur }}" style="width:100%;height:100%;border:0;background:transparent;outline:none;padding:22px 44px 6px 16px;font-family:inherit;font-size:15px;line-height:22px;color:var(--text);border-radius:12px;cursor:{{ f.cursor }}">
+          <sc-if value="{{ f.hasErrors }}" hint-placeholder-val="{{ false }}"><i class="mdi mdi-alert-circle-outline" style="position:absolute;right:14px;top:16px;font-size:20px;line-height:22px;color:var(--error-text)"></i></sc-if>
+        </div>
+        <sc-if value="{{ f.helper }}" hint-placeholder-val="{{ false }}"><span style="padding-left:16px;font-size:12.5px;line-height:1.4;color:{{ f.helperColor }}">{{ f.helper }}</span></sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px">
+    <div style="border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow:hidden;min-width:0">
+      <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">USAGE</div>
+      <pre style="margin:0;padding:16px;overflow-x:auto;font:12.5px/1.7 'Geist Mono',monospace;color:var(--text)">{{ docs.textline.code }}</pre>
+    </div>
+    <sc-if value="{{ showGuidelines }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">RULES</div>
+        <ul style="margin:0;padding:14px 16px 14px 34px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55;color:var(--muted)">
+          <sc-for list="{{ docs.textline.rules }}" as="g" hint-placeholder-count="4"><li>{{ g }}</li></sc-for>
+        </ul>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow-x:auto">
+    <div style="min-width:720px">
+      <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:10px 16px;background:var(--surface-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)"><span>PROP</span><span>TYPE</span><span>DEFAULT</span><span>DESCRIPTION</span></div>
+      <sc-for list="{{ docs.textline.props }}" as="p" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:11px 16px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.5;align-items:baseline">
+          <span style="font:500 13px 'Geist Mono',monospace;color:var(--primary-text)">{{ p.name }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted);word-break:break-word">{{ p.type }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted)">{{ p.def }}</span>
+          <span style="color:var(--muted)">{{ p.desc }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="dropdown" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COMPONENT · 04</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">Dropdown</h2>
+    <p style="margin:0;max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty">Selects one or many values from a list. Options are data, so the list can change at runtime, and each option can carry an icon, a palette color and a description. Shares the floating label and error behavior of Textline.</p>
+  </header>
+  <div style="border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:28px 28px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 16px">
+    <sc-for list="{{ dds }}" as="d" hint-placeholder-count="4">
+      <div data-pop="dd" style="position:relative;display:flex;flex-direction:column;gap:6px;min-width:0">
+        <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle);padding-bottom:4px">{{ d.caption }}</span>
+        <button type="button" onClick="{{ d.onToggle }}" aria-expanded="{{ d.open }}" style="position:relative;width:100%;min-height:56px;text-align:left;border-radius:12px;background:var(--bg);border:1px solid {{ d.border }};box-shadow:{{ d.ring }};padding:22px 44px 7px 16px;font-family:inherit;color:var(--text);cursor:pointer;outline:none;transition:border-color .2s ease,box-shadow .2s ease">
+          <span style="position:absolute;left:16px;top:0;line-height:20px;font-size:15px;white-space:nowrap;pointer-events:none;transform-origin:left top;color:{{ d.labelColor }};transform:{{ d.labelTransform }};transition:transform .22s cubic-bezier(.2,0,0,1),color .2s ease">{{ d.label }}</span>
+          <sc-if value="{{ d.showSingle }}" hint-placeholder-val="{{ false }}">
+            <span style="display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px;min-height:22px;color:{{ d.valueColor }}">
+              <sc-if value="{{ d.displayIcon }}" hint-placeholder-val="{{ false }}"><i class="mdi {{ d.displayIcon }}" style="font-size:18px;color:{{ d.displayIconColor }}"></i></sc-if>
+              {{ d.displayText }}
+            </span>
+          </sc-if>
+          <sc-if value="{{ d.showChips }}" hint-placeholder-val="{{ false }}">
+            <span style="display:flex;flex-wrap:wrap;gap:6px;padding:2px 0">
+              <sc-for list="{{ d.chips }}" as="c" hint-placeholder-count="2">
+                <span style="display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 4px 0 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-text);font-size:12.5px;font-weight:500">{{ c.label }}<span role="button" aria-label="Remove" onClick="{{ c.onRemove }}" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;font-size:13px" style-hover="background:var(--primary)"><i class="mdi mdi-close"></i></span></span>
+              </sc-for>
+            </span>
+          </sc-if>
+          <i class="mdi mdi-chevron-down" style="position:absolute;right:14px;top:16px;font-size:22px;line-height:22px;color:var(--muted);transform:{{ d.chevron }};transition:transform .2s ease"></i>
+        </button>
+        <sc-if value="{{ d.helper }}" hint-placeholder-val="{{ false }}"><span style="padding-left:16px;font-size:12.5px;line-height:1.4;color:{{ d.helperColor }}">{{ d.helper }}</span></sc-if>
+        <sc-if value="{{ d.open }}" hint-placeholder-val="{{ false }}">
+          <div role="listbox" style="position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;padding:6px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto">
+            <sc-for list="{{ d.options }}" as="o" hint-placeholder-count="4">
+              <div role="option" aria-selected="{{ o.selected }}" onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:8px;cursor:pointer;background:{{ o.bg }}" style-hover="background:var(--surface-2)">
+                <sc-if value="{{ o.multiple }}" hint-placeholder-val="{{ false }}"><i class="mdi {{ o.checkIcon }}" style="font-size:20px;color:{{ o.checkColor }}"></i></sc-if>
+                <sc-if value="{{ o.icon }}" hint-placeholder-val="{{ false }}"><i class="mdi {{ o.icon }}" style="font-size:19px;color:{{ o.iconColor }}"></i></sc-if>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+                  <span style="font-size:14px;line-height:1.4">{{ o.label }}</span>
+                  <sc-if value="{{ o.desc }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:var(--muted)">{{ o.desc }}</span></sc-if>
+                </span>
+                <sc-if value="{{ o.showCheck }}" hint-placeholder-val="{{ false }}"><i class="mdi mdi-check" style="font-size:18px;color:var(--primary-text)"></i></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px">
+    <div style="border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow:hidden;min-width:0">
+      <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">USAGE</div>
+      <pre style="margin:0;padding:16px;overflow-x:auto;font:12.5px/1.7 'Geist Mono',monospace;color:var(--text)">{{ docs.dropdown.code }}</pre>
+    </div>
+    <sc-if value="{{ showGuidelines }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">RULES</div>
+        <ul style="margin:0;padding:14px 16px 14px 34px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55;color:var(--muted)">
+          <sc-for list="{{ docs.dropdown.rules }}" as="g" hint-placeholder-count="4"><li>{{ g }}</li></sc-for>
+        </ul>
+      </div>
+    </sc-if>
+  </div>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow-x:auto">
+    <div style="min-width:720px">
+      <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:10px 16px;background:var(--surface-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)"><span>PROP</span><span>TYPE</span><span>DEFAULT</span><span>DESCRIPTION</span></div>
+      <sc-for list="{{ docs.dropdown.props }}" as="p" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:11px 16px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.5;align-items:baseline">
+          <span style="font:500 13px 'Geist Mono',monospace;color:var(--primary-text)">{{ p.name }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted);word-break:break-word">{{ p.type }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted)">{{ p.def }}</span>
+          <span style="color:var(--muted)">{{ p.desc }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="navbar" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:40px">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span style="font:500 12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">COMPONENT · 05</span>
+    <h2 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em">NavBar</h2>
+    <p style="margin:0;max-width:620px;font-size:15px;line-height:1.6;color:var(--muted);text-wrap:pretty">Top-level navigation, responsive at 768px. Wide screens show branding on the left and alerts, profile and settings on the right. Small screens collapse to a burger menu that opens a left drawer. Settings here change the theme and language of this page.</p>
+  </header>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">WIDE · ≥ 768PX</span>
+    <div style="border:1px solid var(--border);border-radius:16px;background:var(--bg);min-height:440px">
+      <header style="height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px 0 20px;background:var(--surface);border-bottom:1px solid var(--border);border-radius:16px 16px 0 0">
+        <a href="#navbar" style="display:flex;align-items:center;gap:12px;color:var(--text)">
+          <span title="Logo slot" style="width:32px;height:32px;border-radius:9px;border:1px solid var(--border-strong);background:repeating-linear-gradient(45deg,var(--surface-3) 0 4px,var(--surface-2) 4px 8px)"></span>
+          <span style="font-size:17px;font-weight:600;letter-spacing:-.01em">Halo</span>
+        </a>
+        <div data-pop="nav" style="position:relative;display:flex;align-items:center;gap:4px">
+          <span style="position:relative;display:inline-flex">
+            <button type="button" aria-label="{{ t.alerts }}" onClick="{{ toggleAlerts }}" onMouseEnter="{{ navTip.alerts.onEnter }}" onMouseLeave="{{ navTip.alerts.onLeave }}" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;font-size:22px;background:{{ navBtn.alerts }};color:var(--text);transition:background-color .15s,box-shadow .15s" style-hover="background:var(--surface-2)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi mdi-bell-outline"></i></button>
+            <sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--error);color:var(--on-error);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 0 0 2px var(--surface)">{{ unread }}</span></sc-if>
+            <span role="tooltip" style="position:absolute;top:calc(100% + 8px);left:50%;padding:5px 9px;border-radius:6px;background:var(--text);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;z-index:5;opacity:{{ navTip.alerts.opacity }};transform:{{ navTip.alerts.transform }};transition:opacity .15s,transform .15s">{{ t.alerts }}</span>
+          </span>
+          <span style="position:relative;display:inline-flex">
+            <button type="button" aria-label="{{ t.account }}" onClick="{{ toggleProfile }}" onMouseEnter="{{ navTip.profile.onEnter }}" onMouseLeave="{{ navTip.profile.onLeave }}" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;font-size:22px;background:{{ navBtn.profile }};color:var(--text);transition:background-color .15s,box-shadow .15s" style-hover="background:var(--surface-2)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi mdi-account-circle-outline"></i></button>
+            <span role="tooltip" style="position:absolute;top:calc(100% + 8px);left:50%;padding:5px 9px;border-radius:6px;background:var(--text);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;z-index:5;opacity:{{ navTip.profile.opacity }};transform:{{ navTip.profile.transform }};transition:opacity .15s,transform .15s">{{ t.account }}</span>
+          </span>
+          <span style="position:relative;display:inline-flex">
+            <button type="button" aria-label="{{ t.settings }}" onClick="{{ toggleSettings }}" onMouseEnter="{{ navTip.settings.onEnter }}" onMouseLeave="{{ navTip.settings.onLeave }}" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;font-size:22px;background:{{ navBtn.settings }};color:var(--text);transition:background-color .15s,box-shadow .15s" style-hover="background:var(--surface-2)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi mdi-cog-outline"></i></button>
+            <span role="tooltip" style="position:absolute;top:calc(100% + 8px);right:0;padding:5px 9px;border-radius:6px;background:var(--text);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;z-index:5;opacity:{{ navTip.settings.opacity }};transition:opacity .15s">{{ t.settings }}</span>
+          </span>
+
+          <sc-if value="{{ popAlerts }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 10px);right:0;width:340px;z-index:20;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden">
+              <div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border)">
+                <span style="font-weight:600;font-size:15px">{{ t.alerts }}</span>
+                <sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span style="height:20px;padding:0 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-text);font-size:11.5px;font-weight:500;display:inline-flex;align-items:center">{{ newLabel }}</span></sc-if>
+                <button type="button" onClick="{{ markRead }}" style="margin-left:auto;border:0;background:transparent;font-family:inherit;font-size:12.5px;color:var(--primary-text);cursor:pointer;padding:4px 6px;border-radius:6px" style-hover="background:var(--primary-soft)">{{ t.markRead }}</button>
+              </div>
+              <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;padding:12px 16px;cursor:pointer;border-top:1px solid var(--border)" style-hover="background:var(--surface-2)">
+                  <span style="width:32px;height:32px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:17px;background:{{ a.soft }};color:{{ a.color }}"><i class="mdi {{ a.icon }}"></i></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                    <span style="display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500">{{ a.title }}<span style="font-size:12px;font-weight:400;color:var(--subtle)">{{ a.time }}</span></span>
+                    <span style="font-size:13px;line-height:1.45;color:var(--muted)">{{ a.desc }}</span>
+                  </span>
+                  <span style="width:8px;height:8px;margin-top:6px;flex:none;border-radius:999px;background:{{ a.dot }}"></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ popProfile }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 10px);right:0;width:240px;z-index:20;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);padding:6px">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 10px 12px">
+                <span style="width:36px;height:36px;border-radius:999px;background:var(--primary-soft);color:var(--primary-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AL</span>
+                <span style="display:flex;flex-direction:column;gap:1px;min-width:0"><span style="font-size:14px;font-weight:500">Ada Lovelace</span><span style="font-size:12.5px;color:var(--muted)">ada@halo.dev</span></span>
+              </div>
+              <div style="height:1px;background:var(--border);margin:0 4px 6px"></div>
+              <a href="#navbar" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--text)" style-hover="background:var(--surface-2);color:var(--text)"><i class="mdi mdi-account-outline" style="font-size:18px;color:var(--muted)"></i>{{ t.myProfile }}</a>
+              <a href="#navbar" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--error-text)" style-hover="background:var(--error-soft);color:var(--error-text)"><i class="mdi mdi-logout" style="font-size:18px"></i>{{ t.logout }}</a>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ popSettings }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 10px);right:0;width:280px;z-index:20;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:16px">
+              <span style="font-weight:600;font-size:15px">{{ t.settings }}</span>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:12.5px;color:var(--muted)">{{ t.theme }}</span>
+                <div style="display:flex;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)">
+                  <button type="button" onClick="{{ setLight }}" style="flex:1;height:32px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ seg.light.bg }};color:{{ seg.light.color }};box-shadow:{{ seg.light.shadow }}"><i class="mdi mdi-white-balance-sunny" style="font-size:16px"></i>{{ t.light }}</button>
+                  <button type="button" onClick="{{ setDark }}" style="flex:1;height:32px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ seg.dark.bg }};color:{{ seg.dark.color }};box-shadow:{{ seg.dark.shadow }}"><i class="mdi mdi-weather-night" style="font-size:16px"></i>{{ t.dark }}</button>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:12.5px;color:var(--muted);padding-bottom:4px">{{ t.language }}</span>
+                <sc-for list="{{ langOpts }}" as="l" hint-placeholder-count="2">
+                  <button type="button" onClick="{{ l.onClick }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:{{ l.bg }};font-family:inherit;font-size:14px;color:var(--text);cursor:pointer;text-align:left" style-hover="background:var(--surface-2)"><i class="mdi {{ l.icon }}" style="font-size:18px;color:{{ l.iconColor }}"></i>{{ l.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </header>
+      <div style="padding:28px 20px;display:flex;flex-direction:column;gap:12px">
+        <div style="height:14px;width:180px;border-radius:999px;background:var(--surface-2)"></div>
+        <div style="height:10px;width:320px;max-width:100%;border-radius:999px;background:var(--surface-2)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">MOBILE · &lt; 768PX</span>
+      <div style="position:relative;width:360px;height:640px;flex:none;overflow:hidden;border-radius:28px;border:1px solid var(--border-strong);background:var(--bg)">
+        <header data-pop="m" style="position:relative;z-index:3;height:56px;display:flex;align-items:center;gap:4px;padding:0 8px;background:var(--surface);border-bottom:1px solid var(--border)">
+          <button type="button" aria-label="Menu" onClick="{{ openDrawer }}" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;font-size:24px;background:transparent;color:var(--text)" style-hover="background:var(--surface-2)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi mdi-menu"></i></button>
+          <span style="font-size:17px;font-weight:600;letter-spacing:-.01em;margin-left:4px">Halo</span>
+          <span style="position:relative;display:inline-flex;margin-left:auto">
+            <button type="button" aria-label="{{ t.alerts }}" onClick="{{ toggleMAlerts }}" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;outline:none;font-size:22px;background:{{ mAlertsBg }};color:var(--text)" style-hover="background:var(--surface-2)" style-focus="box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--focus)"><i class="mdi mdi-bell-outline"></i></button>
+            <sc-if value="{{ unread }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:5px;right:5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--error);color:var(--on-error);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 0 0 2px var(--surface)">{{ unread }}</span></sc-if>
+          </span>
+          <sc-if value="{{ mAlerts }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:calc(100% + 8px);left:8px;right:8px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden">
+              <div style="display:flex;align-items:center;gap:8px;padding:12px 14px">
+                <span style="font-weight:600;font-size:15px">{{ t.alerts }}</span>
+                <button type="button" onClick="{{ markRead }}" style="margin-left:auto;border:0;background:transparent;font-family:inherit;font-size:12.5px;color:var(--primary-text);cursor:pointer;padding:4px 6px;border-radius:6px">{{ t.markRead }}</button>
+              </div>
+              <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--border)">
+                  <span style="width:32px;height:32px;flex:none;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:17px;background:{{ a.soft }};color:{{ a.color }}"><i class="mdi {{ a.icon }}"></i></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                    <span style="display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:500">{{ a.title }}<span style="font-size:12px;font-weight:400;color:var(--subtle)">{{ a.time }}</span></span>
+                    <span style="font-size:13px;line-height:1.45;color:var(--muted)">{{ a.desc }}</span>
+                  </span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </header>
+        <div style="padding:24px 20px;display:flex;flex-direction:column;gap:12px">
+          <div style="height:14px;width:140px;border-radius:999px;background:var(--surface-2)"></div>
+          <div style="height:10px;width:240px;border-radius:999px;background:var(--surface-2)"></div>
+          <div style="height:180px;margin-top:8px;border-radius:16px;border:1px solid var(--border);background:repeating-linear-gradient(45deg,var(--surface) 0 6px,var(--bg) 6px 12px);display:flex;align-items:center;justify-content:center;font:12px 'Geist Mono',monospace;color:var(--subtle)">page content</div>
+        </div>
+        <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;z-index:4;background:var(--scrim);opacity:{{ drawer.scrim }};pointer-events:{{ drawer.events }};transition:opacity .25s ease"></div>
+        <aside style="position:absolute;top:0;bottom:0;left:0;z-index:5;width:288px;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--border);box-shadow:var(--shadow);transform:{{ drawer.x }};transition:transform .3s cubic-bezier(.2,0,0,1)">
+          <div style="height:56px;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;border-bottom:1px solid var(--border)">
+            <span style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border-strong);background:repeating-linear-gradient(45deg,var(--surface-3) 0 4px,var(--surface-2) 4px 8px)"></span>
+            <span style="font-size:16px;font-weight:600">Halo</span>
+            <button type="button" aria-label="Close" onClick="{{ closeDrawer }}" style="margin-left:auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:0;cursor:pointer;font-size:22px;background:transparent;color:var(--muted)" style-hover="background:var(--surface-2)"><i class="mdi mdi-close"></i></button>
+          </div>
+          <nav style="padding:10px 8px;display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
+              <button type="button" onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border:0;border-radius:10px;font-family:inherit;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;background:{{ n.bg }};color:{{ n.color }}" style-hover="background:var(--surface-2)"><i class="mdi {{ n.icon }}" style="font-size:20px"></i>{{ n.label }}</button>
+            </sc-for>
+          </nav>
+          <div style="margin-top:auto;border-top:1px solid var(--border);padding:10px 8px 14px;display:flex;flex-direction:column;gap:6px">
+            <button type="button" onClick="{{ toggleMProfile }}" style="display:flex;align-items:center;gap:10px;padding:8px;border:0;border-radius:10px;background:transparent;font-family:inherit;color:var(--text);cursor:pointer;text-align:left" style-hover="background:var(--surface-2)">
+              <span style="width:36px;height:36px;flex:none;border-radius:999px;background:var(--primary-soft);color:var(--primary-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">AL</span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;font-weight:500">Ada Lovelace</span><span style="font-size:12.5px;color:var(--muted)">ada@halo.dev</span></span>
+              <i class="mdi mdi-chevron-up" style="font-size:20px;color:var(--muted);transform:{{ mChevron }};transition:transform .2s"></i>
+            </button>
+            <sc-if value="{{ mProfile }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:2px;padding:0 0 4px">
+                <a href="#navbar" style="display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;font-size:14px;color:var(--text)" style-hover="background:var(--surface-2);color:var(--text)"><i class="mdi mdi-account-outline" style="font-size:19px;color:var(--muted)"></i>{{ t.myProfile }}</a>
+                <a href="#navbar" style="display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;font-size:14px;color:var(--error-text)" style-hover="background:var(--error-soft);color:var(--error-text)"><i class="mdi mdi-logout" style="font-size:19px"></i>{{ t.logout }}</a>
+              </div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:10px;padding:8px 8px 0">
+              <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)"><i class="mdi mdi-cog-outline" style="font-size:16px"></i>{{ t.settings }}</span>
+              <div style="display:flex;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)">
+                <button type="button" onClick="{{ setLight }}" style="flex:1;height:32px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ seg.light.bg }};color:{{ seg.light.color }};box-shadow:{{ seg.light.shadow }}"><i class="mdi mdi-white-balance-sunny" style="font-size:16px"></i>{{ t.light }}</button>
+                <button type="button" onClick="{{ setDark }}" style="flex:1;height:32px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ seg.dark.bg }};color:{{ seg.dark.color }};box-shadow:{{ seg.dark.shadow }}"><i class="mdi mdi-weather-night" style="font-size:16px"></i>{{ t.dark }}</button>
+              </div>
+              <div style="display:flex;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)">
+                <button type="button" onClick="{{ setEn }}" style="flex:1;height:32px;border:0;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ segLang.en.bg }};color:{{ segLang.en.color }};box-shadow:{{ segLang.en.shadow }}">English</button>
+                <button type="button" onClick="{{ setEs }}" style="flex:1;height:32px;border:0;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:{{ segLang.es.bg }};color:{{ segLang.es.color }};box-shadow:{{ segLang.es.shadow }}">Español</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <sc-if value="{{ showGuidelines }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1 1 280px;min-width:0;margin-top:26px;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">RULES</div>
+        <ul style="margin:0;padding:14px 16px 14px 34px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.55;color:var(--muted)">
+          <sc-for list="{{ docs.navbar.rules }}" as="g" hint-placeholder-count="5"><li>{{ g }}</li></sc-for>
+        </ul>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="border:1px solid var(--border);border-radius:12px;background:var(--surface-2);overflow:hidden;min-width:0">
+    <div style="padding:10px 16px;border-bottom:1px solid var(--border);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)">USAGE</div>
+    <pre style="margin:0;padding:16px;overflow-x:auto;font:12.5px/1.7 'Geist Mono',monospace;color:var(--text)">{{ docs.navbar.code }}</pre>
+  </div>
+  <div style="border:1px solid var(--border);border-radius:12px;overflow-x:auto">
+    <div style="min-width:720px">
+      <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:10px 16px;background:var(--surface-2);font:500 11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--subtle)"><span>PROP</span><span>TYPE</span><span>DEFAULT</span><span>DESCRIPTION</span></div>
+      <sc-for list="{{ docs.navbar.props }}" as="p" hint-placeholder-count="8">
+        <div style="display:grid;grid-template-columns:1fr 1.7fr .8fr 2.3fr;gap:16px;padding:11px 16px;border-top:1px solid var(--border);font-size:13.5px;line-height:1.5;align-items:baseline">
+          <span style="font:500 13px 'Geist Mono',monospace;color:var(--primary-text)">{{ p.name }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted);word-break:break-word">{{ p.type }}</span>
+          <span style="font:12.5px 'Geist Mono',monospace;color:var(--muted)">{{ p.def }}</span>
+          <span style="color:var(--muted)">{{ p.desc }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark' | 'light'&quot;},&quot;showGuidelines&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const P = (rows) => rows.map(([name, type, def, desc]) => ({ name, type, def: def || '—', desc }));
+const SIZE = 'sm' + " | 'md' | 'lg'";
+const DOCS = {
+  button: {
+    code: `import { Button } from '@halo/ui';
+
+<Button>Save changes</Button>
+<Button size="sm" variant="outline">Cancel</Button>
+<Button size="lg" color="error" startIcon="mdi-delete">
+  Delete project
+</Button>`,
+    rules: [
+      'One solid primary button per view, for the main action.',
+      'Pair it with outline or ghost buttons for secondary actions.',
+      'color="error" only for destructive actions; warning for reversible risk.',
+      'Labels: 1–3 words, sentence case, verb first.'
+    ],
+    props: P([
+      ['size', "'sm' | 'md' | 'lg'", "'md'", 'Height 32 / 40 / 48px.'],
+      ['color', "'primary' | 'secondary' | 'warning' | 'error'", "'primary'", 'Palette role used for fill, border and text.'],
+      ['variant', "'solid' | 'outline' | 'ghost'", "'solid'", 'Visual weight.'],
+      ['startIcon', 'string (MDI class)', '', 'Icon before the label, e.g. "mdi-plus".'],
+      ['endIcon', 'string (MDI class)', '', 'Icon after the label.'],
+      ['disabled', 'boolean', 'false', 'Removes interaction, 40% opacity.'],
+      ['fullWidth', 'boolean', 'false', 'Stretches to the container width.'],
+      ['type', "'button' | 'submit' | 'reset'", "'button'", 'Native button type.'],
+      ['onClick', '(e: MouseEvent) => void', '', 'Click handler.']
+    ])
+  },
+  iconbutton: {
+    code: `import { IconButton } from '@halo/ui';
+
+<IconButton icon="mdi-pencil-outline" tooltip="Edit" />
+<IconButton icon="mdi-delete-outline" tooltip="Delete"
+  color="error" variant="soft" />
+<IconButton icon="mdi-bell-outline" tooltip="Alerts"
+  badge={3} tooltipPlacement="bottom" />`,
+    rules: [
+      'tooltip is required; it is also used as aria-label.',
+      'Toolbars use ghost + neutral. Use soft or solid only for emphasis.',
+      'Icons come from MDI: pass the class name, e.g. "mdi-pencil".',
+      'Match the size of adjacent buttons.'
+    ],
+    props: P([
+      ['icon *', 'string (MDI class)', '', 'Icon to render, e.g. "mdi-cog-outline".'],
+      ['tooltip *', 'string', '', 'Text shown on hover and focus. Used as aria-label.'],
+      ['tooltipPlacement', "'top' | 'bottom' | 'left' | 'right'", "'top'", 'Tooltip side.'],
+      ['size', "'sm' | 'md' | 'lg'", "'md'", 'Diameter 32 / 40 / 48px.'],
+      ['color', "'neutral' | 'primary' | 'secondary' | 'warning' | 'error'", "'neutral'", 'Palette role.'],
+      ['variant', "'ghost' | 'soft' | 'solid'", "'ghost'", 'Visual weight.'],
+      ['badge', 'number | boolean', '', 'Count or dot in the top-right corner.'],
+      ['disabled', 'boolean', 'false', 'Removes interaction.'],
+      ['onClick', '(e: MouseEvent) => void', '', 'Click handler.']
+    ])
+  },
+  textline: {
+    code: `import { Textline } from '@halo/ui';
+
+const [email, setEmail] = useState('');
+
+<Textline
+  label="Email"
+  type="email"
+  value={email}
+  onChange={setEmail}
+  hasErrors={submitted && !isEmail(email)}
+  helperText="Enter a valid email address"
+/>`,
+    rules: [
+      'label is required. Do not use a placeholder as the label.',
+      'Set hasErrors after blur or submit, not on the first keystroke.',
+      'Pair hasErrors with helperText that explains the fix.',
+      'Label floats on focus or when value is not empty (220ms ease).'
+    ],
+    props: P([
+      ['label *', 'string', '', 'Centered in the field; moves to the top on focus or value.'],
+      ['value', 'string', '', 'Controlled value.'],
+      ['defaultValue', 'string', '', 'Uncontrolled initial value.'],
+      ['type', "'text' | 'email' | 'password' | 'number' | 'search' | 'tel'", "'text'", 'Native input type.'],
+      ['hasErrors', 'boolean', 'false', 'Switches border, label and helper to the Error palette.'],
+      ['helperText', 'string', '', 'Hint below the field; error message when hasErrors.'],
+      ['disabled', 'boolean', 'false', 'Read-only look, no focus.'],
+      ['required', 'boolean', 'false', 'Native required + aria-required.'],
+      ['name', 'string', '', 'Form field name.'],
+      ['onChange', '(value: string) => void', '', 'Fires on every change.'],
+      ['onBlur', '(e: FocusEvent) => void', '', 'Use to trigger validation.']
+    ])
+  },
+  dropdown: {
+    code: `import { Dropdown } from '@halo/ui';
+
+const status = [
+  { value: 'active',  label: 'Active',  icon: 'mdi-check-circle',  color: 'primary' },
+  { value: 'pending', label: 'Pending', icon: 'mdi-clock-outline', color: 'warning',
+    description: 'Not started yet' },
+];
+
+<Dropdown label="Status" options={status}
+  value={value} onChange={setValue} />
+
+<Dropdown label="Tags" options={tags} multiple
+  value={selected} onChange={setSelected} />
+
+<Dropdown label="Region" options={regions}
+  hasErrors={!region} helperText="Select a region to continue" />`,
+    rules: [
+      'Use for 4+ options; for 2–3 use a segmented control or radios.',
+      'option.color accepts a palette role and tints the option icon.',
+      'With multiple, value is string[] and selections render as removable chips.',
+      'Closes on outside click, Escape, or selection in single mode.'
+    ],
+    props: P([
+      ['label *', 'string', '', 'Floating label, same behavior as Textline.'],
+      ['options *', 'DropdownOption[]', '', '{ value, label, icon?, color?, description?, disabled? }. Can change at runtime.'],
+      ['value', 'string | string[]', '', 'Selected value; string[] when multiple.'],
+      ['multiple', 'boolean', 'false', 'Allows several selections, shown as chips.'],
+      ['hasErrors', 'boolean', 'false', 'Error palette on border, label and helper.'],
+      ['helperText', 'string', '', 'Hint or error message below the field.'],
+      ['placeholder', 'string', "'Select…'", 'Shown when open with no value.'],
+      ['disabled', 'boolean', 'false', 'Removes interaction.'],
+      ['renderOption', '(o: DropdownOption) => ReactNode', '', 'Custom option content.'],
+      ['onChange', '(value: string | string[]) => void', '', 'Fires on selection change.']
+    ])
+  },
+  navbar: {
+    code: `import { NavBar } from '@halo/ui';
+
+<NavBar
+  brand={{ name: 'Halo', logo: '/logo.svg' }}
+  links={[{ label: 'Dashboard', href: '/', icon: 'mdi-view-dashboard-outline' }]}
+  alerts={alerts}
+  user={{ name: 'Ada Lovelace', email: 'ada@halo.dev' }}
+  theme={theme}
+  onThemeChange={setTheme}
+  language={lang}
+  languages={[{ code: 'en', label: 'English' }, { code: 'es', label: 'Español' }]}
+  onLanguageChange={setLang}
+  onProfile={() => navigate('/me')}
+  onLogout={logout}
+/>`,
+    rules: [
+      '≥ 768px: brand (logo + name) on the left; alerts, profile and settings on the right.',
+      '< 768px: burger and brand on the left, alerts on the right. Links, profile and settings move into a left drawer.',
+      'Alerts show an unread count badge; the panel lists title, short description and time.',
+      'Only one panel is open at a time. Outside click or Escape closes it.',
+      'Theme and language changes are emitted through callbacks; the app persists them.'
+    ],
+    props: P([
+      ['brand *', '{ name: string; logo?: string | ReactNode }', '', 'Logo slot (32px) and brand name.'],
+      ['links', '{ label; href; icon? }[]', '[]', 'Navigation shown in the mobile drawer.'],
+      ['alerts', '{ id; title; description; time; read?; color? }[]', '[]', 'Items in the alerts panel; unread ones count in the badge.'],
+      ['user *', '{ name; email; avatar? }', '', 'Profile menu header.'],
+      ['theme', "'light' | 'dark'", "'dark'", 'Current theme shown in settings.'],
+      ['language', 'string', "'en'", 'Current language code.'],
+      ['languages', '{ code; label }[]', '', 'Options in the language selector.'],
+      ['breakpoint', 'number', '768', 'Width in px where the layout collapses.'],
+      ['onThemeChange', "(t: 'light' | 'dark') => void", '', 'Fires from settings.'],
+      ['onLanguageChange', '(code: string) => void', '', 'Fires from settings.'],
+      ['onAlertClick', '(alert) => void', '', 'Fires when an alert is selected.'],
+      ['onProfile', '() => void', '', '"My profile" action.'],
+      ['onLogout', '() => void', '', '"Logout" action.']
+    ])
+  }
+};
+
+const ROLES = [
+  { name: 'Primary', key: 'primary', dark: '#7C4DFF', light: '#6D3FE0', use: 'Main actions, selection, brand highlights.' },
+  { name: 'Secondary', key: 'secondary', dark: '#F472B6', light: '#BE185D', use: 'Supporting accents and secondary emphasis.' },
+  { name: 'Warning', key: 'warning', dark: '#F5B83D', light: '#B45309', use: 'Reversible risk, pending states.' },
+  { name: 'Error', key: 'error', dark: '#F87171', light: '#DC2626', use: 'Validation errors, destructive actions.' },
+  { name: 'Focus', key: 'focus', dark: '#38BDF8', light: '#0284C7', use: 'Focus rings and active field borders.' }
+].map(r => ({ ...r, token: '--' + r.key, swatch: `var(--${r.key})`, on: `var(--on-${r.key})`, soft: `var(--${r.key}-soft)`, text: `var(--${r.key}-text)` }));
+const NEUTRALS = ['bg', 'surface', 'surface-2', 'border', 'text', 'muted'].map(k => ({ token: '--' + k, v: `var(--${k})` }));
+
+const T = {
+  en: { alerts: 'Alerts', account: 'Account', newN: n => `${n} new`, markRead: 'Mark all as read', myProfile: 'My profile', logout: 'Logout', settings: 'Settings', theme: 'Theme', language: 'Language', light: 'Light', dark: 'Dark', nav: ['Dashboard', 'Projects', 'Reports', 'Team'],
+    alerts_: [['Deploy finished', 'halo-web v2.4 is live in production.', '2 min'], ['Storage at 85%', 'Upgrade your plan or remove old builds.', '1 h'], ['Payment failed', 'We could not charge the card ending 4242.', '3 h']] },
+  es: { alerts: 'Alertas', account: 'Cuenta', newN: n => `${n} nuevas`, markRead: 'Marcar como leídas', myProfile: 'Mi perfil', logout: 'Cerrar sesión', settings: 'Configuración', theme: 'Tema', language: 'Idioma', light: 'Claro', dark: 'Oscuro', nav: ['Panel', 'Proyectos', 'Informes', 'Equipo'],
+    alerts_: [['Despliegue terminado', 'halo-web v2.4 ya está en producción.', '2 min'], ['Almacenamiento al 85%', 'Mejora tu plan o elimina compilaciones antiguas.', '1 h'], ['Pago rechazado', 'No pudimos cobrar la tarjeta terminada en 4242.', '3 h']] }
+};
+const ALERT_META = [['mdi-rocket-launch-outline', 'primary'], ['mdi-database-alert-outline', 'warning'], ['mdi-credit-card-off-outline', 'error']];
+const NAV_ICONS = ['mdi-view-dashboard-outline', 'mdi-folder-outline', 'mdi-chart-box-outline', 'mdi-account-group-outline'];
+
+const FIELDS = [
+  { id: 'name', label: 'Full name', type: 'text' },
+  { id: 'email', label: 'Email', type: 'email', validate: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), err: 'Enter a valid email address' },
+  { id: 'password', label: 'Password', type: 'password', helper: 'At least 8 characters' },
+  { id: 'company', label: 'Company', type: 'text', disabled: true }
+];
+
+const DDS = [
+  { id: 'framework', caption: 'SINGLE · ICONS', label: 'Framework', options: [
+    { value: 'react', label: 'React', icon: 'mdi-react' }, { value: 'vue', label: 'Vue', icon: 'mdi-vuejs' },
+    { value: 'angular', label: 'Angular', icon: 'mdi-angular' }, { value: 'node', label: 'Node.js', icon: 'mdi-nodejs' }] },
+  { id: 'status', caption: 'SINGLE · ICONS + COLORS', label: 'Status', options: [
+    { value: 'active', label: 'Active', icon: 'mdi-check-circle', color: 'primary', desc: 'Work in progress' },
+    { value: 'review', label: 'In review', icon: 'mdi-eye-outline', color: 'focus', desc: 'Waiting for approval' },
+    { value: 'pending', label: 'Pending', icon: 'mdi-clock-outline', color: 'warning', desc: 'Not started yet' },
+    { value: 'blocked', label: 'Blocked', icon: 'mdi-close-octagon-outline', color: 'error', desc: 'Needs attention' }] },
+  { id: 'tags', caption: 'MULTISELECT', label: 'Tags', multiple: true, options: ['Design', 'UI', 'Docs', 'Research', 'Release'].map(l => ({ value: l.toLowerCase(), label: l })) },
+  { id: 'region', caption: 'ERROR', label: 'Region', required: true, options: ['Europe', 'North America', 'South America', 'Asia Pacific'].map(l => ({ value: l, label: l, icon: 'mdi-earth' })) }
+];
+
+class Component extends DCLogic {
+  state = {
+    theme: this.props.theme ?? 'dark', lang: 'en', tip: null, focus: null,
+    vals: { name: '', email: 'ada@lovelace', password: '', company: 'Halo Labs' },
+    open: null, dd: { framework: 'react', status: 'active', tags: ['ui', 'docs'], region: null },
+    pop: null, drawer: false, mPop: null, read: false, mProfile: false, navActive: 0
+  };
+
+  componentDidMount() {
+    document.documentElement.dataset.theme = this.state.theme;
+    this._down = e => {
+      if (!e.target.closest('[data-pop]') && (this.state.open || this.state.pop || this.state.mPop)) this.setState({ open: null, pop: null, mPop: null });
+    };
+    this._key = e => { if (e.key === 'Escape') this.setState({ open: null, pop: null, mPop: null, drawer: false }); };
+    document.addEventListener('mousedown', this._down);
+    document.addEventListener('keydown', this._key);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('mousedown', this._down);
+    document.removeEventListener('keydown', this._key);
+  }
+  componentDidUpdate(prev) {
+    if (this.props.theme && prev.theme !== this.props.theme) this.setTheme(this.props.theme);
+  }
+  setTheme(t) { document.documentElement.dataset.theme = t; this.setState({ theme: t }); }
+
+  tipFor(id, hidden) {
+    const on = this.state.tip === id && !hidden;
+    return {
+      opacity: on ? 1 : 0,
+      transform: on ? 'translate(-50%,0)' : 'translate(-50%,4px)',
+      onEnter: () => this.setState({ tip: id }),
+      onLeave: () => this.setState(s => (s.tip === id ? { tip: null } : null))
+    };
+  }
+
+  iconBtn(b) {
+    const dims = { sm: ['32px', '18px'], md: ['40px', '20px'], lg: ['48px', '24px'] }[b.size || 'md'];
+    const c = b.color;
+    const map = c === 'neutral'
+      ? { solid: ['var(--text)', 'var(--bg)'], soft: ['var(--surface-2)', 'var(--text)'], ghost: ['transparent', 'var(--muted)'] }
+      : { solid: [`var(--${c})`, `var(--on-${c})`], soft: [`var(--${c}-soft)`, `var(--${c}-text)`], ghost: ['transparent', `var(--${c}-text)`] };
+    const [bg, fg] = map[b.variant];
+    const tp = this.tipFor(b.id);
+    return { ...b, mdi: b.icon, dim: dims[0], icon: dims[1], bg, fg, tipOpacity: tp.opacity, tipTransform: tp.transform, onEnter: tp.onEnter, onLeave: tp.onLeave };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const t = T[s.lang];
+    const segItem = on => ({ bg: on ? 'var(--surface)' : 'transparent', color: on ? 'var(--text)' : 'var(--muted)', shadow: on ? '0 1px 2px rgba(0,0,0,.18)' : 'none' });
+
+    const fields = FIELDS.map(f => {
+      const value = s.vals[f.id] || '';
+      const focused = s.focus === f.id;
+      const hasErrors = !!(f.validate && value && !(focused && false) && !f.validate(value));
+      const float = focused || !!value;
+      return {
+        inputId: 'tl-' + f.id, label: f.label, type: f.type, value, disabled: !!f.disabled, hasErrors,
+        helper: hasErrors ? f.err : (f.helper || ''),
+        border: hasErrors ? 'var(--error)' : focused ? 'var(--focus)' : 'var(--border-strong)',
+        ring: focused ? `0 0 0 3px ${hasErrors ? 'var(--error-soft)' : 'var(--focus-soft)'}` : 'none',
+        labelColor: hasErrors ? 'var(--error-text)' : focused ? 'var(--focus-text)' : 'var(--muted)',
+        labelTransform: float ? 'translateY(7px) scale(.75)' : 'translateY(17px) scale(1)',
+        helperColor: hasErrors ? 'var(--error-text)' : 'var(--muted)',
+        opacity: f.disabled ? 0.5 : 1, cursor: f.disabled ? 'not-allowed' : 'text',
+        onChange: e => { const v = e.target.value; this.setState(st => ({ vals: { ...st.vals, [f.id]: v } })); },
+        onFocus: () => this.setState({ focus: f.id }),
+        onBlur: () => this.setState(st => (st.focus === f.id ? { focus: null } : null))
+      };
+    });
+
+    const dds = DDS.map(d => {
+      const v = s.dd[d.id];
+      const open = s.open === d.id;
+      const selList = d.multiple ? v : (v ? [v] : []);
+      const has = selList.length > 0;
+      const hasErrors = !!d.required && !has;
+      const sel = !d.multiple && d.options.find(o => o.value === v);
+      const setVal = nv => this.setState(st => ({ dd: { ...st.dd, [d.id]: nv } }));
+      return {
+        caption: d.caption, label: d.label, open, multiple: !!d.multiple,
+        showSingle: !d.multiple && (has || open), showChips: !!d.multiple && has,
+        displayText: sel ? sel.label : 'Select…', valueColor: sel ? 'var(--text)' : 'var(--subtle)',
+        displayIcon: sel && sel.icon ? sel.icon : '', displayIconColor: sel && sel.color ? `var(--${sel.color}-text)` : 'var(--muted)',
+        chips: d.multiple ? v.map(val => ({ label: d.options.find(o => o.value === val).label, onRemove: e => { e.stopPropagation(); setVal(v.filter(x => x !== val)); } })) : [],
+        border: hasErrors ? 'var(--error)' : open ? 'var(--focus)' : 'var(--border-strong)',
+        ring: open ? `0 0 0 3px ${hasErrors ? 'var(--error-soft)' : 'var(--focus-soft)'}` : 'none',
+        labelColor: hasErrors ? 'var(--error-text)' : open ? 'var(--focus-text)' : 'var(--muted)',
+        labelTransform: (has || open) ? 'translateY(7px) scale(.75)' : 'translateY(17px) scale(1)',
+        chevron: open ? 'rotate(180deg)' : 'none',
+        helper: d.id === 'region' ? (hasErrors ? 'Select a region to continue' : 'Data will be stored in this region') : '',
+        helperColor: hasErrors ? 'var(--error-text)' : 'var(--muted)',
+        onToggle: () => this.setState(st => ({ open: st.open === d.id ? null : d.id })),
+        options: d.options.map(o => {
+          const selected = selList.includes(o.value);
+          return {
+            ...o, selected, multiple: !!d.multiple, icon: o.icon || '', desc: o.desc || '',
+            iconColor: o.color ? `var(--${o.color}-text)` : 'var(--muted)',
+            bg: selected && !d.multiple ? 'var(--primary-soft)' : 'transparent',
+            showCheck: selected && !d.multiple,
+            checkIcon: selected ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline',
+            checkColor: selected ? 'var(--primary-text)' : 'var(--subtle)',
+            onClick: () => {
+              if (d.multiple) setVal(selected ? v.filter(x => x !== o.value) : [...v, o.value]);
+              else this.setState(st => ({ dd: { ...st.dd, [d.id]: o.value }, open: null }));
+            }
+          };
+        })
+      };
+    });
+
+    const unread = s.read ? 0 : 3;
+    const alerts = t.alerts_.map(([title, desc, time], i) => ({
+      title, desc, time, icon: ALERT_META[i][0],
+      color: `var(--${ALERT_META[i][1]}-text)`, soft: `var(--${ALERT_META[i][1]}-soft)`,
+      dot: s.read ? 'transparent' : 'var(--primary)'
+    }));
+    const togglePop = id => () => this.setState(st => ({ pop: st.pop === id ? null : id, tip: null }));
+    const setLang = l => () => this.setState({ lang: l });
+
+    return {
+      seg: { dark: segItem(s.theme === 'dark'), light: segItem(s.theme === 'light') },
+      segLang: { en: segItem(s.lang === 'en'), es: segItem(s.lang === 'es') },
+      setDark: () => this.setTheme('dark'), setLight: () => this.setTheme('light'),
+      setEn: setLang('en'), setEs: setLang('es'),
+      roles: ROLES, neutrals: NEUTRALS, docs: DOCS,
+      showGuidelines: this.props.showGuidelines ?? true,
+      ibVariants: [
+        { id: 'v1', icon: 'mdi-pencil-outline', tip: 'Edit', variant: 'ghost', color: 'neutral' },
+        { id: 'v2', icon: 'mdi-content-copy', tip: 'Copy', variant: 'soft', color: 'neutral' },
+        { id: 'v3', icon: 'mdi-share-variant-outline', tip: 'Share', variant: 'soft', color: 'primary' },
+        { id: 'v4', icon: 'mdi-plus', tip: 'Create', variant: 'solid', color: 'primary' },
+        { id: 'v5', icon: 'mdi-star-outline', tip: 'Favorite', variant: 'soft', color: 'secondary' },
+        { id: 'v6', icon: 'mdi-alert-outline', tip: 'Report issue', variant: 'soft', color: 'warning' },
+        { id: 'v7', icon: 'mdi-delete-outline', tip: 'Delete', variant: 'soft', color: 'error' }
+      ].map(b => this.iconBtn(b)),
+      ibSizes: [
+        { id: 's1', icon: 'mdi-magnify', tip: 'Search · sm', variant: 'soft', color: 'primary', size: 'sm' },
+        { id: 's2', icon: 'mdi-magnify', tip: 'Search · md', variant: 'soft', color: 'primary', size: 'md' },
+        { id: 's3', icon: 'mdi-magnify', tip: 'Search · lg', variant: 'soft', color: 'primary', size: 'lg' }
+      ].map(b => this.iconBtn(b)),
+      fields, dds,
+      t, unread, newLabel: t.newN(unread), alerts,
+      markRead: () => this.setState({ read: true }),
+      toggleAlerts: togglePop('alerts'), toggleProfile: togglePop('profile'), toggleSettings: togglePop('settings'),
+      popAlerts: s.pop === 'alerts', popProfile: s.pop === 'profile', popSettings: s.pop === 'settings',
+      navBtn: { alerts: s.pop === 'alerts' ? 'var(--surface-2)' : 'transparent', profile: s.pop === 'profile' ? 'var(--surface-2)' : 'transparent', settings: s.pop === 'settings' ? 'var(--surface-2)' : 'transparent' },
+      navTip: { alerts: this.tipFor('n-alerts', !!s.pop), profile: this.tipFor('n-profile', !!s.pop), settings: this.tipFor('n-settings', !!s.pop) },
+      langOpts: [['en', 'English'], ['es', 'Español']].map(([code, label]) => ({
+        label, onClick: setLang(code), bg: s.lang === code ? 'var(--primary-soft)' : 'transparent',
+        icon: s.lang === code ? 'mdi-radiobox-marked' : 'mdi-radiobox-blank', iconColor: s.lang === code ? 'var(--primary-text)' : 'var(--subtle)'
+      })),
+      openDrawer: () => this.setState({ drawer: true, mPop: null }),
+      closeDrawer: () => this.setState({ drawer: false }),
+      drawer: { x: s.drawer ? 'translateX(0)' : 'translateX(-104%)', scrim: s.drawer ? 1 : 0, events: s.drawer ? 'auto' : 'none' },
+      mAlerts: s.mPop === 'alerts', mAlertsBg: s.mPop === 'alerts' ? 'var(--surface-2)' : 'transparent',
+      toggleMAlerts: () => this.setState(st => ({ mPop: st.mPop === 'alerts' ? null : 'alerts' })),
+      mProfile: s.mProfile, mChevron: s.mProfile ? 'none' : 'rotate(180deg)',
+      toggleMProfile: () => this.setState(st => ({ mProfile: !st.mProfile })),
+      navItems: t.nav.map((label, i) => ({
+        label, icon: NAV_ICONS[i], onClick: () => this.setState({ navActive: i }),
+        bg: s.navActive === i ? 'var(--primary-soft)' : 'transparent',
+        color: s.navActive === i ? 'var(--primary-text)' : 'var(--text)'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
