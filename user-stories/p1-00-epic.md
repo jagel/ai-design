@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: Jagel
 
 # Phase 1: `@jagel/ui-tokens`
 
