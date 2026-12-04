@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #21
 
 # Theme standard, and remove Halo
 
@@ -74,6 +75,6 @@ As the design-system owner, I want one written, tested standard that every theme
 - Component styles that follow the rules (Phase 2).
 - Changing Jagel's design.
 
-## Question for review
+## Decision
 
-- **`design/Halo UI Guidelines.dc.html`:** keep it in `design/` as an untouched reference (my recommendation: `design/` is never edited, and the page shows a theme that **doesn't** meet the standard), or delete it?
+- `design/Halo UI Guidelines.dc.html` **stays** in `design/` as an untouched reference: an example of a theme that doesn't meet the standard (recommended option, accepted as written).
