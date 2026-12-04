@@ -1,0 +1,8 @@
+{
+  "name": "@jagel/storybook-angular",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Storybook for @jagel/ui-angular",
+  "license": "MIT",
+  "type": "module"
+}

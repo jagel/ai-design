@@ -1,0 +1,15 @@
+{
+  "name": "@jagel/ui-css",
+  "version": "0.0.0",
+  "description": "Jagel-UI component styles (.jgl-* classes); also usable with plain HTML",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jagel/ai-design.git",
+    "directory": "packages/css"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

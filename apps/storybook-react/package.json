@@ -1,0 +1,8 @@
+{
+  "name": "@jagel/storybook-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Storybook for @jagel/ui-react",
+  "license": "MIT",
+  "type": "module"
+}
