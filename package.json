@@ -14,11 +14,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "icons:check": "node tools/icons/check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^10.0.1",
+    "@phosphor-icons/core": "^2.1.1",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
