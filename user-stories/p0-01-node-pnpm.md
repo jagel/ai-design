@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: Jagel
 
 # Install Node LTS and pnpm on the worker PC
 

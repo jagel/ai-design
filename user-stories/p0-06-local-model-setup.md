@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: Jagel
 
 # Aider + qwen setup for this repo
 

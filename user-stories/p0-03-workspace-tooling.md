@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: Jagel
 
 # pnpm workspace and root tooling
 
@@ -49,3 +49,5 @@ As a developer, I want one workspace with shared TypeScript, lint, format and ve
 - Per-package build configs (Phases 1, 4 and 5), Stylelint (Phase 2), CI (Phase 8).
 
 > @claude: Question for you: should Changesets' `baseBranch` be `development` (the default branch now) or `master`? The plan's release workflow runs on pushes to `main`, which is now `master`.
+
+> @jagel: the release branch is `master` for development purposes the `baseBranch` is `development`.
