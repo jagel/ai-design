@@ -49,6 +49,10 @@ Also planned:
 - Public Storybook docs at `https://jagel.github.io/ai-design/`.
 - A tool-agnostic AI guide (`SKILL.md` format) that teaches coding assistants how to use the kit.
 
+## Local model tasks
+
+Routine tasks are delegated to a local model (qwen3-coder:30b through Aider) with `tools/qwen-task.sh`. See [tools/aider/README.md](tools/aider/README.md).
+
 ## License
 
 [MIT](LICENSE) © 2026 jagel
