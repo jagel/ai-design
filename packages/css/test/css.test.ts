@@ -19,8 +19,10 @@ describe('@jagel/ui-css build', () => {
 
   it('bundles tokens first, then base, then every component', () => {
     const css = files['jagel-ui.css'];
-    const order = ['--jgl-bg:', 'body {', ...components().map((c) => `.jgl-${c.replace('.css', '')}`)];
-    const at = order.map((s) => css.indexOf(s.replace('.jgl-button', '.jgl-btn')));
+    // each component's first rule, as written in its own file
+    const firstRule = (c: string) => files[`components/${c}`].match(/^\.jgl-[\w-]+[^{]*\{/m)![0];
+    const order = ['--jgl-bg:', 'body {', ...components().map(firstRule)];
+    const at = order.map((s) => css.indexOf(s));
     expect(at.every((i) => i >= 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });

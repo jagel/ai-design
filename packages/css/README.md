@@ -79,6 +79,40 @@ Rules from the design:
 - Use `error` only for destructive actions, and `warning` for reversible risk.
 - Labels are 1–3 words, in sentence case, starting with a verb. An icon goes before the label.
 
+## IconButton
+
+```html
+<button class="jgl-icon-btn" type="button" aria-label="Edit" data-tooltip="Edit">
+  <svg><!-- icon --></svg>
+</button>
+<button class="jgl-icon-btn" type="button" aria-label="Alerts" data-tooltip="Alerts" data-badge="3">…</button>
+```
+
+| Attribute | Values | Default |
+|---|---|---|
+| `data-size` | `sm`, `md`, `lg` (30, 36 and 44px wide) | `md` |
+| `data-color` | `neutral`, `primary`, `secondary`, `warning`, `error` | `neutral` |
+| `data-variant` | `ghost`, `soft`, `outline`, `solid` | `ghost` |
+| `data-tooltip` | Text shown on hover and keyboard focus. Required, and the same as `aria-label` | |
+| `data-tooltip-placement` | `top`, `bottom` | `top` |
+| `data-badge` | A count in the top-right corner, hidden when `0` | |
+
+Toolbars use ghost and neutral. Use soft, outline or solid only for emphasis.
+
+## TextLine
+
+```html
+<div class="jgl-textline" data-has-errors="true">
+  <input class="jgl-textline-input" id="email" type="email" placeholder=" " aria-invalid="true" aria-describedby="email-help">
+  <label class="jgl-textline-label" for="email">Email</label>
+  <small class="jgl-textline-helper" id="email-help">Enter a valid email address</small>
+</div>
+```
+
+- `placeholder=" "` (one space) is required: the label floats when the field is focused or has a value. The label goes **after** the input.
+- `data-has-errors="true"` on the wrapper switches the border, label and helper to the error colors. Set it, and `aria-invalid`, after blur or submit, not on the first keystroke.
+- `disabled` and `required` go on the input.
+
 ## Stylelint
 
 The package lints its own CSS. It flags raw colors, classes without the `jgl-` prefix, and a px value that equals a token (for example, `border-radius: 14px` instead of `var(--jgl-radius-lg)`).
