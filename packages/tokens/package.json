@@ -4,8 +4,28 @@
   "description": "Jagel-UI design tokens (colors, type, spacing, radii, shadows) as CSS variables, SCSS and TypeScript",
   "license": "MIT",
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.scss": "./dist/tokens.scss",
+    "./tokens.json": "./tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens.json"
+  ],
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check-values.mjs && node scripts/build.mjs && vitest run && tsc -p test/types/tsconfig.json",
     "check-values": "node scripts/check-values.mjs",
+    "contrast": "node scripts/contrast.mjs",
     "naming-doc": "node scripts/naming-doc.mjs",
     "extract": "node scripts/extract.mjs"
   },
@@ -16,5 +36,12 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "culori": "^4.0.2",
+    "style-dictionary": "^5.8.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }
