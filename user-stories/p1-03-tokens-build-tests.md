@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: Jagel
 
 # Token build (CSS, SCSS, TS) and tests (snapshot, WCAG contrast)
 

@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: Jagel
 
 # Token source: naming map, tokens.json (base + Jagel) and value check
 
