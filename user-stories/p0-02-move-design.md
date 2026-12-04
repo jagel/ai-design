@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #3
 
 # Move the design export into `design/`
 

@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #7
 
 # Aider + qwen setup for this repo
 

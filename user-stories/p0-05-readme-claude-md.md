@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #6
 
 # Update README.md and CLAUDE.md, add AGENTS.md
 

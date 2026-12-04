@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #2
 
 # Install Node LTS and pnpm on the worker PC
 
@@ -31,7 +32,7 @@ As a developer, I want the current Node LTS, npm and pnpm on the PC so that I ca
 
 ## Task
 
-Choose one option (I recommend **A**):
+Option **A** (recommended, accepted as written):
 
 - **A. System-wide (sudo):** a script that adds the NodeSource repo for the active LTS, installs `nodejs` (which includes npm) with `DEBIAN_FRONTEND=noninteractive`, then runs `corepack enable pnpm`. Documented in `install-guide/OPTIONAL-TOOLS.md`.
 - **B. User-level (no sudo):** Claude installs fnm into `~/.local/bin`, then the LTS and pnpm through corepack. This only covers jagel's account (not aiworker), so it wouldn't work for Steps 7 and 8 under ai-job.
