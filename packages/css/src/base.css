@@ -1,0 +1,216 @@
+/* Jagel-UI foundations: reset, page base, focus fallback, type classes and layout helpers.
+   Reads only --jgl-* variables from @jagel/ui-tokens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--jgl-bg);
+  color: var(--jgl-text);
+  font-family: var(--jgl-text-body-font-family);
+  font-size: var(--jgl-text-body-size);
+  line-height: var(--jgl-text-body-line-height);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--jgl-duration-base),
+    color var(--jgl-duration-base);
+}
+
+a {
+  color: var(--jgl-primary-text);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--jgl-text);
+}
+
+::selection {
+  background: var(--jgl-primary-soft);
+}
+
+/* Fallback focus ring for anything without its own focus style. Components replace it with
+   a focus-colored border and a 3px --jgl-focus-soft ring, as on the Jagel page. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--jgl-focus);
+  outline-offset: 2px;
+}
+
+/* Type: one class per text style in the tokens. */
+.jgl-h1,
+.jgl-h2,
+.jgl-h3,
+.jgl-h4,
+.jgl-title,
+.jgl-body,
+.jgl-small,
+.jgl-overline,
+.jgl-mono,
+.jgl-code {
+  margin: 0;
+  font-family: var(--_jgl-ff);
+  font-size: var(--_jgl-fs);
+  line-height: var(--_jgl-lh);
+  font-weight: var(--_jgl-fw);
+  letter-spacing: var(--_jgl-ls);
+  text-transform: var(--_jgl-tt);
+}
+
+.jgl-h1 {
+  --_jgl-ff: var(--jgl-text-h1-font-family);
+  --_jgl-fs: var(--jgl-text-h1-size);
+  --_jgl-lh: var(--jgl-text-h1-line-height);
+  --_jgl-fw: var(--jgl-text-h1-weight);
+  --_jgl-ls: var(--jgl-text-h1-letter-spacing);
+  --_jgl-tt: var(--jgl-text-h1-transform);
+}
+
+.jgl-h2 {
+  --_jgl-ff: var(--jgl-text-h2-font-family);
+  --_jgl-fs: var(--jgl-text-h2-size);
+  --_jgl-lh: var(--jgl-text-h2-line-height);
+  --_jgl-fw: var(--jgl-text-h2-weight);
+  --_jgl-ls: var(--jgl-text-h2-letter-spacing);
+  --_jgl-tt: var(--jgl-text-h2-transform);
+}
+
+.jgl-h3 {
+  --_jgl-ff: var(--jgl-text-h3-font-family);
+  --_jgl-fs: var(--jgl-text-h3-size);
+  --_jgl-lh: var(--jgl-text-h3-line-height);
+  --_jgl-fw: var(--jgl-text-h3-weight);
+  --_jgl-ls: var(--jgl-text-h3-letter-spacing);
+  --_jgl-tt: var(--jgl-text-h3-transform);
+}
+
+.jgl-h4 {
+  --_jgl-ff: var(--jgl-text-h4-font-family);
+  --_jgl-fs: var(--jgl-text-h4-size);
+  --_jgl-lh: var(--jgl-text-h4-line-height);
+  --_jgl-fw: var(--jgl-text-h4-weight);
+  --_jgl-ls: var(--jgl-text-h4-letter-spacing);
+  --_jgl-tt: var(--jgl-text-h4-transform);
+}
+
+.jgl-title {
+  --_jgl-ff: var(--jgl-text-title-font-family);
+  --_jgl-fs: var(--jgl-text-title-size);
+  --_jgl-lh: var(--jgl-text-title-line-height);
+  --_jgl-fw: var(--jgl-text-title-weight);
+  --_jgl-ls: var(--jgl-text-title-letter-spacing);
+  --_jgl-tt: var(--jgl-text-title-transform);
+}
+
+.jgl-body {
+  --_jgl-ff: var(--jgl-text-body-font-family);
+  --_jgl-fs: var(--jgl-text-body-size);
+  --_jgl-lh: var(--jgl-text-body-line-height);
+  --_jgl-fw: var(--jgl-text-body-weight);
+  --_jgl-ls: var(--jgl-text-body-letter-spacing);
+  --_jgl-tt: var(--jgl-text-body-transform);
+}
+
+.jgl-small {
+  --_jgl-ff: var(--jgl-text-small-font-family);
+  --_jgl-fs: var(--jgl-text-small-size);
+  --_jgl-lh: var(--jgl-text-small-line-height);
+  --_jgl-fw: var(--jgl-text-small-weight);
+  --_jgl-ls: var(--jgl-text-small-letter-spacing);
+  --_jgl-tt: var(--jgl-text-small-transform);
+}
+
+.jgl-overline {
+  --_jgl-ff: var(--jgl-text-overline-font-family);
+  --_jgl-fs: var(--jgl-text-overline-size);
+  --_jgl-lh: var(--jgl-text-overline-line-height);
+  --_jgl-fw: var(--jgl-text-overline-weight);
+  --_jgl-ls: var(--jgl-text-overline-letter-spacing);
+  --_jgl-tt: var(--jgl-text-overline-transform);
+}
+
+.jgl-mono {
+  --_jgl-ff: var(--jgl-text-mono-font-family);
+  --_jgl-fs: var(--jgl-text-mono-size);
+  --_jgl-lh: var(--jgl-text-mono-line-height);
+  --_jgl-fw: var(--jgl-text-mono-weight);
+  --_jgl-ls: var(--jgl-text-mono-letter-spacing);
+  --_jgl-tt: var(--jgl-text-mono-transform);
+}
+
+.jgl-code {
+  --_jgl-ff: var(--jgl-text-code-font-family);
+  --_jgl-fs: var(--jgl-text-code-size);
+  --_jgl-lh: var(--jgl-text-code-line-height);
+  --_jgl-fw: var(--jgl-text-code-weight);
+  --_jgl-ls: var(--jgl-text-code-letter-spacing);
+  --_jgl-tt: var(--jgl-text-code-transform);
+}
+
+.jgl-muted {
+  color: var(--jgl-muted);
+}
+
+.jgl-subtle {
+  color: var(--jgl-subtle);
+}
+
+/* Layout helpers: left-aligned and compact. data-gap takes a space step (default 4). */
+.jgl-stack,
+.jgl-cluster {
+  display: flex;
+  gap: var(--_jgl-gap, var(--jgl-space-4));
+}
+
+.jgl-stack {
+  flex-direction: column;
+}
+
+.jgl-cluster {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='1'] {
+  --_jgl-gap: var(--jgl-space-1);
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='2'] {
+  --_jgl-gap: var(--jgl-space-2);
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='3'] {
+  --_jgl-gap: var(--jgl-space-3);
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='6'] {
+  --_jgl-gap: var(--jgl-space-6);
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='8'] {
+  --_jgl-gap: var(--jgl-space-8);
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='12'] {
+  --_jgl-gap: var(--jgl-space-12);
+}
+
+:is(.jgl-stack, .jgl-cluster)[data-gap='16'] {
+  --_jgl-gap: var(--jgl-space-16);
+}
+
+.jgl-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
