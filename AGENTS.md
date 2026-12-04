@@ -21,7 +21,7 @@ Rules for every coding agent working in this repo (Claude, qwen through Aider, o
 - Icons: Phosphor only. Never MDI (`mdi-*`).
 - Primary buttons are outlined (accent border, transparent fill), not filled.
 - Headings at weight 500 or less.
-- Every interactive element has themed hover and pressed states and a 2px `:focus-visible` accent ring. Disabled is 45% opacity.
+- Every interactive element has themed hover and pressed states and a `:focus-visible` state that switches the border (and label) to `--jgl-focus` with a 3px `--jgl-focus-soft` ring, as on the Jagel page (plain elements get a 2px `--jgl-focus` outline from the base styles). Disabled is 45% opacity.
 - Paragraph-size accent text uses `--jgl-primary-text`, not `--jgl-primary`.
 
 ## Code style

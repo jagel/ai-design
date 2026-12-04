@@ -1,0 +1,191 @@
+/* IconButton: <button class="jgl-icon-btn">.
+   data-size: sm | md (default) | lg
+   data-color: neutral (default) | primary | secondary | warning | error
+   data-variant: ghost (default) | soft | outline | solid
+   data-tooltip: text shown on hover and keyboard focus (set the same text as aria-label)
+   data-tooltip-placement: top (default) | bottom
+   data-badge: a count in the top-right corner, hidden when 0
+   disabled / aria-disabled="true": 45% opacity.
+   From the IconButton section of the Jagel page. Written by qwen3-coder:30b (#26), reviewed by Claude. */
+
+.jgl-icon-btn {
+  --_jgl-c: var(--jgl-text);
+  --_jgl-c-text: var(--jgl-text);
+  --_jgl-c-soft: var(--jgl-surface-2);
+  --_jgl-c-on: var(--jgl-bg);
+  --_jgl-c-line: var(--jgl-border-strong);
+  --_jgl-c-ghost: var(--jgl-muted);
+  --_jgl-size: var(--jgl-control-md);
+  --_jgl-icon-size: 20px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--_jgl-size);
+  height: var(--_jgl-size);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--jgl-radius-full);
+  background: transparent;
+  color: var(--_jgl-c-ghost);
+  font-family: inherit;
+  font-size: var(--_jgl-icon-size);
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  transition:
+    background-color var(--jgl-duration-fast),
+    border-color var(--jgl-duration-fast),
+    color var(--jgl-duration-fast),
+    box-shadow var(--jgl-duration-fast),
+    filter var(--jgl-duration-fast);
+}
+
+.jgl-icon-btn[data-size='sm'] {
+  --_jgl-size: var(--jgl-control-sm);
+  --_jgl-icon-size: 17px;
+}
+
+.jgl-icon-btn[data-size='lg'] {
+  --_jgl-size: var(--jgl-control-lg);
+  --_jgl-icon-size: 23px;
+}
+
+.jgl-icon-btn[data-color='primary'] {
+  --_jgl-c: var(--jgl-primary);
+  --_jgl-c-text: var(--jgl-primary-text);
+  --_jgl-c-soft: var(--jgl-primary-soft);
+  --_jgl-c-on: var(--jgl-on-primary);
+  --_jgl-c-line: var(--jgl-primary);
+  --_jgl-c-ghost: var(--jgl-primary-text);
+}
+
+.jgl-icon-btn[data-color='secondary'] {
+  --_jgl-c: var(--jgl-secondary);
+  --_jgl-c-text: var(--jgl-secondary-text);
+  --_jgl-c-soft: var(--jgl-secondary-soft);
+  --_jgl-c-on: var(--jgl-on-secondary);
+  --_jgl-c-line: var(--jgl-secondary);
+  --_jgl-c-ghost: var(--jgl-secondary-text);
+}
+
+.jgl-icon-btn[data-color='warning'] {
+  --_jgl-c: var(--jgl-warning);
+  --_jgl-c-text: var(--jgl-warning-text);
+  --_jgl-c-soft: var(--jgl-warning-soft);
+  --_jgl-c-on: var(--jgl-on-warning);
+  --_jgl-c-line: var(--jgl-warning);
+  --_jgl-c-ghost: var(--jgl-warning-text);
+}
+
+.jgl-icon-btn[data-color='error'] {
+  --_jgl-c: var(--jgl-error);
+  --_jgl-c-text: var(--jgl-error-text);
+  --_jgl-c-soft: var(--jgl-error-soft);
+  --_jgl-c-on: var(--jgl-on-error);
+  --_jgl-c-line: var(--jgl-error);
+  --_jgl-c-ghost: var(--jgl-error-text);
+}
+
+/* Ghost (default): the base rule above. Neutral uses --jgl-muted for the icon. */
+
+/* Soft */
+.jgl-icon-btn[data-variant='soft'] {
+  background: var(--_jgl-c-soft);
+  color: var(--_jgl-c-text);
+}
+
+/* Outline: neutral uses --jgl-border-strong for the line */
+.jgl-icon-btn[data-variant='outline'] {
+  border-color: var(--_jgl-c-line);
+  color: var(--_jgl-c-text);
+}
+
+/* Solid */
+.jgl-icon-btn[data-variant='solid'] {
+  border-color: var(--_jgl-c);
+  background: var(--_jgl-c);
+  color: var(--_jgl-c-on);
+}
+
+.jgl-icon-btn:hover {
+  filter: brightness(1.12);
+}
+
+.jgl-icon-btn:active {
+  filter: brightness(0.94);
+}
+
+.jgl-icon-btn:focus-visible {
+  border-color: var(--jgl-focus);
+  color: var(--jgl-focus-text);
+  box-shadow: 0 0 0 3px var(--jgl-focus-soft);
+}
+
+/* Tooltip */
+.jgl-icon-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--jgl-text);
+  color: var(--jgl-bg);
+  font-family: var(--jgl-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity var(--jgl-duration-fast),
+    transform var(--jgl-duration-fast);
+}
+
+.jgl-icon-btn[data-tooltip]:hover::after,
+.jgl-icon-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.jgl-icon-btn[data-tooltip][data-tooltip-placement='bottom']::after {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+
+/* Badge */
+.jgl-icon-btn[data-badge]::before {
+  content: attr(data-badge);
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: var(--jgl-radius-full);
+  background: var(--jgl-primary);
+  color: var(--jgl-on-primary);
+  font-family: var(--jgl-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--jgl-surface);
+}
+
+.jgl-icon-btn[data-badge='0']::before {
+  display: none;
+}
+
+/* Disabled */
+.jgl-icon-btn:disabled,
+.jgl-icon-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
