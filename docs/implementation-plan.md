@@ -10,7 +10,7 @@ Status: **approved, ready to start**, nothing built yet. Last updated 2026-12-03
 | Architecture | Shared tokens and CSS, with thin React and Angular wrappers. Interactive parts use headless libraries: Radix or React Aria in React, Angular CDK in Angular |
 | Packages (npm org `@jagel`, public) | `@jagel/ui-tokens`, `@jagel/ui-css`, `@jagel/ui-react`, `@jagel/ui-angular` |
 | Prefix | `jgl-`: `--jgl-*` variables, `.jgl-*` classes, `<jgl-*>` Angular selectors |
-| Themes | Jagel and Halo, each in dark and light, selected with a single `data-theme="<theme>-<type>"`: `jagel-dark` (default), `jagel-light`, `halo-dark`, `halo-light`. More can be added in `tokens.json` |
+| Themes | Jagel, in dark and light, selected with a single `data-theme="<theme>-<type>"`: `jagel-dark` (default) and `jagel-light`. Every theme must meet the [theme standard](theme-standard.md); more can be added in `tokens.json` |
 | License | MIT |
 | Icons | Phosphor only. MDI is removed everywhere |
 | Framework support | Current React and Angular majors only (Angular: standalone components and signals) |
@@ -82,7 +82,7 @@ ai-design/
 1. Extract the token blocks from both guideline pages (the `<helmet>` styles, the `--jg-*` space, radius and shadow scales, and the type scale) into `packages/tokens/tokens.json`, in the W3C design-tokens (DTCG) format.
 2. Structure:
    - **base:** spacing, radii, type scale, motion. Shared by all themes.
-   - **theme:** colors, shadows and fonts for each brand and mode: `jagel-dark`, `jagel-light`, `halo-dark`, `halo-light`.
+   - **theme:** colors, shadows and fonts for each brand and mode: `jagel-dark` and `jagel-light`.
 3. Rename everything to `--jgl-*` with semantic names (`--jgl-bg`, `--jgl-surface`, `--jgl-primary`, `--jgl-primary-text`, `--jgl-space-4`, `--jgl-radius-md`, `--jgl-shadow-md`…).
 4. Build with Style Dictionary into:
    - `dist/tokens.css`: base values on `:root`, and one block per theme, `[data-theme="jagel-dark"]` and so on. `jagel-dark` is also applied on `:root` as the default;
@@ -104,7 +104,7 @@ ai-design/
 
 - React: `@phosphor-icons/react`, wrapped in `<Icon name="…" size weight />` so the default sizes and weights match the design.
 - Angular: a `<jgl-icon>` component that renders SVGs from `@phosphor-icons/core`. Only icons that are used get bundled.
-- Guideline pages: done with a script and a reviewed MDI → Phosphor name-mapping table, not by an LLM. **[qwen]** may draft the mapping table; Claude reviews it. The script replaces the MDI CDN stylesheet and all ~100 `mdi-*` references (44 in Halo, 62 in Jagel) with Phosphor equivalents, using `@phosphor-icons/web` from a CDN, since these pages are static HTML.
+- Guideline pages: done with a script and a reviewed MDI → Phosphor name-mapping table, not by an LLM. **[qwen]** may draft the mapping table; Claude reviews it. The script replaces the MDI CDN stylesheet and the 62 `mdi-*` references in the Jagel page with Phosphor equivalents, using `@phosphor-icons/web` from a CDN, since the page is static HTML. The Halo example page is left as it is (Halo was removed, #21).
 
 ## Phase 4 — `@jagel/ui-react`
 
@@ -171,8 +171,9 @@ ai/jagel-ui/
 
 ## Resolved questions (2026-12-03)
 
-1. Theme selector: a single combined value, `data-theme="halo-light"`.
+1. Theme selector: a single combined value, `data-theme="jagel-light"`.
 2. License: MIT.
 3. The current export moves into `design/`.
 4. Storybook is published on GitHub Pages.
 5. Routine tasks are delegated to the local qwen3-coder:30b model through Aider; Claude reviews every result.
+6. Halo removed (2026-12-04, #21): it was only an example and failed the [theme standard](theme-standard.md). Jagel is the theme in use. The Halo page stays in `design/` as a reference.

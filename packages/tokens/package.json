@@ -26,6 +26,7 @@
     "test": "node scripts/check-values.mjs && node scripts/build.mjs && vitest run && tsc -p test/types/tsconfig.json",
     "check-values": "node scripts/check-values.mjs",
     "contrast": "node scripts/contrast.mjs",
+    "theme-standard": "node scripts/theme-standard.mjs",
     "naming-doc": "node scripts/naming-doc.mjs",
     "extract": "node scripts/extract.mjs"
   },

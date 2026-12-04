@@ -1,4 +1,4 @@
-// Extracts the design values from the two guideline pages in design/ (read-only).
+// Extracts the design values from the Jagel guideline page in design/ (read-only).
 // Usage: node scripts/extract.mjs            → prints JSON
 //        import { extract } from './extract.mjs'
 import { readFileSync } from 'node:fs';
@@ -116,93 +116,8 @@ function jagel() {
   };
 }
 
-function halo() {
-  const html = read('Halo');
-  const section = html.slice(html.indexOf('<section id="type"'), html.indexOf('<section id="button"'));
-  const mono = "'Geist Mono',monospace";
-  const sans = "'Geist',sans-serif";
-  // "Heading … 600 · 28/1.2" rows (letter-spacing from the sample span, if any)
-  const rows = {};
-  for (const m of section.matchAll(
-    /<span style="([^"]*)">([^<]+)<\/span><span style="font:12px 'Geist Mono',monospace;color:var\(--subtle\)">([^<]+)<\/span>/g,
-  )) {
-    const [, style, label, spec] = m;
-    const s = /(\d+) · (\d+)\/([\d.]+)/.exec(spec);
-    if (!s) continue;
-    rows[label.trim()] = {
-      fontFamily: sans,
-      fontSize: px(s[2]),
-      fontWeight: Number(s[1]),
-      lineHeight: Number(s[3]),
-      letterSpacing: /letter-spacing:([^;]+)/.exec(style)?.[1] ?? '0',
-      textTransform: 'none',
-    };
-  }
-  const h1 = /<h1 style="font-size:(\d+)px;line-height:([\d.]+);font-weight:(\d+);letter-spacing:([^;"]+)/.exec(
-    html.replace(/<h1 style="margin:0;/, '<h1 style="'),
-  );
-  const monoSize = /code\.mono<\/span><span[^>]*>Geist Mono · (\d+)/.exec(section)[1];
-  const label = /font:500 (\d+)px 'Geist Mono',monospace;letter-spacing:([^;"]+)/.exec(html);
-  const text = {
-    h1: {
-      fontFamily: sans,
-      fontSize: px(h1[1]),
-      fontWeight: Number(h1[3]),
-      lineHeight: Number(h1[2]),
-      letterSpacing: h1[4],
-      textTransform: 'none',
-    },
-    h2: rows.Heading,
-    title: rows.Title,
-    body: rows['Body text'],
-    small: rows['Caption, helper'],
-    overline: {
-      fontFamily: mono,
-      fontSize: px(label[1]),
-      fontWeight: 500,
-      lineHeight: null,
-      letterSpacing: label[2],
-      textTransform: 'uppercase',
-    },
-    mono: {
-      fontFamily: mono,
-      fontSize: px(monoSize),
-      fontWeight: 400,
-      lineHeight: null,
-      letterSpacing: '0',
-      textTransform: 'none',
-    },
-  };
-  text.code = codeStyle(html, mono);
-  const prose = /Radius 8:.*?Spacing scale: ([\d, ]+)\./s.exec(section);
-  const radii = [...prose[0].matchAll(/(\d+|full): /g)].map((m) => m[1]);
-  const radius = { sm: px(radii[0]), md: px(radii[1]), lg: px(radii[2]), full: '999px' };
-  const ctl = /Control heights: (\d+) \/ (\d+) \/ (\d+) \(sm \/ md \/ lg\), fields (\d+)/.exec(prose[0]);
-  const scale = prose[1].split(',').map((n) => Number(n.trim()));
-  const space = Object.fromEntries(scale.map((n) => [String(n / 4), px(n)]));
-  const nav = html.slice(html.indexOf('WIDE · ≥ 768PX'));
-  const wide = /<header style="[^"]*height:(\d+)px/.exec(nav)[1];
-  const narrow = /<header data-pop="m" style="[^"]*height:(\d+)px/.exec(nav)[1];
-  return {
-    themes: themeVars(html),
-    font: { sans, mono },
-    space,
-    radius,
-    control: {
-      sm: px(ctl[1]),
-      md: px(ctl[2]),
-      lg: px(ctl[3]),
-      field: px(ctl[4]),
-      navbar: px(wide),
-      'navbar-narrow': px(narrow),
-    },
-    text,
-    motion: motion(html),
-  };
-}
-
 export function extract() {
-  return { jagel: jagel(), halo: halo() };
+  return { jagel: jagel() };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

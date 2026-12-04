@@ -13,7 +13,7 @@ Rules for every coding agent working in this repo (Claude, qwen through Aider, o
 
 - Prefix everything with `jgl-`: CSS variables `--jgl-*`, CSS classes `.jgl-*`, Angular selectors `<jgl-*>`.
 - npm packages: `@jagel/ui-tokens`, `@jagel/ui-css`, `@jagel/ui-react`, `@jagel/ui-angular`.
-- Themes: `data-theme="jagel-dark"` (default), `jagel-light`, `halo-dark`, `halo-light`.
+- Themes: `data-theme="jagel-dark"` (default) and `jagel-light`. Every theme meets `docs/theme-standard.md`.
 
 ## Design rules
 
