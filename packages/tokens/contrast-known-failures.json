@@ -1,0 +1,12 @@
+{
+  "$comment": "Pairs that fail the contrast check today, waiting for jagel's decision (reported in #16). The test fails if a pair fails that isn't listed here, or a listed pair starts passing (then remove it).",
+  "failures": [
+    { "theme": "halo-dark", "fg": "subtle", "bg": "bg" },
+    { "theme": "halo-dark", "fg": "subtle", "bg": "surface" },
+    { "theme": "halo-dark", "fg": "subtle", "bg": "surface-2" },
+    { "theme": "halo-light", "fg": "subtle", "bg": "bg" },
+    { "theme": "halo-light", "fg": "subtle", "bg": "surface" },
+    { "theme": "halo-light", "fg": "subtle", "bg": "surface-2" },
+    { "theme": "halo-light", "fg": "on-focus", "bg": "focus" }
+  ]
+}
