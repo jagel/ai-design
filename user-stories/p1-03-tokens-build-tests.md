@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #16
 
 # Token build (CSS, SCSS, TS) and tests (snapshot, WCAG contrast)
 

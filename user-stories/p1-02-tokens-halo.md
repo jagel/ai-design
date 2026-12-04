@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: Jagel
+Issue: #15
 
 # tokens.json: Halo themes
 
