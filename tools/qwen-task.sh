@@ -37,6 +37,14 @@ LOG=tools/aider/logs/$STAMP.log
 hash_files() { for f in "${FILES[@]}"; do [[ -f $f ]] && sha1sum "$f" || echo "missing  $f"; done; }
 others() { git status --porcelain --untracked-files=all | grep -v -F -f <(printf ' %s\n' "${FILES[@]}") | grep -v ' tools/aider/logs/' || true; }
 
+# Aider picks a different code fence when any chat file has a line starting with ```, and the
+# local model tends to answer with ``` anyway, so Aider applies nothing. Warn before running.
+FENCED=()
+for f in "${FILES[@]}" $(printf '%s\n' "${READS[@]}" | grep -v '^--read$'); do
+  [[ -f $f ]] && grep -q '^```' "$f" && FENCED+=("$f")
+done
+[[ ${#FENCED[@]} -eq 0 ]] || echo "WARNING: these files contain \`\`\` fence lines, so Aider will use another fence and qwen may answer in the wrong one: ${FENCED[*]}"
+
 BEFORE=$(hash_files); OTHERS_BEFORE=$(others); HEAD_BEFORE=$(git rev-parse HEAD)
 
 # Record the model's context while it runs (ollama ps CONTEXT column)
