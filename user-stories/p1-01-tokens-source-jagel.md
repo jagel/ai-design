@@ -26,20 +26,20 @@ As the design-system owner, I want every value from both guideline pages mapped 
 
 - Sources: the `<helmet>` `<style>` blocks of `design/Jagel UI Guidelines.dc.html` and `design/Halo UI Guidelines.dc.html`, and the scale data in their scripts (`TYPE`, `RADII`, spacing, shadows). `design/` is read, never edited.
 - Plan naming: `--jgl-bg`, `--jgl-surface`, `--jgl-primary`, `--jgl-primary-text`, `--jgl-space-4`, `--jgl-radius-md`, `--jgl-shadow-md`…
-- Format: W3C design tokens (DTCG: `$value`, `$type`, groups). Split into `base` (space, radius, type scale, motion) and `theme.<name>` (colors, shadows, fonts).
+- Format: W3C design tokens (DTCG: `$value`, `$type`, groups). Split into `base` (only what both families share, such as motion), a scale group per theme family (space, radius, type, control sizes, fonts) and `theme.<name>` (colors and shadows per mode). The exact layout is part of this story.
 
-## Design questions (please answer before accepting)
+## Design decisions (jagel, 2026-12-04)
 
-1. **Halo shadows:** Halo has one `--shadow`. Should it get `shadow-sm`, `shadow-md` and `shadow-lg` derived from it (recommended), or keep one shadow?
-2. **Halo scales:** the Halo page has its own scale: headings at weight **600** (the Nocturne rule says 500 or less), radius 8/12/16/full, spacing 4/8/12/16/24/32/48, control heights 32/40/48. Should Halo **share** Jagel's base (Halo would look a bit different from its page), or **keep its own** (that part of "base" becomes per theme)?
-3. **Fonts:** should `--jgl-font-sans` and `--jgl-font-mono` be per theme (Inter/JetBrains Mono for Jagel, Geist/Geist Mono for Halo)? I recommend per theme.
-4. **Color format:** should we keep `oklch()` as written, or convert to hex for older browsers? I recommend keeping oklch, which all current browsers support.
+1. **Halo shadows:** derive `shadow-sm`, `shadow-md` and `shadow-lg` from Halo's single `--shadow`.
+2. **Halo scales:** Halo **keeps its own** type and shape scale (headings at weight 600, radius 8/12/16/full, spacing 4/8/12/16/24/32/48, control heights 32/40/48). So spacing, radius, type and control sizes are **per theme family** (Jagel and Halo), and only what both truly share (for example motion) stays in `base`.
+3. **Fonts:** per theme family (`--jgl-font-sans` and `--jgl-font-mono`: Inter/JetBrains Mono for Jagel, Geist/Geist Mono for Halo).
+4. **Color format:** keep `oklch()` as written.
 
 ## Task
 
 1. `packages/tokens/scripts/extract.mjs`: pulls the variables and scales out of both pages into JSON (no hand copying).
 2. `docs/tokens-naming.md`: old name → new name → base or theme → the value in each of the 4 themes, plus the gaps between the themes.
-3. `packages/tokens/tokens.json` with `base`, `theme.jagel-dark` and `theme.jagel-light`, following the answers above.
+3. `packages/tokens/tokens.json` with `base`, `theme.jagel-dark` and `theme.jagel-light`, following the decisions above, including the Jagel family's scales and fonts.
 4. `packages/tokens/scripts/check-values.mjs` (`pnpm --filter @jagel/ui-tokens check-values`): compares `tokens.json` with the values the extract script pulls from the pages and fails on any difference. qwen's work in p1-02 is checked with it.
 5. Write the input file for p1-02: the two Halo `<style>` lines and the Halo rows of the naming map, in a small file (never the whole page).
 
