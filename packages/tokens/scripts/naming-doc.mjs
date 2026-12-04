@@ -177,9 +177,9 @@ q.push(
 q.push('');
 q.push('## The two Halo theme lines from the page (for reference)');
 q.push('');
-q.push('```css');
-for (const l of styleLines) q.push(l);
-q.push('```');
+// Indented, not fenced: Aider switches to another fence when a chat file contains ``` lines,
+// and the local model then answers in a fence Aider ignores.
+for (const l of styleLines) q.push('    ' + l);
 q.push('');
 q.push('## family.halo (same keys and order as family.jagel)');
 q.push('');

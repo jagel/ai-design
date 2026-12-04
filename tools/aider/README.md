@@ -23,6 +23,7 @@ After a run: review `git diff`, run `pnpm lint`, `pnpm format:check`, `pnpm buil
 - `model-settings.yml`: `num_ctx: 32768` (the plan's minimum), `edit_format: whole`, no repo map.
 - Never send `design/*.dc.html` (about 35k tokens each). Extract the part the task needs into a small file instead.
 - Aider never commits (`--no-auto-commits`), but it may `git add` a new file it creates. The out-of-list check reports that.
+- **No ``` fence lines in chat files.** If any file in the chat (edited or `--read`) has a line starting with ```, Aider asks the model to use a different fence. qwen answers with ``` anyway, and Aider silently applies nothing. Use indented code in task inputs. The script warns when a file has fence lines.
 
 ## Measured on this PC (2026-12-04)
 
@@ -32,3 +33,4 @@ After a run: review `git diff`, run `pnpm lint`, `pnpm format:check`, `pnpm buil
 | Generation | about 22 tokens/s, 97% on the GPU, 32k context |
 | Small task (12 skeleton files, #5) | 43 s |
 | One-line edit | 5 s |
+| Whole `tokens.json` rewrite (10 KB in, about 5.8k tokens out, #15) | about 6.5 min |
