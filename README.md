@@ -2,39 +2,52 @@
 
 A standard UI kit for React and Angular projects. Jagel-UI provides one set of design tokens, one stylesheet, and thin component libraries for each framework, so every project looks and behaves the same.
 
-> **Status: in design.** No packages are published yet. This repo currently holds the design reference and the [implementation plan](docs/implementation-plan.md).
+> **Status: in development.** No packages are published yet. See the [implementation plan](docs/implementation-plan.md).
 
-## What's here now
+## Repo layout
 
 | Path | What it is |
 |---|---|
-| `Jagel UI Guidelines.dc.html` | The main design: tokens, foundations and components, in dark and light |
-| `Halo UI Guidelines.dc.html` | The Halo theme, in dark and light |
-| `_ds/` | The Nocturne design system the guidelines are based on |
-| `support.js`, `_runtime/` | The runtime that renders the guideline pages. Not part of the design |
-| `docs/implementation-plan.md` | How the libraries will be built and released |
+| `packages/tokens` | `@jagel/ui-tokens`: design tokens (colors, type, spacing, radii, shadows) as CSS variables, SCSS and TypeScript |
+| `packages/css` | `@jagel/ui-css`: component styles (`.jgl-*` classes); also usable with plain HTML |
+| `packages/react` | `@jagel/ui-react`: React components |
+| `packages/angular` | `@jagel/ui-angular`: Angular standalone components |
+| `apps/storybook-react`, `apps/storybook-angular` | Storybook for each framework |
+| `apps/docs` | The public docs site, combining both Storybooks |
+| `design/` | The original design reference: the Jagel and Halo guideline pages, the Nocturne design system they're based on, and their viewer runtime. Never edited |
+| `docs/` | The implementation plan and other design documents |
+| `tools/` | Repo tooling, such as the local-model task runner |
+| `user-stories/` | Story drafts, reviewed before they become GitHub issues |
 
-The pages and their runtime move into `design/` when the library is set up (Phase 0 of the plan).
+The packages are empty skeletons for now; Phase 1 of the plan starts with the tokens.
 
-### Viewing the design
+## Commands
 
-Double-click a guideline page to open it in a browser. This shows the page as it was exported. To see edits you've made, serve the folder and open the page through the server:
+Needs Node 26 (see `.nvmrc`) and pnpm 12.
 
 ```bash
-python3 -m http.server
+pnpm install        # install all workspace packages
+pnpm build          # build every package
+pnpm test           # test every package
+pnpm lint           # ESLint
+pnpm format         # Prettier (format:check to only check)
+pnpm changeset      # describe a change to a published package, for the changelog
+```
+
+The four `@jagel/ui-*` packages are versioned together. Changes are compared against `development`; releases are published from `master`.
+
+## Viewing the design
+
+Serve the folder and open a page through the server:
+
+```bash
+cd design && python3 -m http.server
 # open http://localhost:8000/Jagel%20UI%20Guidelines.dc.html
 ```
 
-## Planned packages
+Double-clicking a page also works, but it shows the page as it was exported and doesn't pick up edits.
 
-| Package | Purpose |
-|---|---|
-| `@jagel/ui-tokens` | Design tokens (colors, type, spacing, radii, shadows) as CSS variables, SCSS and TypeScript |
-| `@jagel/ui-css` | Component styles (`.jgl-*` classes); also usable with plain HTML |
-| `@jagel/ui-react` | React components |
-| `@jagel/ui-angular` | Angular standalone components |
-
-Planned usage, once published:
+## Planned usage
 
 ```bash
 npm i @jagel/ui-react     # or @jagel/ui-angular
@@ -49,9 +62,12 @@ Also planned:
 - Public Storybook docs at `https://jagel.github.io/ai-design/`.
 - A tool-agnostic AI guide (`SKILL.md` format) that teaches coding assistants how to use the kit.
 
-## Local model tasks
+## How work is done
 
-Routine tasks are delegated to a local model (qwen3-coder:30b through Aider) with `tools/qwen-task.sh`. See [tools/aider/README.md](tools/aider/README.md).
+- **Stories:** drafted in `user-stories/`, then created as GitHub issues once accepted. See [user-stories/README.md](user-stories/README.md).
+- **Branches:** `story/<issue#>_<model>` from `feature/beta`, merged by pull request.
+- **Agents:** every coding agent follows [AGENTS.md](AGENTS.md).
+- **Local model:** routine tasks are delegated to qwen3-coder:30b through Aider with `tools/qwen-task.sh`. See [tools/aider/README.md](tools/aider/README.md).
 
 ## License
 
