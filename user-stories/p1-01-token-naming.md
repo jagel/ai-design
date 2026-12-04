@@ -35,7 +35,7 @@ As the design-system owner, I want one table that maps every value on both pages
 ## Open points (need your decision)
 
 1. Halo has one `--shadow`. Should it get `shadow-sm|md|lg` derived from it (recommended), or keep one shadow?
-2. Should Halo use Jagel's space, radius and type scales (shared **base**), or its own?
+2. Should Halo use Jagel's space, radius and type scales (shared **base**), or its own? Note: the Halo page has its **own** scale today: headings at weight **600** (the Nocturne rule says 500 or less), radius 8/12/16/full, spacing 4/8/12/16/24/32/48, and control heights 32/40/48. Sharing the base would change how Halo looks; keeping its own means part of the "base" becomes per theme.
 3. Fonts: should `--jgl-font-sans` and `--jgl-font-mono` be per theme (Inter/JetBrains Mono vs. Geist/Geist Mono)? I recommend per theme.
 4. Should we keep `oklch()` as authored, or convert to hex for older browsers? I recommend keeping oklch, which is supported by all current browsers.
 
