@@ -1,0 +1,8 @@
+{
+  "name": "@jagel/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Jagel-UI docs site: composes the React and Angular Storybooks",
+  "license": "MIT",
+  "type": "module"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@jagel/ui-react",
+  "version": "0.0.0",
+  "description": "Jagel-UI React components",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jagel/ai-design.git",
+    "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
