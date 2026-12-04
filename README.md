@@ -14,8 +14,8 @@ A standard UI kit for React and Angular projects. Jagel-UI provides one set of d
 | `packages/angular` | `@jagel/ui-angular`: Angular standalone components |
 | `apps/storybook-react`, `apps/storybook-angular` | Storybook for each framework |
 | `apps/docs` | The public docs site, combining both Storybooks |
-| `design/` | The original design reference: the Jagel and Halo guideline pages, the Nocturne design system they're based on, and their viewer runtime. Never edited |
-| `docs/` | The implementation plan and other design documents |
+| `design/` | The original design reference: the Jagel guideline page (and the Halo example page), the Nocturne design system they're based on, and their viewer runtime. Never edited |
+| `docs/` | The implementation plan, the [theme standard](docs/theme-standard.md) and other design documents |
 | `tools/` | Repo tooling, such as the local-model task runner |
 | `user-stories/` | Story drafts, reviewed before they become GitHub issues |
 
@@ -54,7 +54,7 @@ npm i @jagel/ui-react     # or @jagel/ui-angular
 ```
 
 ```html
-<html data-theme="jagel-dark">   <!-- jagel-dark | jagel-light | halo-dark | halo-light -->
+<html data-theme="jagel-dark">   <!-- jagel-dark | jagel-light -->
 ```
 
 Also planned:

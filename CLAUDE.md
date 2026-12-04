@@ -16,6 +16,7 @@ Jagel-UI: a UI kit for React and Angular. It's a pnpm monorepo with four publish
 | `tools/qwen-task.sh`, `tools/aider/` | The local-model task runner and its settings |
 | `user-stories/` | Story drafts and `create_issues.py` |
 | `.changeset/` | Changesets config: the `@jagel/ui-*` packages are a fixed group, `baseBranch: development` |
+| `docs/theme-standard.md` | What every theme must meet; tested by `packages/tokens/scripts/theme-standard.mjs`, `check-values.mjs` and `contrast.mjs` |
 
 ## Commands
 
@@ -49,9 +50,9 @@ Toolchain: Node 26, pnpm 12, TypeScript 6.0 (pinned: typescript-eslint doesn't s
 Two UI-guideline pages exported from a Claude design project (sync metadata in `design/github.md`):
 
 - `Jagel UI Guidelines.dc.html`: the main guidelines page, built from the Nocturne design system (Inter / JetBrains Mono, `--jg-*` tokens, EN/ES strings).
-- `Halo UI Guidelines.dc.html`: a sibling page in the same format (Geist / Geist Mono), with its own type and shape scale.
+- `Halo UI Guidelines.dc.html`: an example page in the same format (Geist / Geist Mono). **Not used:** Halo was removed from the packages because it fails the theme standard (`docs/theme-standard.md`). Don't extract from it.
 
-These pages are the **source** for the tokens and component styles. Read them, but don't edit them. They stay as the reference until Storybook covers everything they show.
+The Jagel page is the **source** for the tokens and component styles. Read them, but don't edit them. They stay as the reference until Storybook covers everything they show.
 
 ### Viewing
 

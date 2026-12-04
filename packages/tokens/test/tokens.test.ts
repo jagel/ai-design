@@ -24,13 +24,7 @@ group('tokens.css', () => {
   });
 
   it('has :root plus one block per theme', () => {
-    expect(Object.keys(blocks(css))).toEqual([
-      ':root',
-      '[data-theme="jagel-dark"]',
-      '[data-theme="jagel-light"]',
-      '[data-theme="halo-dark"]',
-      '[data-theme="halo-light"]',
-    ]);
+    expect(Object.keys(blocks(css))).toEqual([':root', '[data-theme="jagel-dark"]', '[data-theme="jagel-light"]']);
   });
 
   it('only defines --jgl-* variables', () => {
@@ -52,8 +46,8 @@ group('tokens.css', () => {
 });
 
 group('tokens.js', () => {
-  it('lists the four themes, jagel-dark first and default', () => {
-    expect(out['tokens.js']).toContain('export const themes = ["jagel-dark","jagel-light","halo-dark","halo-light"];');
+  it('lists the themes, jagel-dark first and default', () => {
+    expect(out['tokens.js']).toContain('export const themes = ["jagel-dark","jagel-light"];');
     expect(out['tokens.js']).toContain('export const defaultTheme = "jagel-dark";');
   });
 });
@@ -63,7 +57,7 @@ group('contrast (WCAG)', () => {
   const key = (r: { theme: string; fg: string; bg: string }) => `${r.theme}: ${r.fg} on ${r.bg}`;
 
   it('checks every pair in every theme', () => {
-    expect(results.length).toBe(4 * 29);
+    expect(results.length).toBe(2 * 29);
   });
 
   it('has no failing pair except the known ones waiting for a decision', () => {
