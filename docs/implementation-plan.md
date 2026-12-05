@@ -91,12 +91,12 @@ ai-design/
 
 ## Phase 2 — `@jagel/ui-css`
 
-1. Port the component styles from the guideline pages to plain CSS that reads only `--jgl-*` variables. Claude ports Button first to set the pattern. **[qwen]** ports the rest one component at a time, from extracted CSS snippets rather than the whole page; Claude ports Dropdown, DropdownButton and Navbar. Starting set, from what the pages already show:
+1. Port the component styles from the Jagel page to plain CSS that reads only `--jgl-*` variables. Claude ports Button first to set the pattern. **[qwen]** ports the rest one component at a time, from extracted CSS snippets rather than the whole page; Claude ports Dropdown, DropdownButton and Navbar. Starting set, from what the pages already show:
    - **Foundations:** reset/base, typography, layout helpers, focus ring
    - **Components:** Button (primary outlined, secondary, ghost), IconButton, TextLine (text field), Dropdown (select), DropdownButton (menu button), Table, Navbar (with popover, drawer and menu pieces), Tag, Card
-2. Follow the Nocturne rules: hover and pressed states from the accent ramp, a 2px `:focus-visible` accent ring, headings at weight 500 or less, disabled at 45% opacity.
+2. Follow the Nocturne rules: hover and pressed states from the accent ramp, a `:focus-visible` focus-colored border with a 3px `--jgl-focus-soft` ring (the page's pattern), headings at weight 500 or less, disabled at 45% opacity.
 3. Output `dist/jagel-ui.css` (tokens + base + components) plus per-component files for projects that want to load only some.
-4. Fonts: document the Google Fonts links (Inter, JetBrains Mono, Geist, Geist Mono) and also offer an optional `fonts.css` that loads them.
+4. Fonts: document the Google Fonts links (Inter, JetBrains Mono) and also offer an optional `fonts.css` that loads them.
 5. Includes the `jagel-ui-ai` copy command (Phase 6).
 6. Stylelint rule: no raw hex or px values where a token exists.
 
@@ -149,7 +149,7 @@ ai/jagel-ui/
 
 - One Storybook can't run React and Angular together, so there are two (`apps/storybook-react`, `apps/storybook-angular`), combined with **Storybook composition** into one site (`apps/docs`).
 - Docs pages: Introduction and install, Themes (with a live switcher), Foundations (color, type, space, elevation, icons), Design rules (the do and don't list), Changelog.
-- A toolbar switcher for the four themes on every story.
+- A toolbar switcher for the themes (`jagel-dark`, `jagel-light`) on every story.
 - **[qwen]**: stories for each component, copied from the Button story in each framework, and first drafts of the Foundations pages. Claude writes the Introduction, Themes and Design rules pages.
 - Deployed to GitHub Pages at `https://jagel.github.io/ai-design/` (or a custom domain later).
 - The `design/` `.dc.html` pages stay as the original reference. Once Storybook covers everything they show, they can be retired.
@@ -157,7 +157,7 @@ ai/jagel-ui/
 ## Phase 8 — CI and release
 
 - **`ci.yml`** (on every PR): install, lint, build all packages, test, build Storybook, and check that the generated AI references are up to date.
-- **`release.yml`** (on push to `main`): the Changesets action opens a "Version packages" PR. Merging it:
+- **`release.yml`** (on push to `master`): the Changesets action opens a "Version packages" PR. Merging it:
   1. publishes the four packages to npm with provenance (through npm trusted publishing from GitHub Actions, so no long-lived token is needed);
   2. creates a GitHub Release with the changelog and attaches the AI guide zip;
   3. deploys Storybook to GitHub Pages.
@@ -177,3 +177,5 @@ ai/jagel-ui/
 4. Storybook is published on GitHub Pages.
 5. Routine tasks are delegated to the local qwen3-coder:30b model through Aider; Claude reviews every result.
 6. Halo removed (2026-12-04, #21): it was only an example and failed the [theme standard](theme-standard.md). Jagel is the theme in use. The Halo page stays in `design/` as a reference.
+7. Release mode (2026-12-04, until 0.1.0 is published): epics and stories go straight to GitHub issues, one branch and one PR per epic (`story/claude_qwen_<epic#>`). 0.1.0 ships the CSS for the foundations, Button, IconButton and TextLine; the other components follow in 0.x.
+8. Focus style (2026-12-04, #25): components follow the Jagel page (a focus-colored border with a 3px `--jgl-focus-soft` ring), not Nocturne's 2px outline, which stays as the base fallback.

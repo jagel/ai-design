@@ -87,5 +87,5 @@ The packages must look like the pages. The rules in AGENTS.md come from Nocturne
 - Take colors, spacing, radii and shadows from tokens. Don't hard-code new hex or px values, and use no pure black or white.
 - Primary buttons are outlined (accent border on transparent), not filled. Don't flood areas with the accent.
 - Headings weigh at most 500. Hierarchy comes from size and space. Layouts are left-aligned and compact.
-- Theme every interactive element's hover and pressed states from the accent ramp, and use a `:focus-visible` 2px accent outline. Never leave browser defaults.
+- Theme every interactive element's hover and pressed states from the accent ramp, and give it a `:focus-visible` state that switches the border (and label) to `--jgl-focus` with a 3px `--jgl-focus-soft` ring, as on the Jagel page (plain elements get a 2px `--jgl-focus` outline from the base styles). Never leave browser defaults.
 - For paragraph-size accent text, use the light text step (`--jgl-primary-text`), not the base accent, which only reaches about 3:1 contrast.

@@ -36,7 +36,7 @@ A pair that fails can only ship if it's listed in `packages/tokens/contrast-know
 | **No pure black or white** colors. Translucent black is allowed for shadows and scrims | `scripts/theme-standard.mjs` |
 | Low chroma everywhere except a single accent (`primary`). Don't flood areas with the accent | Review |
 | **Primary buttons are outlined** (accent border on transparent), not filled | Components (Phase 2) |
-| Every interactive element has hover and pressed states from the accent ramp, and a **2px `:focus-visible` accent ring**. Never browser defaults | Components (Phase 2) |
+| Every interactive element has hover and pressed states from the accent ramp, and a **visible `:focus-visible` state**: the border (and label) switch to `--jgl-focus` with a 3px `--jgl-focus-soft` ring, as on the Jagel page. Elements without their own style get a 2px `--jgl-focus` outline from the base styles. Never browser defaults | Components (Phase 2) |
 | Disabled is 45% opacity | Components (Phase 2) |
 | Paragraph-size accent text uses `--jgl-<role>-text`, not the base accent | Components (Phase 2) and review |
 | Layouts are left-aligned and compact | Review |

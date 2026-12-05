@@ -4,6 +4,26 @@
   "description": "Jagel-UI component styles (.jgl-* classes); also usable with plain HTML",
   "license": "MIT",
   "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./dist/jagel-ui.css",
+    "./jagel-ui.css": "./dist/jagel-ui.css",
+    "./base.css": "./dist/base.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./components/*": "./dist/components/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "test": "stylelint \"src/**/*.css\" && node scripts/build.mjs && vitest run"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jagel/ai-design.git",
@@ -11,5 +31,12 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "@jagel/ui-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "stylelint": "^18.2.0",
+    "vitest": "5.1.2"
   }
 }
