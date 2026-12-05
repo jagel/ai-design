@@ -54,7 +54,7 @@ describe('JglTextLine', () => {
   });
 
   it('reactive forms: the input shows the control value "ada@example.com"; typing "grace@example.com" updates email.value; email.setValue("x@y.z") then fixture.detectChanges() updates the input value; email.disable() then fixture.detectChanges() disables the input; blur (dispatchEvent(new Event("blur"))) marks the control touched', () => {
-    const { fixture, input, el } = setupReactive();
+    const { fixture, input } = setupReactive();
     const host = fixture.componentInstance;
 
     // Check initial value
