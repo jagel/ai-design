@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['design/**', '**/dist/**', '**/build/**', '**/coverage/**', '**/storybook-static/**', '**/.angular/**'],
+    ignores: ['design/**', '**/dist/**', '**/build/**', '**/coverage/**', '**/storybook-static/**', '**/.angular/**', '**/out-tsc/**', 'packages/angular/icons/phosphor.ts'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/lib",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "types": []
+  },
+  "angularCompilerOptions": { "compilationMode": "partial" },
+  "include": ["src/**/*.ts", "icons/**/*.ts"],
+  "exclude": ["**/*.spec.ts", "src/testing/**"]
+}
