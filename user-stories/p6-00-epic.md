@@ -41,7 +41,7 @@ The work runs Claude → qwen → Claude, so it's three stories (one per run of 
 
 ## Notes / design
 
-- **Existing issues:** release mode already created #36 (this epic), #37 and #38. They're hidden while jagelbot is flagged, and they split the work differently (Claude all in one, qwen examples). Once these drafts are Accepted, Claude will edit #36–#38 to match them and add a new issue for p6-03, instead of creating duplicates.
-- **Branches:** one branch per story, as in `user-stories/README.md`, unless you want one per epic as in release mode.
+- **Existing issues:** release mode created #36–#38 as jagelbot; they're hidden while the account is flagged and are replaced by the issues created from these drafts (under jagel's account). Close #36–#38 as superseded once jagelbot is back.
+- **Branch:** one branch and one PR for the whole epic, `story/claude_qwen_<epic#>` from `feature/beta`; every commit says which story it's for (`Refs #N`), and qwen-written work is marked.
 - **Version header:** every file starts with `<!-- Jagel-UI vX.Y.Z -->` and a `Jagel-UI vX.Y.Z` line, taken from the packages' version (all four are versioned together).
-- **Open question, generator tooling:** the plan names react-docgen-typescript for the React props. Claude proposes using the TypeScript compiler API directly instead (TypeScript is already a dependency, it reads the same types, and it also works for the Angular `input()` signals, so it's one tool and no new dependency). Say if you'd rather keep react-docgen-typescript.
+- **Generator tooling (decided):** the TypeScript compiler API, not react-docgen-typescript. TypeScript is already a dependency, it reads the same types, and it also covers the Angular `input()` signals: one tool, no new dependency.

@@ -8,7 +8,7 @@ Reviewed by:
 - **Owner (recommended):** qwen
 - **Labels:** story, agent:qwen, phase:6
 - **Milestone:** 0.1.0
-- **Branch from:** `feature/beta` (after p6-01 is merged)
+- **Branch:** the epic branch `story/claude_qwen_<epic#>`, after the previous story
 
 ## Who can work on it
 

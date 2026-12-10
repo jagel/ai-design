@@ -8,7 +8,7 @@ Reviewed by: jagel
 - **Owner (recommended):** claude
 - **Labels:** story, agent:claude, phase:6
 - **Milestone:** 0.1.0
-- **Branch from:** `feature/beta`
+- **Branch:** the epic branch `story/claude_qwen_<epic#>`, from `feature/beta`
 
 ## Who can work on it
 
@@ -33,7 +33,7 @@ As a developer using an AI assistant, I want a guide that tells the assistant ho
 
 - **Files to create:**
   - `ai/jagel-ui/SKILL.md`: purpose, install (CSS only, React, Angular), the core rules above, the theme switch (CSS attribute, `ThemeProvider`/`useTheme`, `JglThemeService`), a short do/don't list, and pointers to each reference file.
-  - `tools/ai-guide/generate.mjs` (`pnpm ai:generate`): writes the generated sections of `references/react.md` and `references/angular.md` (one props/inputs table per component: name, type, default, description from the JSDoc), and all of `references/tokens.md` and `references/themes.md` (every token per group, and each theme's values). Uses the TypeScript compiler API (see the epic's open question). Generated sections sit between `<!-- generated:start -->` / `<!-- generated:end -->` markers, so hand-written examples around them are kept.
+  - `tools/ai-guide/generate.mjs` (`pnpm ai:generate`): writes the generated sections of `references/react.md` and `references/angular.md` (one props/inputs table per component: name, type, default, description from the JSDoc), and all of `references/tokens.md` and `references/themes.md` (every token per group, and each theme's values). Uses the TypeScript compiler API (decided in the epic). Generated sections sit between `<!-- generated:start -->` / `<!-- generated:end -->` markers, so hand-written examples around them are kept.
   - `pnpm ai:generate --check`: exits non-zero when a generated file is out of date (Phase 8 CI will call it).
   - `tools/ai-guide/check-examples.mjs` (`pnpm ai:check-examples`): extracts the fenced code blocks from `react.md`, `angular.md` and `patterns.md` and checks them:
     - ```` ```tsx ```` blocks are type-checked against `@jagel/ui-react`'s source.
