@@ -104,7 +104,7 @@ ai-design/
 
 - React: `@phosphor-icons/react`, wrapped in `<Icon name="…" size weight />` so the default sizes and weights match the design.
 - Angular: a `<jgl-icon>` component that renders SVGs from `@phosphor-icons/core`. Only icons that are used get bundled.
-- Guideline pages: done with a script and a reviewed MDI → Phosphor name-mapping table, not by an LLM. **[qwen]** may draft the mapping table; Claude reviews it. The script replaces the MDI CDN stylesheet and the 62 `mdi-*` references in the Jagel page with Phosphor equivalents, using `@phosphor-icons/web` from a CDN, since the page is static HTML. The Halo example page is left as it is (Halo was removed, #21).
+- Guideline pages: done with a script and a reviewed MDI → Phosphor name-mapping table, not by an LLM. **[qwen]** may draft the mapping table; Claude reviews it. The mapping is `tools/icons/mdi-phosphor.json` (#28, checked by `pnpm icons:check`); defaults are in [icons.md](icons.md). **Converting the page itself is deferred** (#29): `design/` is never edited and the page isn't part of 0.1.0. The Halo example page is left as it is.
 
 ## Phase 4 — `@jagel/ui-react`
 

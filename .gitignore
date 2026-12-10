@@ -50,3 +50,7 @@ Thumbs.db
 
 # Local model task logs
 tools/aider/logs/
+
+# Generated Angular icon data (scripts/icons.mjs)
+packages/angular/icons/phosphor.ts
+packages/angular/out-tsc/

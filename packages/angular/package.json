@@ -4,6 +4,12 @@
   "description": "Jagel-UI Angular standalone components",
   "license": "MIT",
   "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "build": "node scripts/icons.mjs && ng build",
+    "test": "node scripts/icons.mjs && ng test"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jagel/ai-design.git",
@@ -11,5 +17,34 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=22.0.0",
+    "@angular/common": ">=22.0.0",
+    "@angular/forms": ">=22.0.0",
+    "@angular/cdk": ">=22.0.0"
+  },
+  "dependencies": {
+    "@jagel/ui-css": "workspace:*",
+    "@jagel/ui-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cdk": "^22.3.2",
+    "@angular/cli": "^22.3.0",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@phosphor-icons/core": "^2.1.1",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "ng-packagr": "^22.3.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1",
+    "typescript": "~6.0.3",
+    "vitest": "5.1.2"
   }
 }
