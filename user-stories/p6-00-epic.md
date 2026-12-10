@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: jagel
 
 # Phase 6: AI guide (`ai/jagel-ui/`)
 

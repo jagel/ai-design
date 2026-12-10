@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: jagel
 
 # AI guide core: SKILL.md, generators, example checker and the pattern examples
 
