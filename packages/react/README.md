@@ -64,6 +64,19 @@ function ThemeToggle() {
 
 Props: `defaultTheme` (default `jagel-dark`), and `storageKey` (default `jgl-theme`; pass `null` to not store it).
 
+## AI guide
+
+This package includes a guide that teaches AI assistants (Claude, Copilot, or any agent) how to build UI with Jagel-UI: the rules, every component's props, the tokens, and checked examples. Copy it into your project, where your assistant reads it:
+
+```sh
+npx jagel-ui-ai --target claude    # .claude/skills/jagel-ui/
+npx jagel-ui-ai --target copilot   # .github/skills/jagel-ui/
+npx jagel-ui-ai --target agents    # .agents/jagel-ui/
+npx jagel-ui-ai --target docs/ai   # any other folder
+```
+
+Run it again after upgrading Jagel-UI. It won't replace a guide from a newer version unless you add `--force`. The guide is also in the package, under `dist/ai/`.
+
 ## License
 
 MIT

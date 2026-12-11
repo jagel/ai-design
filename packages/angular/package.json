@@ -7,7 +7,7 @@
   "sideEffects": false,
   "scripts": {
     "icons": "node scripts/icons.mjs",
-    "build": "node scripts/icons.mjs && ng build",
+    "build": "node scripts/icons.mjs && ng build && node ../../tools/ai-guide/copy.mjs dist/ai --bin dist/package.json",
     "test": "node scripts/icons.mjs && ng test"
   },
   "repository": {

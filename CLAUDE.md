@@ -30,7 +30,7 @@ pnpm format:check     # prettier --check . (design/ and *.md are ignored)
 pnpm changeset
 pnpm ai:generate          # regenerate the AI guide's API reference (ai/jagel-ui/); --check to verify
 pnpm ai:check-examples    # type-check and lint the guide's examples
-pnpm ai:test              # tests for those two tools
+pnpm ai:test              # tests for those tools and the jagel-ui-ai command
 ```
 
 After changing a component's props, its doc comments or the tokens, run `pnpm ai:generate` and commit the result. Details: `tools/ai-guide/README.md`.
