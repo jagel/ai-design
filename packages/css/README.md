@@ -117,6 +117,19 @@ Toolbars use ghost and neutral. Use soft, outline or solid only for emphasis.
 
 The package lints its own CSS. It flags raw colors, classes without the `jgl-` prefix, and a px value that equals a token (for example, `border-radius: 14px` instead of `var(--jgl-radius-lg)`).
 
+## AI guide
+
+This package includes a guide that teaches AI assistants (Claude, Copilot, or any agent) how to build UI with Jagel-UI: the rules, every component's props, the tokens, and checked examples. Copy it into your project, where your assistant reads it:
+
+```sh
+npx jagel-ui-ai --target claude    # .claude/skills/jagel-ui/
+npx jagel-ui-ai --target copilot   # .github/skills/jagel-ui/
+npx jagel-ui-ai --target agents    # .agents/jagel-ui/
+npx jagel-ui-ai --target docs/ai   # any other folder
+```
+
+Run it again after upgrading Jagel-UI. It won't replace a guide from a newer version unless you add `--force`. The guide is also in the package, under `dist/ai/`.
+
 ## License
 
 MIT

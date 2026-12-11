@@ -14,11 +14,14 @@
     },
     "./package.json": "./package.json"
   },
+  "bin": {
+    "jagel-ui-ai": "dist/ai/jagel-ui-ai.mjs"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && node ../../tools/ai-guide/copy.mjs dist/ai",
     "typecheck": "tsc -p tsconfig.json",
     "test": "tsc -p tsconfig.json && vitest run"
   },

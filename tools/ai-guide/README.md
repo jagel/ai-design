@@ -18,10 +18,19 @@ pnpm ai:generate              # write the generated parts and the version header
 pnpm ai:generate --check      # exit 1 if anything is out of date (for CI); writes nothing
 pnpm ai:check-examples        # check the examples in the hand-written files
 pnpm ai:check-examples <file> # check another Markdown file
-pnpm ai:test                  # tests for the checker (fixtures in test/fixtures/)
+pnpm ai:test                  # tests for the checker and the jagel-ui-ai command
 ```
 
 Run `pnpm ai:generate` after changing a component's props, its doc comments, or the tokens, and commit the result.
+
+## Shipping it in the packages
+
+The builds of `@jagel/ui-react`, `@jagel/ui-css` and `@jagel/ui-angular` end with `node ../../tools/ai-guide/copy.mjs dist/ai`. It runs `pnpm ai:generate --check` first, so **a stale guide fails the package build**. Then it copies `ai/jagel-ui/` and the command (`cli.mjs`, as `jagel-ui-ai.mjs`) into `dist/ai/`.
+
+- **React and CSS** publish their package folder, so their `package.json` has `"bin": { "jagel-ui-ai": "dist/ai/jagel-ui-ai.mjs" }`.
+- **Angular** publishes `dist/` with the `package.json` that ng-packagr writes, so `copy.mjs --bin dist/package.json` adds `"bin": { "jagel-ui-ai": "ai/jagel-ui-ai.mjs" }` to it.
+
+`cli.mjs` (`npx jagel-ui-ai --target <claude|copilot|agents|path> [--force]`) has no dependencies. The folder for each tool is in its `TARGETS` map: change it there when a tool moves its folder. It refuses to replace a guide from a newer version unless `--force` is given, and it prints every file it copied. All three packages ship the same command, so when several are installed, whichever npm links is fine.
 
 ## How the generation works
 

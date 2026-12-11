@@ -13,6 +13,8 @@ Jagel-UI is a UI kit for React and Angular with a calm, dark-first look: a dark 
 
 Read this file first, then the reference for the framework you're working in.
 
+This guide ships in `@jagel/ui-react`, `@jagel/ui-angular` and `@jagel/ui-css`. To put it where an assistant reads it, run `npx jagel-ui-ai --target <claude|copilot|agents|folder>` in the project; run it again after upgrading Jagel-UI.
+
 | File | What's in it |
 |---|---|
 | `references/react.md` | Every React component and its props, with examples |
