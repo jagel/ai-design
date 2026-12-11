@@ -78,7 +78,15 @@ A row of actions: an outline Button is the default, `ghost` for the quiet one, a
 ```tsx
 import { Button } from '@jagel/ui-react';
 
-export function EditorActions({ onCancel, onSave, onPublish }: { onCancel: () => void; onSave: () => void; onPublish: () => void }) {
+export function EditorActions({
+  onCancel,
+  onSave,
+  onPublish,
+}: {
+  onCancel: () => void;
+  onSave: () => void;
+  onPublish: () => void;
+}) {
   return (
     <div className="jgl-cluster" data-gap="3">
       <Button variant="ghost" onClick={onCancel}>
@@ -173,7 +181,39 @@ A Phosphor icon with the Jagel defaults. Takes the text color (`currentColor`).
 
 ### Examples
 
-_No examples yet._
+Next to text that already says the same thing, an icon is decorative: no `label`. It takes the text color, so it follows the theme and the parent's state.
+
+```tsx
+import { CheckCircleIcon, CircleNotchIcon } from '@phosphor-icons/react';
+import { Icon } from '@jagel/ui-react';
+
+export function SaveStatus({ saving }: { saving: boolean }) {
+  return (
+    <span className="jgl-cluster" data-gap="2">
+      <Icon icon={saving ? CircleNotchIcon : CheckCircleIcon} size="sm" />
+      {saving ? 'Saving…' : 'All changes saved'}
+    </span>
+  );
+}
+```
+
+Sizes `sm` / `md` / `lg` (17 / 20 / 23px) match the control sizes. Use `weight="fill"` only for a selected state, and give a standalone icon that carries meaning a `label`:
+
+```tsx
+import { StarIcon } from '@phosphor-icons/react';
+import { Icon } from '@jagel/ui-react';
+
+export function IconOptions({ starred }: { starred: boolean }) {
+  return (
+    <div className="jgl-cluster" data-gap="3">
+      <Icon icon={StarIcon} size="sm" />
+      <Icon icon={StarIcon} />
+      <Icon icon={StarIcon} size="lg" />
+      <Icon icon={StarIcon} weight={starred ? 'fill' : 'regular'} label={starred ? 'Starred' : 'Not starred'} />
+    </div>
+  );
+}
+```
 
 ## IconButton
 
@@ -195,7 +235,59 @@ Also takes every native `<button>` attribute except `color` (`onClick`, `disable
 
 ### Examples
 
-_No examples yet._
+Row actions: one icon per button, and the `label` names the action (it becomes the accessible name and the tooltip). `color="error"` marks the destructive one.
+
+```tsx
+import { PencilSimpleIcon, CopyIcon, TrashIcon } from '@phosphor-icons/react';
+import { Icon, IconButton } from '@jagel/ui-react';
+
+export function RowActions({
+  onEdit,
+  onDuplicate,
+  onDelete,
+}: {
+  onEdit: () => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+}) {
+  return (
+    <div className="jgl-cluster" data-gap="2">
+      <IconButton label="Edit" onClick={onEdit}>
+        <Icon icon={PencilSimpleIcon} />
+      </IconButton>
+      <IconButton label="Duplicate" onClick={onDuplicate}>
+        <Icon icon={CopyIcon} />
+      </IconButton>
+      <IconButton label="Delete" color="error" onClick={onDelete}>
+        <Icon icon={TrashIcon} />
+      </IconButton>
+    </div>
+  );
+}
+```
+
+A badge shows a count (hidden at 0). Put the tooltip below for buttons at the top of the page, and use `variant="solid"` for at most one action:
+
+```tsx
+import { BellIcon, GearIcon, PlusIcon } from '@phosphor-icons/react';
+import { Icon, IconButton } from '@jagel/ui-react';
+
+export function HeaderActions({ unread, onAdd }: { unread: number; onAdd: () => void }) {
+  return (
+    <div className="jgl-cluster" data-gap="2">
+      <IconButton label="Notifications" badge={unread} tooltipPlacement="bottom">
+        <Icon icon={BellIcon} />
+      </IconButton>
+      <IconButton label="Settings" variant="outline">
+        <Icon icon={GearIcon} />
+      </IconButton>
+      <IconButton label="Add item" variant="solid" onClick={onAdd}>
+        <Icon icon={PlusIcon} />
+      </IconButton>
+    </div>
+  );
+}
+```
 
 ## TextLine
 
@@ -216,7 +308,51 @@ Also takes every native `<input>` attribute except `placeholder` (`value`, `onCh
 
 ### Examples
 
-_No examples yet._
+Fields stack in a `.jgl-stack`. Use the right `type`, `name` and `autoComplete`, so browsers and password managers can fill them; `helper` explains the field before anything goes wrong.
+
+```tsx
+import { TextLine } from '@jagel/ui-react';
+
+export function ContactFields() {
+  return (
+    <div className="jgl-stack" data-gap="6">
+      <TextLine label="Full name" name="name" autoComplete="name" required />
+      <TextLine
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="email"
+        helper="We only use it to send receipts."
+      />
+      <TextLine label="Phone" type="tel" name="phone" autoComplete="tel" />
+      <TextLine label="Account ID" defaultValue="ACME-2041" disabled />
+    </div>
+  );
+}
+```
+
+Show an error only after the user leaves the field (or submits), never on the first keystroke. A string in `error` replaces the helper:
+
+```tsx
+import { useState } from 'react';
+import { TextLine } from '@jagel/ui-react';
+
+export function UsernameField() {
+  const [value, setValue] = useState('');
+  const [touched, setTouched] = useState(false);
+
+  return (
+    <TextLine
+      label="Username"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      onBlur={() => setTouched(true)}
+      helper="3 to 20 letters or numbers"
+      error={touched && !/^[a-z0-9]{3,20}$/i.test(value) ? 'Use 3 to 20 letters or numbers' : false}
+    />
+  );
+}
+```
 
 ## ThemeProvider
 
@@ -232,7 +368,20 @@ Sets `data-theme` on `<html>` and remembers the choice.
 
 ### Examples
 
-_No examples yet._
+Wrap the whole app once (see Setup). The options set the theme for first-time visitors and the `localStorage` key:
+
+```tsx
+import type { ReactNode } from 'react';
+import { ThemeProvider } from '@jagel/ui-react';
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <ThemeProvider defaultTheme="jagel-light" storageKey="acme-theme">
+      {children}
+    </ThemeProvider>
+  );
+}
+```
 
 ## useTheme()
 
@@ -250,4 +399,24 @@ Returns `ThemeContextValue`:
 
 ### Examples
 
-_No examples yet._
+A theme switch in a header. For a setting with every theme listed, see the theme setting in patterns.md.
+
+```tsx
+import { MoonIcon, SunIcon } from '@phosphor-icons/react';
+import { Icon, IconButton, useTheme } from '@jagel/ui-react';
+
+// Render it inside <ThemeProvider>: useTheme() throws outside it.
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  const dark = theme === 'jagel-dark';
+
+  return (
+    <IconButton
+      label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      onClick={() => setTheme(dark ? 'jagel-light' : 'jagel-dark')}
+    >
+      <Icon icon={dark ? SunIcon : MoonIcon} />
+    </IconButton>
+  );
+}
+```
