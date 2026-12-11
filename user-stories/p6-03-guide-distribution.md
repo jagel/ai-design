@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: jagel
 
 # Ship the AI guide in the packages and add the `jagel-ui-ai` command
 

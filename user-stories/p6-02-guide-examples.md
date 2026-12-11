@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: jagel
 
 # AI guide examples for the remaining components and patterns
 
