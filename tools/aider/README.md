@@ -24,6 +24,8 @@ After a run: review `git diff`, run `pnpm lint`, `pnpm format:check`, `pnpm buil
 - Never send `design/*.dc.html` (about 35k tokens each). Extract the part the task needs into a small file instead.
 - Aider never commits (`--no-auto-commits`), but it may `git add` a new file it creates. The out-of-list check reports that.
 - **No ``` fence lines in chat files.** If any file in the chat (edited or `--read`) has a line starting with ```, Aider asks the model to use a different fence. qwen answers with ``` anyway, and Aider silently applies nothing. Use indented code in task inputs. The script warns when a file has fence lines.
+- **Never name a git-ignored file.** Aider skips edits to files that match `.gitignore` ("Skipping edits … that matches gitignore spec"), so the run changes nothing. A scratch folder for qwen's output must be untracked but not ignored (and deleted before committing).
+- **Markdown with code fences:** to have qwen write examples for a Markdown file full of ``` blocks, let it write plain code files and put them into the Markdown yourself (see #58).
 - **Ask for full paths when a task writes more than one file.** qwen sometimes labels a file with only its name (`IconButton.tsx`), and Aider then creates it at the repo root while the real target stays empty. Put this in the task: "put its FULL path from the repository root on the line before the code block". If it happens, move the files into place (the out-of-list check reports them).
 
 ## Measured on this PC (2026-12-04)
