@@ -15,7 +15,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "changeset": "changeset",
-    "icons:check": "node tools/icons/check.mjs"
+    "icons:check": "node tools/icons/check.mjs",
+    "ai:generate": "node tools/ai-guide/generate.mjs",
+    "ai:check-examples": "node tools/ai-guide/check-examples.mjs",
+    "ai:test": "node --test tools/ai-guide/test/"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
