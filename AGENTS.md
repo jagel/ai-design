@@ -31,6 +31,7 @@ Rules for every coding agent working in this repo (Claude, qwen through Aider, o
 - ESLint: no unused variables, no `any`.
 - Every file ends with a newline.
 - Before you finish, the change must pass `pnpm lint`, `pnpm format:check`, `pnpm build` and `pnpm test`.
+- Changed a component's props, its doc comments or the tokens? Run `pnpm ai:generate`. Never edit between `<!-- generated:start -->` and `<!-- generated:end -->` in `ai/jagel-ui/`.
 
 ## Never read or send
 

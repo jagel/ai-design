@@ -54,3 +54,6 @@ tools/aider/logs/
 # Generated Angular icon data (scripts/icons.mjs)
 packages/angular/icons/phosphor.ts
 packages/angular/out-tsc/
+
+# AI guide example checker (tools/ai-guide/check-examples.mjs), removed after each run
+packages/angular/.ai-examples/
