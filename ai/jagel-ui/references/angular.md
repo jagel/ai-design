@@ -198,7 +198,58 @@ A Phosphor icon with the Jagel defaults: `<jgl-icon [icon]="phTrash" />`. Import
 
 ### Examples
 
-_No examples yet._
+Next to text that already says the same thing, an icon is decorative: no `label`. It takes the text color, so it follows the theme and the parent's state.
+
+```ts
+import { Component, input } from '@angular/core';
+import { JglIcon } from '@jagel/ui-angular';
+import { phCircleNotch, phCheckCircle } from '@jagel/ui-angular/icons';
+
+@Component({
+  selector: 'app-save-status',
+  imports: [JglIcon],
+  template: `
+    <span class="jgl-cluster" data-gap="2">
+      <jgl-icon [icon]="saving() ? phCircleNotch : phCheckCircle" size="sm" />
+      {{ saving() ? 'Saving…' : 'All changes saved' }}
+    </span>
+  `,
+})
+export class SaveStatusComponent {
+  readonly saving = input(false);
+  protected readonly phCircleNotch = phCircleNotch;
+  protected readonly phCheckCircle = phCheckCircle;
+}
+```
+
+Sizes `sm` / `md` / `lg` (17 / 20 / 23px) match the control sizes. Use `weight="fill"` only for a selected state, and give a standalone icon that carries meaning a `label`:
+
+```ts
+import { Component, input } from '@angular/core';
+import { JglIcon } from '@jagel/ui-angular';
+import { phStar } from '@jagel/ui-angular/icons';
+
+@Component({
+  selector: 'app-icon-options',
+  imports: [JglIcon],
+  template: `
+    <div class="jgl-cluster" data-gap="3">
+      <jgl-icon [icon]="phStar" size="sm" />
+      <jgl-icon [icon]="phStar" />
+      <jgl-icon [icon]="phStar" size="lg" />
+      <jgl-icon
+        [icon]="phStar"
+        [weight]="starred() ? 'fill' : 'regular'"
+        [label]="starred() ? 'Starred' : 'Not starred'"
+      />
+    </div>
+  `,
+})
+export class IconOptionsComponent {
+  readonly starred = input(false);
+  protected readonly phStar = phStar;
+}
+```
 
 ## JglIconButton
 
@@ -222,7 +273,72 @@ An attribute on a native `<button>`: every native attribute and event (`disabled
 
 ### Examples
 
-_No examples yet._
+Row actions: one icon per button, and the `label` names the action (it becomes the accessible name and the tooltip). `color="error"` marks the destructive one.
+
+```ts
+import { Component, output } from '@angular/core';
+import { JglIconButton, JglIcon } from '@jagel/ui-angular';
+import { phPencilSimple, phCopy, phTrash } from '@jagel/ui-angular/icons';
+
+@Component({
+  selector: 'app-row-actions',
+  imports: [JglIconButton, JglIcon],
+  template: `
+    <div class="jgl-cluster" data-gap="2">
+      <button jgl-icon-button label="Edit" (click)="edit.emit()">
+        <jgl-icon [icon]="phPencilSimple" />
+      </button>
+      <button jgl-icon-button label="Duplicate" (click)="duplicate.emit()">
+        <jgl-icon [icon]="phCopy" />
+      </button>
+      <button jgl-icon-button label="Delete" color="error" (click)="remove.emit()">
+        <jgl-icon [icon]="phTrash" />
+      </button>
+    </div>
+  `,
+})
+export class RowActionsComponent {
+  readonly edit = output();
+  readonly duplicate = output();
+  readonly remove = output();
+  protected readonly phPencilSimple = phPencilSimple;
+  protected readonly phCopy = phCopy;
+  protected readonly phTrash = phTrash;
+}
+```
+
+A badge shows a count (hidden at 0). Put the tooltip below for buttons at the top of the page, and use `variant="solid"` for at most one action:
+
+```ts
+import { Component, input, output } from '@angular/core';
+import { JglIconButton, JglIcon } from '@jagel/ui-angular';
+import { phBell, phGear, phPlus } from '@jagel/ui-angular/icons';
+
+@Component({
+  selector: 'app-header-actions',
+  imports: [JglIconButton, JglIcon],
+  template: `
+    <div class="jgl-cluster" data-gap="2">
+      <button jgl-icon-button label="Notifications" [badge]="unread()" tooltipPlacement="bottom">
+        <jgl-icon [icon]="phBell" />
+      </button>
+      <button jgl-icon-button label="Settings" variant="outline">
+        <jgl-icon [icon]="phGear" />
+      </button>
+      <button jgl-icon-button label="Add item" variant="solid" (click)="add.emit()">
+        <jgl-icon [icon]="phPlus" />
+      </button>
+    </div>
+  `,
+})
+export class HeaderActionsComponent {
+  readonly unread = input(0);
+  readonly add = output();
+  protected readonly phBell = phBell;
+  protected readonly phGear = phGear;
+  protected readonly phPlus = phPlus;
+}
+```
 
 ## JglTextLine
 
@@ -249,7 +365,59 @@ A form control (`ControlValueAccessor`): use it with `formControlName`, `[formCo
 
 ### Examples
 
-_No examples yet._
+Fields stack in a `.jgl-stack`. Use the right `type`, `name` and `autocomplete`, so browsers and password managers can fill them; `helper` explains the field before anything goes wrong.
+
+```ts
+import { Component } from '@angular/core';
+import { JglTextLine } from '@jagel/ui-angular';
+
+@Component({
+  selector: 'app-contact-fields',
+  imports: [JglTextLine],
+  template: `
+    <div class="jgl-stack" data-gap="6">
+      <jgl-text-line label="Full name" name="name" autocomplete="name" required />
+      <jgl-text-line
+        label="Email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        helper="We only use it to send receipts."
+      />
+      <jgl-text-line label="Phone" type="tel" name="phone" autocomplete="tel" />
+      <jgl-text-line label="Account ID" value="ACME-2041" disabled />
+    </div>
+  `,
+})
+export class ContactFieldsComponent {}
+```
+
+With a form control, show the error only once the control is touched (after blur or submit). A string in `error` replaces the helper:
+
+```ts
+import { Component } from '@angular/core';
+import { ReactiveFormsModule, FormControl, Validators } from '@angular/forms';
+import { JglTextLine } from '@jagel/ui-angular';
+
+@Component({
+  selector: 'app-username-field',
+  imports: [ReactiveFormsModule, JglTextLine],
+  template: `
+    <jgl-text-line
+      label="Username"
+      [formControl]="username"
+      helper="3 to 20 letters or numbers"
+      [error]="username.touched && username.invalid ? 'Use 3 to 20 letters or numbers' : false"
+    />
+  `,
+})
+export class UsernameFieldComponent {
+  protected readonly username = new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.pattern(/^[a-z0-9]{3,20}$/i)],
+  });
+}
+```
 
 ## JglThemeService
 
@@ -274,4 +442,41 @@ Sets `data-theme` on `<html>` and remembers the choice. The Angular counterpart 
 
 ### Examples
 
-_No examples yet._
+A theme switch in a header. For a setting with every theme listed, see the theme setting in patterns.md.
+
+```ts
+import { Component, computed, inject } from '@angular/core';
+import { JglIcon, JglIconButton, JglThemeService } from '@jagel/ui-angular';
+import { phSun, phMoon } from '@jagel/ui-angular/icons';
+
+@Component({
+  selector: 'app-theme-toggle',
+  imports: [JglIconButton, JglIcon],
+  template: `
+    <button jgl-icon-button [label]="dark() ? 'Switch to light theme' : 'Switch to dark theme'" (click)="toggle()">
+      <jgl-icon [icon]="dark() ? phSun : phMoon" />
+    </button>
+  `,
+})
+export class ThemeToggleComponent {
+  private readonly themes = inject(JglThemeService);
+  protected readonly dark = computed(() => this.themes.theme() === 'jagel-dark');
+  protected readonly phSun = phSun;
+  protected readonly phMoon = phMoon;
+
+  protected toggle(): void {
+    this.themes.setTheme(this.dark() ? 'jagel-light' : 'jagel-dark');
+  }
+}
+```
+
+To change the defaults, provide options in the app config:
+
+```ts
+import type { ApplicationConfig } from '@angular/core';
+import { provideJglTheme } from '@jagel/ui-angular';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideJglTheme({ defaultTheme: 'jagel-light', storageKey: 'acme-theme' })],
+};
+```

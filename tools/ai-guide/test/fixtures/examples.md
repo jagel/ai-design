@@ -40,7 +40,9 @@ export class SaveComponent {
 # bad
 ```tsx
 import { Button } from '@jagel/ui-react';
+import { TrashIcon } from '@phosphor-icons/react';
 export const X = () => <Button kind="primary" style={{ color: '#fff', padding: '8px' }}>x</Button>;
+export const Y = () => <Button><TrashIcon /></Button>;
 ```
 ```ts
 import { Component } from '@angular/core';

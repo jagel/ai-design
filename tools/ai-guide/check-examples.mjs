@@ -96,6 +96,15 @@ function checkRules(block) {
       `import Phosphor icons from @phosphor-icons/react (React) or @jagel/ui-angular/icons (Angular)`,
     );
   }
+  if (block.lang === 'tsx' || block.lang === 'jsx') {
+    for (const m of code.matchAll(/<([A-Z]\w*Icon)\b/g)) {
+      fail(
+        block,
+        lineOf(code, m.index),
+        `<${m[1]} /> used directly: wrap it as <Icon icon={${m[1]}} /> for the Jagel defaults`,
+      );
+    }
+  }
   for (const m of code.matchAll(/\bph([A-Z]\w*)\b/g)) {
     if (!phosphorPascal.has(m[1])) fail(block, lineOf(code, m.index), `ph${m[1]} isn't a Phosphor icon`);
   }
@@ -106,6 +115,7 @@ function checkRules(block) {
 // Examples are checked the way an app compiles them (`strict`, as in the Vite and Angular CLI templates),
 // not with this repo's extra flags. CSS side-effect imports (`import '@jagel/ui-css'`) are allowed.
 const APP_OPTIONS = {
+  noUnusedLocals: true, // examples get copied: no leftover imports
   exactOptionalPropertyTypes: false,
   noUncheckedIndexedAccess: false,
   noUncheckedSideEffectImports: false,

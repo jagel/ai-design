@@ -36,6 +36,7 @@ test('each rule catches its mistake, and the correct blocks pass', () => {
     /imports must include JglIcon/,
     /imports must include JglIconButton/,
     /TS2322: .*Property 'kind' does not exist/,
+    /<TrashIcon \/> used directly/,
     /TS2305: .*no exported member 'phNotAnIcon'/,
   ];
   for (const re of expected) assert.match(out, re);

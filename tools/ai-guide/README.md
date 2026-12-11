@@ -49,4 +49,6 @@ In react.md and angular.md, each block sits between `<!-- generated:start Name -
 
 Write ` ```tsx fragment ` (or `ts`, `html`) for a snippet that isn't a whole module: it gets every check except the type check. Prefer whole modules: an assistant copies them as they are.
 
+`ngc` checks templates only once the TypeScript has no errors, so after fixing a TypeScript error, run the checker again: template errors may appear then.
+
 `ngc` needs a few files on disk: the checker writes them to `packages/angular/.ai-examples/` (git-ignored) and deletes them afterwards.
