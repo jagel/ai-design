@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: jagel
+Issue: #56
 
 # AI guide core: SKILL.md, generators, example checker and the pattern examples
 

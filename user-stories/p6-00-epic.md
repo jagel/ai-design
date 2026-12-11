@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: jagel
+Issue: #55
 
 # Phase 6: AI guide (`ai/jagel-ui/`)
 
