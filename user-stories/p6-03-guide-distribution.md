@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: jagel
+Issue: #59
 
 # Ship the AI guide in the packages and add the `jagel-ui-ai` command
 

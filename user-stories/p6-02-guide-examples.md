@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: jagel
+Issue: #58
 
 # AI guide examples for the remaining components and patterns
 
