@@ -1,6 +1,6 @@
 # Jagel-UI — implementation plan
 
-Status: **in progress.** Phases 0 to 6 are done and Phase 7 (Storybook) is finishing; nothing is published yet. Last updated 2026-12-15.
+Status: **in progress.** Phases 0 to 7 are done; Phase 8 (CI and release) is next. Nothing is published yet. Last updated 2026-12-15.
 
 ## Decisions
 
