@@ -1,8 +1,8 @@
-<!-- Jagel-UI v0.1.0 -->
+<!-- Jagel-UI v0.2.0 -->
 
 # Jagel-UI for Angular
 
-Jagel-UI v0.1.0 · `@jagel/ui-angular`
+Jagel-UI v0.2.0 · `@jagel/ui-angular`
 
 Angular components for Jagel-UI: standalone, `OnPush`, with signal inputs. They render the `.jgl-*` classes of `@jagel/ui-css`, so the styles come from the CSS package. Read `SKILL.md` first for the rules.
 
