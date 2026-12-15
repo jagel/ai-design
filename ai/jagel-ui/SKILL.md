@@ -1,13 +1,11 @@
 ---
 name: jagel-ui
-description: Build user interfaces with Jagel-UI (@jagel/ui-css, @jagel/ui-react, @jagel/ui-angular). Use when writing or changing pages, forms or components in a project that uses Jagel-UI, or when asked to style something "the Jagel way".
+description: Build user interfaces with Jagel-UI (@jagel/ui-css, @jagel/ui-react, @jagel/ui-angular). Use when writing or changing pages, forms or components in a project that uses Jagel-UI, when making an HTML report or mockup, or when asked to style something "the Jagel way".
 ---
 
 <!-- Jagel-UI v0.0.0 -->
 
 # Jagel-UI
-
-Jagel-UI v0.0.0
 
 Jagel-UI is a UI kit for React and Angular with a calm, dark-first look: a dark blue-grey ground, low-chroma colors and a single blurple accent. It has two themes, `jagel-dark` (the default) and `jagel-light`, and every value (color, space, radius, font, shadow) is a CSS variable `--jgl-*`.
 
@@ -19,6 +17,7 @@ This guide ships in `@jagel/ui-react`, `@jagel/ui-angular` and `@jagel/ui-css`. 
 |---|---|
 | `references/react.md` | Every React component and its props, with examples |
 | `references/angular.md` | Every Angular component, its selector and inputs, with examples |
+| `references/html.md` | Plain HTML with no Node or framework: reports (with templates) and mockups |
 | `references/patterns.md` | Whole pieces of UI built from the components (forms, toolbars, dialog footers), in React and Angular |
 | `references/tokens.md` | Every `--jgl-*` variable and what it's for |
 | `references/themes.md` | The themes, how to switch them, and the values that change per theme |
