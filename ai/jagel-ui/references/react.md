@@ -1,8 +1,8 @@
-<!-- Jagel-UI v0.0.0 -->
+<!-- Jagel-UI v0.1.0 -->
 
 # Jagel-UI for React
 
-Jagel-UI v0.0.0 · `@jagel/ui-react`
+Jagel-UI v0.1.0 · `@jagel/ui-react`
 
 React components for Jagel-UI. They render the `.jgl-*` classes of `@jagel/ui-css` and set their options as `data-*` attributes, so the styles come from the CSS package. Read `SKILL.md` first for the rules.
 
