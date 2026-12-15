@@ -1,6 +1,6 @@
 {
   "name": "@jagel/ui-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Jagel-UI design tokens (colors, type, spacing, radii, shadows) as CSS variables, SCSS and TypeScript",
   "keywords": [
     "jagel-ui",

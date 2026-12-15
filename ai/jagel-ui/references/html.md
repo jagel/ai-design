@@ -1,8 +1,8 @@
-<!-- Jagel-UI v0.1.0 -->
+<!-- Jagel-UI v0.2.0 -->
 
 # Jagel-UI in plain HTML
 
-Jagel-UI v0.1.0
+Jagel-UI v0.2.0
 
 Reports and mockups need no Node, no npm and no framework: one HTML file that loads the published CSS from a CDN. For an app, use the packages instead (`react.md`, `angular.md`).
 
@@ -53,8 +53,8 @@ A mockup is a static page with the `.jgl-*` classes. Keep the exact version in t
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mockup: sign in</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.1.0/dist/fonts.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.1.0/dist/jagel-ui.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/fonts.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/jagel-ui.css" />
   </head>
   <body>
     <main class="jgl-stack" data-gap="6">

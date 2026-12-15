@@ -1,5 +1,13 @@
 # @jagel/ui-react
 
+## 0.2.0
+
+### Patch Changes
+
+- Updated dependencies [18a74d1]
+  - @jagel/ui-css@0.2.0
+  - @jagel/ui-tokens@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
