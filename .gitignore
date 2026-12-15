@@ -48,10 +48,6 @@ pnpm-debug.log*
 Thumbs.db
 
 
-# Local model: task instructions and logs
-tools/aider/tasks/
-tools/aider/logs/
-
 # Generated Angular icon data (scripts/icons.mjs)
 packages/angular/icons/phosphor.ts
 

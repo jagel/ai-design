@@ -5,10 +5,10 @@ The four `@jagel/ui-*` packages always have the same version and are released to
 ## A release, step by step
 
 1. **In each PR that changes a package:** add a changeset with `pnpm changeset` (which kind of version, and one line for the changelog).
-2. **Merge up to `master`:** `feature/beta` → `development` → `master`.
+2. **Merge up to `master`:** `development` → `master`.
 3. **The workflow opens a "Version packages" PR** into `master`, with the new version, the changelogs and the AI guide's version. Review it and merge it.
 4. **The workflow publishes:** the packages to npm, a GitHub Release `vX.Y.Z` with the changes and the AI guide zip, and the docs site to <https://jagel.github.io/ai-design/>.
-5. **Merge `master` back** into `development` and `feature/beta`, so they get the new version and don't keep the used changesets.
+5. **Merge `master` back** into `development`, so it gets the new version and doesn't keep the used changesets.
 
 Merge between these branches with "Create a merge commit", never a squash: squashing makes them look different and causes conflicts later.
 
