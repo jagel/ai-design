@@ -8,12 +8,12 @@ export interface IconProps {
   /** A Phosphor icon component, e.g. `import { TrashIcon } from '@phosphor-icons/react'`. */
   icon: PhosphorIcon;
   /** `sm` 17, `md` 20 (default), `lg` 23, or a number of px. */
-  size?: Size | number;
+  size?: Size | number | undefined;
   /** Default `regular`, which matches the design's outline icons. */
-  weight?: IconWeight;
+  weight?: IconWeight | undefined;
   /** Makes the icon meaningful (`role="img"` + `aria-label`). Without it the icon is decorative. */
-  label?: string;
-  className?: string;
+  label?: string | undefined;
+  className?: string | undefined;
 }
 
 /** A Phosphor icon with the Jagel defaults. Takes the text color (`currentColor`). */

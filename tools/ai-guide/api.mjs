@@ -95,7 +95,8 @@ function propsOf(checker, iface, defaults) {
     const code = isLiteral(defaults[name]) ? defaults[name] : null;
     props.push({
       name,
-      type: typeText(checker, checker.getTypeAtLocation(m), m.type),
+      // `| undefined` is for apps with exactOptionalPropertyTypes; an optional prop already says it.
+      type: typeText(checker, checker.getTypeAtLocation(m), m.type).replace(/ \| undefined$/, ''),
       required: !m.questionToken,
       default: code ?? docDefault(fromDoc) ?? null,
       description: doc,

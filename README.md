@@ -2,7 +2,7 @@
 
 A standard UI kit for React and Angular projects. Jagel-UI provides one set of design tokens, one stylesheet, and thin component libraries for each framework, so every project looks and behaves the same.
 
-> **Status: in development.** No packages are published yet. See the [implementation plan](docs/implementation-plan.md).
+> **Status: early (0.x).** More components are coming, and details can still change between versions. See the [implementation plan](docs/implementation-plan.md).
 
 ## Repo layout
 
@@ -60,7 +60,7 @@ npm install @jagel/ui-css @jagel/ui-angular                       # Angular
 <html data-theme="jagel-dark">   <!-- jagel-dark | jagel-light -->
 ```
 
-Setup and examples are in each package's README and on the docs site, which will be public at `https://jagel.github.io/ai-design/` from the first release.
+Setup and examples are in each package's README and on the docs site, <https://jagel.github.io/ai-design/>.
 
 ## How work is done
 

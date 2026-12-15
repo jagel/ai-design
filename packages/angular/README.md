@@ -1,17 +1,19 @@
 # @jagel/ui-angular
 
-Angular standalone components for [Jagel-UI](https://github.com/jagel/ai-design). They render the `.jgl-*` classes from [`@jagel/ui-css`](../css/README.md), with the same names and options as the React components.
+Angular standalone components for [Jagel-UI](https://github.com/jagel/ai-design). They render the `.jgl-*` classes from [`@jagel/ui-css`](https://www.npmjs.com/package/@jagel/ui-css), with the same names and options as the React components.
+
+[Documentation](https://jagel.github.io/ai-design/) · [Changelog](https://github.com/jagel/ai-design/releases)
 
 ## Install
 
 ```sh
-pnpm add @jagel/ui-angular
+npm install @jagel/ui-css @jagel/ui-angular
 ```
 
-Angular 22 or later. Load the styles once, in `angular.json` (`"styles": ["@jagel/ui-css"]`) or in your global stylesheet:
+Angular 22 or later. Load the styles in `angular.json`, before your own. `fonts.css` loads Inter and JetBrains Mono from Google Fonts:
 
-```css
-@import '@jagel/ui-css';
+```json
+"styles": ["@jagel/ui-css/jagel-ui.css", "@jagel/ui-css/fonts.css", "src/styles.css"]
 ```
 
 ## Use

@@ -15,7 +15,7 @@ npm install @jagel/ui-css @jagel/ui-angular
 Load the styles in `angular.json` (`projects.<app>.architect.build.options`), before your own:
 
 ```json
-"styles": ["@jagel/ui-css", "@jagel/ui-css/fonts.css", "src/styles.css"]
+"styles": ["@jagel/ui-css/jagel-ui.css", "@jagel/ui-css/fonts.css", "src/styles.css"]
 ```
 
 Components are standalone: add each one you use to the `imports` of your component. `JglThemeService` sets the theme on `<html>` as soon as it's injected; inject it once in the root component:

@@ -39,7 +39,7 @@ npm install @jagel/ui-css @jagel/ui-react @phosphor-icons/react   # React
 npm install @jagel/ui-css @jagel/ui-angular                       # Angular
 ```
 
-Load the styles once, at the app's entry, before your own styles: `import '@jagel/ui-css';` (React) or `"styles": ["@jagel/ui-css", "src/styles.css"]` in `angular.json` (Angular). Then load the fonts, Inter and JetBrains Mono: import `@jagel/ui-css/fonts.css`, or add the Google Fonts `<link>` from the `@jagel/ui-css` README.
+Load the styles once, at the app's entry, before your own styles: `import '@jagel/ui-css';` (React) or `"styles": ["@jagel/ui-css/jagel-ui.css", "src/styles.css"]` in `angular.json` (Angular). Then load the fonts, Inter and JetBrains Mono: import `@jagel/ui-css/fonts.css`, or add the Google Fonts `<link>` from the `@jagel/ui-css` README.
 
 ## Rules
 

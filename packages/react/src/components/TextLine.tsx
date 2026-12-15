@@ -4,15 +4,15 @@ export interface TextLineProps extends Omit<InputHTMLAttributes<HTMLInputElement
   /** The visible label. */
   label: string;
   /** Hint shown below the field. */
-  helper?: ReactNode;
+  helper?: ReactNode | undefined;
   /** When truthy the field is in the error state. If a non-empty string, that string is shown in the helper instead of `helper`. */
-  error?: string | boolean;
+  error?: string | boolean | undefined;
   /** Added to the wrapper after 'jgl-textline' (not to the input). */
-  className?: string;
+  className?: string | undefined;
   /** The input id. When not given, generate one with React's useId(). */
-  id?: string;
+  id?: string | undefined;
   /** Any single-line type: text, email, password, number, search, tel. Default `text`. */
-  type?: InputHTMLAttributes<HTMLInputElement>['type'];
+  type?: InputHTMLAttributes<HTMLInputElement>['type'] | undefined;
 }
 
 /** A text field with a floating label: `.jgl-textline` from @jagel/ui-css. The label floats when the

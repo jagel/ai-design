@@ -2,13 +2,24 @@
   "name": "@jagel/ui-css",
   "version": "0.0.0",
   "description": "Jagel-UI component styles (.jgl-* classes); also usable with plain HTML",
+  "keywords": [
+    "jagel-ui",
+    "css",
+    "ui-kit",
+    "design-system"
+  ],
+  "homepage": "https://jagel.github.io/ai-design/",
+  "bugs": "https://github.com/jagel/ai-design/issues",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
   ],
   "exports": {
-    ".": "./dist/jagel-ui.css",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/jagel-ui.css"
+    },
     "./jagel-ui.css": "./dist/jagel-ui.css",
     "./base.css": "./dist/base.css",
     "./fonts.css": "./dist/fonts.css",

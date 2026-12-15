@@ -1,24 +1,27 @@
 # @jagel/ui-react
 
-React components for [Jagel-UI](https://github.com/jagel/ai-design). They render the `.jgl-*` classes from [`@jagel/ui-css`](../css/README.md) and add no styling of their own.
+React components for [Jagel-UI](https://github.com/jagel/ai-design). They render the `.jgl-*` classes from [`@jagel/ui-css`](https://www.npmjs.com/package/@jagel/ui-css) and add no styling of their own.
+
+[Documentation](https://jagel.github.io/ai-design/) · [Changelog](https://github.com/jagel/ai-design/releases)
 
 ## Install
 
 ```sh
-pnpm add @jagel/ui-react @phosphor-icons/react
+npm install @jagel/ui-css @jagel/ui-react @phosphor-icons/react
 ```
 
-React 18.3 or later. Load the styles once, for example in your entry file:
+React 18.3 or later. Load the styles once, in your entry file and before your own:
 
 ```ts
 import '@jagel/ui-css';
+import '@jagel/ui-css/fonts.css'; // Inter and JetBrains Mono, from Google Fonts
 ```
 
 ## Use
 
 ```tsx
 import { PencilIcon, PlusIcon } from '@phosphor-icons/react';
-import { Button, Icon, IconButton, TextLine, ThemeProvider, useTheme } from '@jagel/ui-react';
+import { Button, Icon, IconButton, TextLine, ThemeProvider } from '@jagel/ui-react';
 
 export function App() {
   return (
@@ -52,7 +55,9 @@ Defaults match the design: an outline primary Button, a ghost neutral IconButton
 `ThemeProvider` sets `data-theme` on `<html>` and remembers the choice in `localStorage` (`jgl-theme`). `useTheme()` returns `{ theme, setTheme, themes }`.
 
 ```tsx
-function ThemeToggle() {
+import { Button, useTheme } from '@jagel/ui-react';
+
+export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   return (
     <Button variant="ghost" onClick={() => setTheme(theme === 'jagel-dark' ? 'jagel-light' : 'jagel-dark')}>
