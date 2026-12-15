@@ -8,3 +8,4 @@ export declare const jagelPreview: {
 };
 
 export declare function onTheme(listener: (theme: Theme) => void): () => void;
+export declare function setTheme(theme: Theme): void;

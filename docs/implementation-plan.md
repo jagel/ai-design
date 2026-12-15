@@ -154,6 +154,21 @@ ai/jagel-ui/
 - Deployed to GitHub Pages at `https://jagel.github.io/ai-design/` (or a custom domain later).
 - The `design/` `.dc.html` pages stay as the original reference. Once Storybook covers everything they show, they can be retired.
 
+What the Jagel page shows, and where the docs site has it (2026-12-15):
+
+| Jagel page | Docs site |
+|---|---|
+| Color, Typography, Spacing & radius, Elevation | Foundations |
+| Button, IconButton, TextLine | Stories and props, in React and Angular |
+| Icons (MDI on the page) | Foundations / Icons (Phosphor) |
+| Usage rules | Design rules, and each component's docs |
+| Dark and light | The switcher in the toolbar, and Themes |
+| Dropdown, Dropdown button, NavBar, Table | **Missing:** planned for 0.x, with the components |
+| Decision log | **Missing:** decisions are in this plan and in GitHub issues |
+| Spanish text | **Missing:** the site is in English only |
+
+So the page can't be retired yet: it's still the source for the four components that are missing.
+
 ## Phase 8 — CI and release
 
 - **`ci.yml`** (on every PR): install, lint, build all packages, test, build Storybook, and check that the generated AI references are up to date.

@@ -1,6 +1,6 @@
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import { createElement, useSyncExternalStore } from 'react';
-import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events';
+import { GLOBALS_UPDATED, SET_GLOBALS, UPDATE_GLOBALS } from 'storybook/internal/core-events';
 import { addons } from 'storybook/preview-api';
 import { ASK, TELL, defaultTheme, isTheme, storybookTheme, themes } from './theme.js';
 
@@ -35,6 +35,14 @@ export function onTheme(listener) {
   const call = () => listener(current);
   call();
   return subscribe(call);
+}
+
+/**
+ * Changes the toolbar's theme, and with it every story, page and composed Storybook. For switchers on docs pages.
+ * @param {import('@jagel/ui-tokens').Theme} theme
+ */
+export function setTheme(theme) {
+  addons.getChannel().emit(UPDATE_GLOBALS, { globals: { theme } });
 }
 
 addons.ready().then((channel) => {

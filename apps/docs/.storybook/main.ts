@@ -1,9 +1,29 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   stories: ['../src/**/*.mdx'],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
+  addons: [
+    // GFM: Markdown tables.
+    {
+      name: '@storybook/addon-docs',
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
+    '@storybook/addon-a11y',
+  ],
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Themes',
+        'Foundations',
+        ['Color', 'Typography', 'Space and sizing', 'Elevation', 'Icons'],
+        'Design rules',
+        'Changelog',
+      ],
+    },
+  ],
   features: { backgrounds: false },
   core: { disableTelemetry: true },
   // The built site holds the other two Storybooks in react/ and angular/ (scripts/site.mjs). Relative, so it works
