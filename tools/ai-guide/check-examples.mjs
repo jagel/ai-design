@@ -16,9 +16,13 @@ import ts from 'typescript';
 import { ROOT, angularApi, pascal, phosphorNames, tokensApi } from './api.mjs';
 
 const GUIDE = join(ROOT, 'ai/jagel-ui');
-const DEFAULT_FILES = ['SKILL.md', 'references/react.md', 'references/angular.md', 'references/patterns.md'].map((f) =>
-  join(GUIDE, f),
-);
+const DEFAULT_FILES = [
+  'SKILL.md',
+  'references/react.md',
+  'references/angular.md',
+  'references/patterns.md',
+  'references/html.md',
+].map((f) => join(GUIDE, f));
 const files = process.argv.slice(2).length ? process.argv.slice(2).map((f) => resolve(f)) : DEFAULT_FILES;
 
 const errors = [];

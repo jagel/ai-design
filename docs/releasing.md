@@ -10,24 +10,28 @@ The four `@jagel/ui-*` packages always have the same version and are released to
 4. **The workflow publishes:** the packages to npm, a GitHub Release `vX.Y.Z` with the changes and the AI guide zip, and the docs site to <https://jagel.github.io/ai-design/>.
 5. **Merge `master` back** into `development` and `feature/beta`, so they get the new version and don't keep the used changesets.
 
+Merge between these branches with "Create a merge commit", never a squash: squashing makes them look different and causes conflicts later.
+
+npm needs a few minutes to show a new version after the workflow ends.
+
 Every push to `master` runs all the checks first, and stops there if one fails. If a later step fails, use "Re-run failed jobs" on the run: versions already on npm are skipped.
 
-GitHub doesn't start CI by itself on the "Version packages" PR, because a workflow opened it. Start it from the Actions tab: CI → Run workflow → branch `changeset-release/master`. The checks run again after the merge and before anything is published, either way.
+GitHub doesn't start CI by itself on the "Version packages" PR, because a workflow opened it: an owner can approve the waiting run on the PR. It's optional. The checks run again after the merge and before anything is published, either way.
 
 ## Settings to turn on once
 
-Only an owner can do these. All of them are needed before the first release.
+Only an owner can do these. They were done for 0.1.0 (2026-12-15), and are here for a new repo or a new package.
 
 ### GitHub (repo settings)
 
 - [ ] **Actions → General → Workflow permissions:** check "Allow GitHub Actions to create and approve pull requests". Without it, step 3 fails.
-- [ ] **Pages → Build and deployment → Source:** "GitHub Actions".
+- [ ] **Pages → Build and deployment → Source:** "GitHub Actions". GitHub then creates an environment called `github-pages` that only allows the default branch: under **Environments → github-pages**, add `master`, or the docs site can't be deployed.
 - [ ] **Environments → New environment:** name it `npm`, and under "Deployment branches and tags" allow only `master`. This stops any other branch from publishing. To approve each publish yourself, also add yourself under "Required reviewers".
 - [ ] **Branches (recommended):** for `development` and `master`, require the checks "Packages" and "Docs site" to pass before merging.
 
 ### npm
 
-npm only accepts a trusted publisher for a package that already exists, and **forgets it if nothing is published through it within 2 days**. So do this part right before the first release:
+npm only accepts a trusted publisher for a package that already exists, and **forgets it if nothing is published through it within 2 days**. So do this part right before the first release, for example once the "Version packages" PR is open:
 
 1. Create the `jagel` organization at <https://www.npmjs.com/org/create> (free for public packages), and turn on two-factor authentication for your account. This step can be done any time, and early is better: the package names depend on it.
 2. Publish an empty `0.0.0` of each package, to create them:
@@ -40,6 +44,8 @@ npm only accepts a trusted publisher for a package that already exists, and **fo
      npm publish "$dir" --access public
    done
    ```
+
+   npm asks you to confirm in the browser, and takes about two minutes to show each package.
 
 3. Let the workflow publish them (npm 11.15 or later):
 

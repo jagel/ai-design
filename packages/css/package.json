@@ -1,6 +1,6 @@
 {
   "name": "@jagel/ui-css",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Jagel-UI component styles (.jgl-* classes); also usable with plain HTML",
   "keywords": [
     "jagel-ui",
@@ -23,6 +23,8 @@
     "./jagel-ui.css": "./dist/jagel-ui.css",
     "./base.css": "./dist/base.css",
     "./fonts.css": "./dist/fonts.css",
+    "./report.css": "./dist/report.css",
+    "./reports/*": "./dist/reports/*",
     "./tokens.css": "./dist/tokens.css",
     "./components/*": "./dist/components/*",
     "./package.json": "./package.json"
@@ -35,7 +37,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs && node ../../tools/ai-guide/copy.mjs dist/ai",
-    "test": "stylelint \"src/**/*.css\" && node scripts/build.mjs && vitest run"
+    "test": "stylelint \"src/**/*.css\" && node scripts/build.mjs && vitest run && python3 -B test/jgl_report_test.py"
   },
   "repository": {
     "type": "git",

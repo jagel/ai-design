@@ -2,7 +2,8 @@
 //   references/react.md, references/angular.md   the blocks between <!-- generated:start X --> and
 //                                                <!-- generated:end X -->; the hand-written text around them is kept
 //   references/tokens.md, references/themes.md   the whole file
-//   every file                                   the `Jagel-UI vX.Y.Z` version in its header
+//   every file                                   the `Jagel-UI vX.Y.Z` version in its header, and the version
+//                                                in CDN addresses (`@jagel/ui-css@X.Y.Z`)
 // Usage: node tools/ai-guide/generate.mjs           (pnpm ai:generate)
 //        node tools/ai-guide/generate.mjs --check   exit 1 if a file is out of date, write nothing
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -312,7 +313,8 @@ function fill(text, blocks, headings, file) {
 const setVersion = (text) => {
   const lines = text.split('\n');
   for (let i = 0; i < Math.min(lines.length, 6); i++) lines[i] = lines[i].replace(VERSION_RE, `Jagel-UI v${V}`);
-  return lines.join('\n');
+  // and the version in the CDN addresses of html.md
+  return lines.join('\n').replace(/@jagel\/ui-css@\d[\w.-]*/g, `@jagel/ui-css@${V}`);
 };
 
 const results = [];
@@ -364,7 +366,7 @@ const tokens = await tokensApi();
 emit('references/tokens.md', tokensMd(tokens));
 emit('references/themes.md', themesMd(tokens));
 
-for (const rel of ['SKILL.md', 'references/patterns.md']) {
+for (const rel of ['SKILL.md', 'references/patterns.md', 'references/html.md']) {
   const text = read(rel);
   if (text == null) throw new Error(`${rel} is missing (it's written by hand)`);
   if (!new RegExp(VERSION_RE.source).test(text.split('\n').slice(0, 6).join('\n')))

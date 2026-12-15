@@ -1,6 +1,6 @@
 # Jagel-UI — implementation plan
 
-Status: **in progress.** Phases 0 to 8 are done; Phase 9 (the first release) is in progress. Nothing is published yet. Last updated 2026-12-15.
+Status: **0.1.0 is released** (2026-12-15), and phases 0 to 9 are done. Next: the other components, in 0.x. Last updated 2026-12-15.
 
 ## Decisions
 
@@ -195,3 +195,4 @@ So the page can't be retired yet: it's still the source for the four components 
 6. Halo removed (2026-12-04, #21): it was only an example and failed the [theme standard](theme-standard.md). Jagel is the theme in use. The Halo page stays in `design/` as a reference.
 7. Release mode (2026-12-04, until 0.1.0 is published): epics and stories go straight to GitHub issues (since 2026-12-10, drafts are reviewed in `user-stories/` first again), one branch and one PR per epic (`story/claude_qwen_<epic#>`). 0.1.0 ships the CSS for the foundations, Button, IconButton and TextLine; the other components follow in 0.x.
 8. Focus style (2026-12-04, #25): components follow the Jagel page (a focus-colored border with a 3px `--jgl-focus-soft` ring), not Nocturne's 2px outline, which stays as the base fallback.
+9. Reports and mockups (2026-12-15, #72): plain HTML with the CSS of `@jagel/ui-css` from a CDN, never an npm install. The templates and the script ship in that package; `jgl-code-guideline` only links to them.

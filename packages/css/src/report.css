@@ -1,0 +1,260 @@
+/* Jagel-UI reports: plain HTML inside <main class="jgl-report">, with no classes on headings, paragraphs,
+   lists, tables or code, so HTML made from Markdown looks right too. Load it after jagel-ui.css.
+   Not part of the bundle: apps don't need it. */
+
+.jgl-report {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--jgl-space-16) var(--jgl-space-8);
+  overflow-wrap: break-word;
+}
+
+/* Text */
+
+.jgl-report :is(h1, h2, h3, h4) {
+  margin: var(--jgl-space-12) 0 var(--jgl-space-4);
+  font-weight: var(--jgl-text-h2-weight);
+  line-height: var(--jgl-text-h4-line-height);
+  text-wrap: balance;
+}
+
+.jgl-report h1 {
+  margin-top: 0;
+  font-size: var(--jgl-text-h2-size);
+  letter-spacing: var(--jgl-text-h2-letter-spacing);
+}
+
+.jgl-report h2 {
+  padding-bottom: var(--jgl-space-2);
+  border-bottom: 1px solid var(--jgl-border);
+  font-size: var(--jgl-text-h4-size);
+  letter-spacing: var(--jgl-text-h4-letter-spacing);
+}
+
+.jgl-report h3 {
+  margin-top: var(--jgl-space-8);
+  font-size: var(--jgl-text-title-size);
+}
+
+.jgl-report h4 {
+  margin: var(--jgl-space-6) 0 var(--jgl-space-1);
+  color: var(--jgl-muted);
+  font-size: var(--jgl-text-small-size);
+}
+
+.jgl-report :is(p, ul, ol, pre, blockquote, table) {
+  margin: 0 0 var(--jgl-space-6);
+}
+
+.jgl-report :is(ul, ol) {
+  padding-left: var(--jgl-space-8);
+}
+
+.jgl-report li + li {
+  margin-top: var(--jgl-space-1);
+}
+
+.jgl-report li > :is(ul, ol) {
+  margin: var(--jgl-space-1) 0 0;
+}
+
+.jgl-report strong {
+  font-weight: var(--jgl-text-h2-weight);
+}
+
+.jgl-report a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.jgl-report blockquote {
+  padding-left: var(--jgl-space-6);
+  border-left: 2px solid var(--jgl-border-strong);
+  color: var(--jgl-muted);
+}
+
+.jgl-report hr {
+  margin: var(--jgl-space-12) 0;
+  border: 0;
+  border-top: 1px solid var(--jgl-border);
+}
+
+.jgl-report img {
+  max-width: 100%;
+  height: auto;
+}
+
+.jgl-report code {
+  padding: 1px var(--jgl-space-1);
+  border-radius: var(--jgl-radius-sm);
+  background: var(--jgl-surface-2);
+  font-family: var(--jgl-text-code-font-family);
+  font-size: var(--jgl-text-code-size);
+}
+
+.jgl-report :is(h1, h2, h3) code {
+  font-size: 0.85em;
+}
+
+.jgl-report pre {
+  padding: var(--jgl-space-4) var(--jgl-space-6);
+  overflow-x: auto;
+  border: 1px solid var(--jgl-border);
+  border-radius: var(--jgl-radius-md);
+  background: var(--jgl-surface-2);
+  line-height: var(--jgl-text-code-line-height);
+}
+
+.jgl-report pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Tables. Put a wide one in .jgl-report-table, so it scrolls instead of the page. */
+
+.jgl-report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--jgl-text-small-size);
+  line-height: var(--jgl-text-small-line-height);
+}
+
+.jgl-report :is(th, td) {
+  padding: var(--jgl-space-3) var(--jgl-space-4);
+  border-bottom: 1px solid var(--jgl-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.jgl-report thead th {
+  border-bottom-color: var(--jgl-border-strong);
+  color: var(--jgl-muted);
+  font-weight: var(--jgl-text-title-weight);
+  white-space: nowrap;
+}
+
+.jgl-report-table {
+  margin-bottom: var(--jgl-space-6);
+  overflow-x: auto;
+}
+
+.jgl-report .jgl-report-table > table {
+  margin-bottom: 0;
+}
+
+/* Facts about the report: <dl class="jgl-report-meta"><div><dt>…</dt><dd>…</dd></div>…</dl> */
+
+.jgl-report-meta,
+.jgl-report-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jgl-space-4) var(--jgl-space-12);
+  margin: 0 0 var(--jgl-space-8);
+}
+
+:is(.jgl-report-meta, .jgl-report-stats) dt {
+  color: var(--jgl-muted);
+  font-size: var(--jgl-text-small-size);
+}
+
+:is(.jgl-report-meta, .jgl-report-stats) dd {
+  margin: 0;
+}
+
+/* Counts: the same <dl>, with class="jgl-report-stats" */
+
+.jgl-report-stats dd {
+  font-size: var(--jgl-text-h3-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--jgl-text-h4-line-height);
+}
+
+/* Progress: <progress class="jgl-report-progress" value="3" max="8">3 of 8</progress> */
+
+.jgl-report-progress {
+  display: block;
+  width: 100%;
+  height: var(--jgl-space-3);
+  margin-bottom: var(--jgl-space-8);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--jgl-radius-full);
+  background: var(--jgl-surface-3);
+  appearance: none;
+}
+
+.jgl-report-progress::-webkit-progress-bar {
+  background: var(--jgl-surface-3);
+}
+
+.jgl-report-progress::-webkit-progress-value {
+  background: var(--jgl-primary);
+}
+
+.jgl-report-progress::-moz-progress-bar {
+  background: var(--jgl-primary);
+}
+
+/* Status or severity: <span class="jgl-report-tag" data-color="error">Critical</span>.
+   Colors: neutral (the default), primary, secondary, info, warning, error. */
+
+.jgl-report-tag {
+  display: inline-block;
+  padding: 1px var(--jgl-space-3);
+  border-radius: var(--jgl-radius-full);
+  background: var(--_jgl-tag-bg, var(--jgl-surface-3));
+  color: var(--_jgl-tag-text, var(--jgl-text));
+  font-size: var(--jgl-text-small-size);
+  font-weight: var(--jgl-text-title-weight);
+  line-height: var(--jgl-text-small-line-height);
+  white-space: nowrap;
+}
+
+.jgl-report-tag[data-color='primary'] {
+  --_jgl-tag-bg: var(--jgl-primary-soft);
+  --_jgl-tag-text: var(--jgl-primary-text);
+}
+
+.jgl-report-tag[data-color='secondary'] {
+  --_jgl-tag-bg: var(--jgl-secondary-soft);
+  --_jgl-tag-text: var(--jgl-secondary-text);
+}
+
+.jgl-report-tag[data-color='info'] {
+  --_jgl-tag-bg: var(--jgl-focus-soft);
+  --_jgl-tag-text: var(--jgl-focus-text);
+}
+
+.jgl-report-tag[data-color='warning'] {
+  --_jgl-tag-bg: var(--jgl-warning-soft);
+  --_jgl-tag-text: var(--jgl-warning-text);
+}
+
+.jgl-report-tag[data-color='error'] {
+  --_jgl-tag-bg: var(--jgl-error-soft);
+  --_jgl-tag-text: var(--jgl-error-text);
+}
+
+@media print {
+  .jgl-report {
+    max-width: none;
+    padding: 0;
+  }
+
+  .jgl-report :is(h1, h2, h3, h4) {
+    break-after: avoid;
+  }
+
+  .jgl-report :is(tr, pre, blockquote) {
+    break-inside: avoid;
+  }
+
+  .jgl-report pre {
+    white-space: pre-wrap;
+  }
+
+  .jgl-report-tag,
+  .jgl-report-progress {
+    print-color-adjust: exact;
+  }
+}
