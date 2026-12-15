@@ -1,0 +1,97 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Jagel-UI
+
+Jagel-UI is a UI kit for React and Angular with a calm, dark-first look: a dark blue-grey background, quiet colors and a single purple accent. The same tokens and styles are behind both frameworks, so every project looks and behaves the same.
+
+- **See the components:** <a href="./?path=/docs/react_components-button--docs" target="_top">React</a> or <a href="./?path=/docs/angular_components-button--docs" target="_top">Angular</a>.
+- **Try both themes:** use the switcher in the toolbar above. It changes every story and page.
+
+## Packages
+
+| Package             | Use it for                                                                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `@jagel/ui-css`     | The styles: tokens, base styles and the `.jgl-*` classes. Every app needs it                                                             |
+| `@jagel/ui-react`   | The React components                                                                                                                     |
+| `@jagel/ui-angular` | The Angular components, and the icons                                                                                                    |
+| `@jagel/ui-tokens`  | The raw tokens as CSS, SCSS, JavaScript and JSON. They're already in `@jagel/ui-css`, so install this only if you need them on their own |
+
+## React
+
+React 18.3 or later.
+
+```bash
+npm install @jagel/ui-css @jagel/ui-react @phosphor-icons/react
+```
+
+Load the styles once, before your own, and wrap the app in `ThemeProvider`:
+
+```tsx
+import '@jagel/ui-css';
+import '@jagel/ui-css/fonts.css';
+import { createRoot } from 'react-dom/client';
+import { Button, ThemeProvider } from '@jagel/ui-react';
+
+createRoot(document.getElementById('root')!).render(
+  <ThemeProvider>
+    <Button>Save draft</Button>
+  </ThemeProvider>,
+);
+```
+
+## Angular
+
+Angular 22 or later.
+
+```bash
+npm install @jagel/ui-css @jagel/ui-angular
+```
+
+Load the styles in `angular.json`, before your own:
+
+```json
+"styles": ["@jagel/ui-css/jagel-ui.css", "@jagel/ui-css/fonts.css", "src/styles.css"]
+```
+
+The components are standalone. Add each one you use to `imports`:
+
+```ts
+import { Component } from '@angular/core';
+import { JglButton } from '@jagel/ui-angular';
+
+@Component({
+  selector: 'app-root',
+  imports: [JglButton],
+  template: '<button jgl-button>Save draft</button>',
+})
+export class AppComponent {}
+```
+
+## Only CSS
+
+The classes work in plain HTML too, with any framework or none:
+
+```bash
+npm install @jagel/ui-css
+```
+
+```html
+<html data-theme="jagel-dark">
+  …
+  <button class="jgl-btn" type="button">Save draft</button>
+</html>
+```
+
+## Fonts
+
+Jagel-UI uses Inter and JetBrains Mono. `@jagel/ui-css/fonts.css` loads them from Google Fonts. If you host them yourself, leave that file out and load your own copies under the same names.
+
+## For AI assistants
+
+The packages include a guide that teaches coding assistants the components, the tokens and the design rules. Copy it into your project, and run the command again after each upgrade:
+
+```bash
+npx jagel-ui-ai --target claude    # or copilot, agents, or a folder
+```

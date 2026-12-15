@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorTable } from '../blocks/ColorTable';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Colors are named by what they're for, not by how they look. Each one is a CSS variable, `--jgl-<name>`, and its value changes with the theme. Use the variables and your page works in every theme; never copy a value from these tables into your code.
+
+## Surfaces, borders and text
+
+A page starts on `bg`. Cards, panels and fields sit on `surface`, and each level above it is slightly lighter or stronger. Most of the interface uses only these colors.
+
+<ColorTable group="neutral" />
+
+## Accents
+
+Each accent is a small ramp of four variables:
+
+- `--jgl-<role>`: borders, icons and rings. It isn't readable enough for paragraph text.
+- `--jgl-on-<role>`: text and icons on a solid fill of the accent.
+- `--jgl-<role>-soft`: a tinted background, for soft buttons and selected states.
+- `--jgl-<role>-text`: paragraph-size text in the accent color.
+
+### Primary
+
+The one accent of the interface. Use it to point at the main action, not to fill large areas.
+
+<ColorTable group="primary" />
+
+### Secondary
+
+For the rare case where a second accent is needed next to the primary one.
+
+<ColorTable group="secondary" />
+
+### Warning
+
+<ColorTable group="warning" />
+
+### Error
+
+For errors, and for actions that delete or can't be undone.
+
+<ColorTable group="error" />
+
+### Focus
+
+Only for focus indicators, so that keyboard focus always looks the same and never like a selected state.
+
+<ColorTable group="focus" />
+
+## Contrast
+
+Every theme is tested against WCAG 2.2 AA on each build, so a pair that works in one theme works in all of them:
+
+| Foreground                | Background                   | Minimum |
+| ------------------------- | ---------------------------- | ------- |
+| `text`, `muted`, `subtle` | `bg`, `surface`, `surface-2` | 4.5:1   |
+| `<role>-text`             | `bg`, `surface`              | 4.5:1   |
+| `on-<role>`               | `<role>`                     | 4.5:1   |
+| `<role>`                  | `bg`                         | 3:1     |
+
+Pairs that aren't in this table have no guarantee. For example, `subtle` on `surface-3` isn't tested.

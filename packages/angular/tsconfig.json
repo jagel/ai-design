@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "declaration": false,
+    "experimentalDecorators": false,
+    "exactOptionalPropertyTypes": false,
+    "paths": { "@jagel/ui-angular/icons": ["./icons/public-api.ts"] }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  }
+}

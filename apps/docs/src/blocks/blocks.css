@@ -1,0 +1,149 @@
+/* The token tables of the Foundations pages. Only --jgl-* variables, like the components. */
+
+.docs-table {
+  margin-block: var(--jgl-space-6);
+  overflow-x: auto;
+  color: var(--jgl-text);
+  font-family: var(--jgl-text-small-font-family);
+  font-size: var(--jgl-text-small-size);
+  line-height: var(--jgl-text-small-line-height);
+}
+
+.docs-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-table :is(th, td) {
+  padding: var(--jgl-space-3) var(--jgl-space-4) var(--jgl-space-3) 0;
+  border-bottom: 1px solid var(--jgl-border);
+  font-weight: var(--jgl-text-small-weight);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.docs-table thead th {
+  color: var(--jgl-muted);
+}
+
+.docs-table th code {
+  white-space: nowrap;
+}
+
+.docs-swatch {
+  display: block;
+  width: var(--jgl-space-16);
+  height: var(--jgl-space-8);
+  margin-bottom: var(--jgl-space-1);
+  border: 1px solid var(--jgl-border-strong);
+  border-radius: var(--jgl-radius-sm);
+}
+
+.docs-sample {
+  display: block;
+  width: var(--jgl-control-navbar);
+  height: var(--jgl-control-md);
+  background: var(--jgl-primary-soft);
+  border: 1px solid var(--jgl-primary);
+}
+
+.docs-sample[data-sample='width'] {
+  height: var(--jgl-space-4);
+}
+
+.docs-sample[data-sample='shadow'] {
+  margin: var(--jgl-space-4);
+  background: var(--jgl-surface);
+  border: 0;
+  border-radius: var(--jgl-radius-md);
+}
+
+/* Variable names read better without ligatures: two separate dashes in --jgl-*. */
+:is(.docs-table, .sbdocs) code {
+  font-variant-ligatures: none;
+}
+
+/* Live examples on the pages. */
+.docs-live {
+  margin-block: var(--jgl-space-6);
+}
+
+.docs-dodont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--jgl-space-6);
+  margin-block: var(--jgl-space-6);
+  color: var(--jgl-text);
+  font-family: var(--jgl-text-body-font-family);
+  font-size: var(--jgl-text-body-size);
+  line-height: var(--jgl-text-body-line-height);
+}
+
+.docs-dodont figure {
+  --docs-kind: var(--jgl-border-strong);
+  --docs-kind-text: var(--jgl-text);
+
+  /* The rows of the parent, so the two captions line up. */
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--jgl-surface);
+  border-radius: var(--jgl-radius-lg);
+  box-shadow: var(--jgl-shadow-sm);
+}
+
+.docs-dodont figure[data-kind='dont'] {
+  --docs-kind: var(--jgl-error);
+  --docs-kind-text: var(--jgl-error-text);
+}
+
+.docs-dodont-example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--jgl-space-8);
+}
+
+.docs-dodont figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jgl-space-1);
+  padding: var(--jgl-space-4) var(--jgl-space-8);
+  border-top: 1px solid var(--docs-kind);
+}
+
+.docs-dodont figcaption strong {
+  display: flex;
+  gap: var(--jgl-space-2);
+  align-items: center;
+  color: var(--docs-kind-text);
+}
+
+/* The focus style of a Button, shown without focusing it (see packages/css/src/components/button.css). */
+.docs-focused.jgl-btn {
+  color: var(--jgl-focus-text);
+  border-color: var(--jgl-focus);
+  box-shadow: 0 0 0 3px var(--jgl-focus-soft);
+}
+
+/* The wrong examples of the Design rules page. */
+.docs-wrong-heading.jgl-h3 {
+  font-weight: 700;
+}
+
+.docs-wrong-accent {
+  color: var(--jgl-primary);
+}
+
+/* Markdown tables: Storybook stripes them with a grey of its own. Doubled class, to win over its styles. */
+.sbdocs-content.sbdocs-content table tr:nth-of-type(2n) {
+  background: var(--jgl-surface);
+}
+
+.sbdocs-content.sbdocs-content table th {
+  text-align: left;
+}

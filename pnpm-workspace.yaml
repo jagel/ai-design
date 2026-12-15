@@ -1,0 +1,11 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Install scripts these dependencies want to run. None is needed: their prebuilt binaries come as packages.
+# pnpm fails the install when one isn't listed here.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false

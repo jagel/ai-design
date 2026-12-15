@@ -46,3 +46,17 @@ pnpm-debug.log*
 *.swp
 .DS_Store
 Thumbs.db
+
+
+# Local model: task instructions and logs
+tools/aider/tasks/
+tools/aider/logs/
+
+# Generated Angular icon data (scripts/icons.mjs)
+packages/angular/icons/phosphor.ts
+
+# AI guide example checker (tools/ai-guide/check-examples.mjs), removed after each run
+packages/angular/.ai-examples/
+
+# Props tables for the Storybooks (apps/storybook-config/scripts/api.mjs)
+apps/storybook-config/generated/

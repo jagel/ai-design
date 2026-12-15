@@ -1,0 +1,59 @@
+# Every check, on each pull request. release.yml runs it too, before it versions or publishes anything.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push stops the older run of the same pull request. Runs inside a release are never stopped.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  packages:
+    name: Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: 'true'
+      # Also fails when the AI guide is out of date.
+      - name: Build
+        run: pnpm build
+      - name: Lint
+        run: pnpm lint
+      - name: Formatting
+        run: pnpm format:check
+      - name: Test
+        run: pnpm test
+      - name: Test the repo tools
+        run: pnpm ai:test && pnpm release:test
+      - name: Icon mapping
+        run: pnpm icons:check
+      - name: AI guide is up to date
+        run: pnpm ai:generate --check
+      - name: AI guide examples
+        run: pnpm ai:check-examples
+
+  docs:
+    name: Docs site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: 'true'
+      - name: Build the Storybooks
+        run: pnpm docs:build

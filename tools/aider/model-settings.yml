@@ -1,0 +1,8 @@
+# Aider model settings for the local model (used by tools/qwen-task.sh).
+# num_ctx is set here so the context doesn't depend on the Ollama service's
+# OLLAMA_CONTEXT_LENGTH: a context that's too small cuts input off silently.
+- name: ollama_chat/qwen3-coder:30b
+  edit_format: whole
+  use_repo_map: false
+  extra_params:
+    num_ctx: 32768

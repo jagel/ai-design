@@ -1,0 +1,12 @@
+# Design reference: never reformatted
+design/
+
+# Generated
+pnpm-lock.yaml
+**/dist/
+**/coverage/
+**/storybook-static/
+.changeset/*.md
+
+# Markdown is written by hand: Prettier would pad every table row and make diffs noisy
+*.md

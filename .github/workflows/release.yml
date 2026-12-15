@@ -1,0 +1,156 @@
+# Runs on every push to master (docs/releasing.md):
+#   - with changesets: opens or updates the "Version packages" pull request
+#   - without changesets, and a version that isn't on npm yet: publishes it, creates the GitHub Release and
+#     deploys the docs site
+#   - otherwise: nothing
+# npm trusts this file by its name (trusted publishing), so don't rename it.
+name: Release
+
+on:
+  push:
+    branches: [master]
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  ci:
+    name: CI
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  plan:
+    name: Decide what to do
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      publish-plan: ${{ steps.plan.outputs.publish-plan-artifact-id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - id: plan
+        uses: changesets/action/select-mode@v2
+
+  version:
+    name: Version pull request
+    needs: plan
+    if: needs.plan.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the version branch
+      pull-requests: write # open the pull request
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: changesets/action/version@v2
+        with:
+          # Also writes the new version into the AI guide.
+          script: pnpm version-packages
+          commit-message: Version packages
+          pr-title: Version packages
+
+  pack:
+    name: Pack
+    needs: plan
+    if: needs.plan.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      tarballs: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      - id: pack
+        uses: changesets/action/pack@v2
+        with:
+          publish-plan-artifact-id: ${{ needs.plan.outputs.publish-plan }}
+
+  publish:
+    name: Publish to npm
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only master may use this environment, so no other branch can publish.
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # trusted publishing: no npm token is stored anywhere
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: changesets/action/publish@v2
+        env:
+          PNPM_CONFIG_PROVENANCE: 'true'
+        with:
+          pack-dir-artifact-id: ${{ needs.pack.outputs.tarballs }}
+          # The four packages share one version, so there is one release for all of them (next job).
+          create-github-releases: false
+          push-git-tags: false
+
+  github-release:
+    name: GitHub Release
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag and the release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Create the release with the AI guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version packages/css/package.json)
+          zip="$RUNNER_TEMP/jagel-ui-ai-v$version.zip"
+          node tools/release/notes.mjs "$version" > "$RUNNER_TEMP/notes.md"
+          (cd ai && zip -qr "$zip" jagel-ui)
+          # Safe to run again after a failure.
+          if ! gh release view "v$version" > /dev/null 2>&1; then
+            gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release upload "v$version" "$zip" --clobber
+
+  docs:
+    name: Docs site
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write # how GitHub Pages checks where the site comes from
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm docs:build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/docs/storybook-static
+      - id: deploy
+        uses: actions/deploy-pages@v5

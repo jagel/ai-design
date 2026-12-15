@@ -1,0 +1,31 @@
+{
+  "name": "@jagel/storybook-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What the Jagel-UI Storybooks share: theme switching, docs look and props tables",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./api": {
+      "types": "./src/api.d.ts",
+      "default": "./src/api.js"
+    },
+    "./manager": {
+      "types": "./src/manager.d.ts",
+      "default": "./src/manager.js"
+    },
+    "./preview": {
+      "types": "./src/preview.d.ts",
+      "default": "./src/preview.js"
+    }
+  },
+  "scripts": {
+    "api": "node scripts/api.mjs"
+  },
+  "dependencies": {
+    "@jagel/ui-tokens": "workspace:*",
+    "@storybook/addon-docs": "^11.0.5",
+    "react": "^19.3.1",
+    "storybook": "^11.0.5"
+  }
+}

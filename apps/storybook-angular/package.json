@@ -1,0 +1,39 @@
+{
+  "name": "@jagel/storybook-angular",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Storybook for @jagel/ui-angular",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "ng run storybook-angular:storybook",
+    "storybook:build": "ng run storybook-angular:build-storybook",
+    "typecheck": "ngc -p .storybook/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@jagel/storybook-config": "workspace:*",
+    "@jagel/ui-angular": "workspace:*",
+    "@jagel/ui-css": "workspace:*"
+  },
+  "devDependencies": {
+    "@angular-devkit/architect": "^0.2203.1",
+    "@angular-devkit/build-angular": "^22.3.1",
+    "@angular-devkit/core": "^22.3.0",
+    "@angular/animations": "^22.3.3",
+    "@angular/cli": "^22.3.0",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/platform-browser-dynamic": "^22.3.3",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/angular": "^11.0.5",
+    "rxjs": "^7.8.2",
+    "storybook": "^11.0.5",
+    "typescript": "~6.0.3",
+    "zone.js": "^0.16.4"
+  }
+}
