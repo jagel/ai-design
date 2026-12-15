@@ -1,0 +1,146 @@
+import { Button, Icon, IconButton, TextLine } from '@jagel/ui-react';
+import { TrashIcon } from '@phosphor-icons/react';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DoDont } from './blocks/DoDont';
+
+<Meta title="Design rules" />
+
+# Design rules
+
+Follow these and a new page looks like the rest. The AI guide gives coding assistants the same rules.
+
+## Main actions are outlined
+
+The default Button is an outline. Use `solid` for at most one action per view, and `error` only for actions that delete or can't be undone. Don't fill large areas with the accent.
+
+<DoDont
+  do={{
+    text: 'One solid button, for the most important action.',
+    example: (
+      <div className="jgl-cluster" data-gap="3">
+        <Button variant="ghost">Cancel</Button>
+        <Button>Save draft</Button>
+        <Button variant="solid">Publish</Button>
+      </div>
+    ),
+  }}
+  dont={{
+    text: 'Several solid buttons side by side: none of them stands out.',
+    example: (
+      <div className="jgl-cluster" data-gap="3">
+        <Button variant="solid">Cancel</Button>
+        <Button variant="solid">Save draft</Button>
+        <Button variant="solid">Publish</Button>
+      </div>
+    ),
+  }}
+/>
+
+## Headings are never bold
+
+Headings weigh 500 at most. Build hierarchy from size and space, with the type classes.
+
+<DoDont
+  do={{
+    text: 'A type class: .jgl-h3 and .jgl-body.',
+    example: (
+      <>
+        <p className="jgl-h3">Team members</p>
+        <p className="jgl-body jgl-muted">People who can edit this project.</p>
+      </>
+    ),
+  }}
+  dont={{
+    text: 'A heading with font-weight: 700.',
+    example: (
+      <>
+        <p className="jgl-h3 docs-wrong-heading">Team members</p>
+        <p className="jgl-body jgl-muted">People who can edit this project.</p>
+      </>
+    ),
+  }}
+/>
+
+## Accent text has its own color
+
+The accents are for borders, icons and rings. Text in an accent color uses the `-text` variable, which has enough contrast for paragraphs in every theme.
+
+<DoDont
+  do={{
+    text: 'color: var(--jgl-primary-text)',
+    example: (
+      <p className="jgl-body" style={{ color: 'var(--jgl-primary-text)' }}>
+        Your trial ends in 3 days.
+      </p>
+    ),
+  }}
+  dont={{
+    text: 'color: var(--jgl-primary)',
+    example: <p className="jgl-body docs-wrong-accent">Your trial ends in 3 days.</p>,
+  }}
+/>
+
+## Keep the focus visible
+
+Components already have hover, pressed, disabled and focus styles. Don't remove or replace them. If you build your own interactive element, give it the same focus style: the border in `--jgl-focus` and a 3px ring in `--jgl-focus-soft`.
+
+<DoDont
+  do={{
+    text: 'A button with keyboard focus. Press Tab on this page to see it live.',
+    example: <Button className="docs-focused">Save draft</Button>,
+  }}
+  dont={{
+    text: 'A button with keyboard focus after its focus style was removed. Nobody can tell.',
+    example: <Button>Save draft</Button>,
+  }}
+/>
+
+## Icon buttons have a label
+
+Icons are Phosphor, in the `regular` weight. A button with only an icon is an IconButton, and its `label` is both the accessible name and the tooltip.
+
+<DoDont
+  do={{
+    text: 'An IconButton with label="Delete". Point at it to see the tooltip.',
+    example: (
+      <IconButton label="Delete" color="error">
+        <Icon icon={TrashIcon} />
+      </IconButton>
+    ),
+  }}
+  dont={{
+    text: 'A Button with an icon and no text: no tooltip, and the wrong shape.',
+    example: (
+      <Button color="error" aria-label="Delete (wrong example)">
+        <Icon icon={TrashIcon} />
+      </Button>
+    ),
+  }}
+/>
+
+## Fields explain themselves
+
+Every field has a visible `label`. Show an error with the `error` prop after the user leaves the field or submits, never on the first keystroke.
+
+<DoDont
+  do={{
+    text: 'The message says how to fix it.',
+    example: <TextLine label="Username" defaultValue="a" error="Use 3 to 20 letters or numbers" />,
+  }}
+  dont={{
+    text: 'A red border and no message.',
+    example: <TextLine label="Username" defaultValue="a" error />,
+  }}
+/>
+
+## In your code
+
+| Rule                          | Do                                                     | Don't                                              |
+| ----------------------------- | ------------------------------------------------------ | -------------------------------------------------- |
+| Use the components first      | `<Button variant="ghost">Cancel</Button>`              | `<button style="background: none">Cancel</button>` |
+| Only variables for values     | `color: var(--jgl-muted)`                              | `color: #b2b6ca`                                   |
+| Pick colors by role           | `--jgl-surface` for cards, `--jgl-border` for dividers | The variable that happens to look right            |
+| Lay out with the helpers      | `<div class="jgl-stack" data-gap="4">`                 | `gap: 12px`                                        |
+| Never write CSS for one theme | `background: var(--jgl-surface)`                       | `[data-theme="jagel-light"] .card { … }`           |
+
+Layouts are compact and aligned to the left. If no variable fits, use the nearest one, not a new value.

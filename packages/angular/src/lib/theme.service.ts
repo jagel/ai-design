@@ -9,7 +9,7 @@ export interface JglThemeOptions {
   storageKey?: string | null;
 }
 
-export const JGL_THEME_OPTIONS = new InjectionToken<JglThemeOptions>('JGL_THEME_OPTIONS', {
+const JGL_THEME_OPTIONS = new InjectionToken<JglThemeOptions>('JGL_THEME_OPTIONS', {
   factory: () => ({}),
 });
 

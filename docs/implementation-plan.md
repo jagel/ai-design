@@ -1,6 +1,6 @@
 # Jagel-UI — implementation plan
 
-Status: **approved, ready to start**, nothing built yet. Last updated 2026-12-03.
+Status: **in progress.** Phases 0 to 6 are done and Phase 7 (Storybook) is finishing; nothing is published yet. Last updated 2026-12-15.
 
 ## Decisions
 
@@ -102,7 +102,7 @@ ai-design/
 
 ## Phase 3 — Icons (Phosphor)
 
-- React: `@phosphor-icons/react`, wrapped in `<Icon name="…" size weight />` so the default sizes and weights match the design.
+- React: `@phosphor-icons/react`, wrapped in `<Icon icon={TrashIcon} size weight />` so the default sizes and weights match the design.
 - Angular: a `<jgl-icon>` component that renders SVGs from `@phosphor-icons/core`. Only icons that are used get bundled.
 - Guideline pages: done with a script and a reviewed MDI → Phosphor name-mapping table, not by an LLM. **[qwen]** may draft the mapping table; Claude reviews it. The mapping is `tools/icons/mdi-phosphor.json` (#28, checked by `pnpm icons:check`); defaults are in [icons.md](icons.md). **Converting the page itself is deferred** (#29): `design/` is never edited and the page isn't part of 0.1.0. The Halo example page is left as it is.
 
@@ -117,7 +117,7 @@ ai-design/
 
 ## Phase 5 — `@jagel/ui-angular`
 
-- Build: ng-packagr (Angular Package Format), standalone components, signals inputs, `@angular/core` and `@angular/cdk` as peer dependencies.
+- Build: ng-packagr (Angular Package Format), standalone components, signals inputs, `@angular/core` as a peer dependency. `@angular/cdk` becomes one too when the first component that uses it (Dropdown) arrives in 0.x.
 - Selectors `<jgl-button>`, `<jgl-text-line>`, `<jgl-dropdown>`… with the same names and options as the React props.
 - Form controls implement `ControlValueAccessor`, so they work with both reactive and template-driven forms.
 - Overlays, menus and focus trapping use the Angular CDK (`overlay`, `menu`, `a11y`).
@@ -139,7 +139,7 @@ ai/jagel-ui/
 - Claude writes `SKILL.md` and the generators. **[qwen]** drafts the hand-written examples in `react.md`, `angular.md` and `patterns.md`; Claude edits them.
 
 - Written for any assistant, with no tool-specific instructions. Each file has a header with the version: `Jagel-UI vX.Y.Z`.
-- Generated parts come from the TypeScript prop types (react-docgen-typescript, and the Angular compiler metadata) and from `tokens.json`. They are regenerated on every build, so they can't drift from the code.
+- Generated parts come from the source through the TypeScript compiler API, and from `tokens.json` (`pnpm ai:generate`). A stale guide fails the package build, so they can't drift from the code.
 - Distribution:
   1. Copied into `@jagel/ui-react`, `@jagel/ui-angular` and `@jagel/ui-css` under `ai/`.
   2. `npx jagel-ui-ai --target <claude|copilot|agents|path>` copies the guide into that tool's folder. The folder for each tool is kept in one config map, so it's easy to change when a tool moves its folder.
@@ -153,6 +153,21 @@ ai/jagel-ui/
 - **[qwen]**: stories for each component, copied from the Button story in each framework, and first drafts of the Foundations pages. Claude writes the Introduction, Themes and Design rules pages.
 - Deployed to GitHub Pages at `https://jagel.github.io/ai-design/` (or a custom domain later).
 - The `design/` `.dc.html` pages stay as the original reference. Once Storybook covers everything they show, they can be retired.
+
+What the Jagel page shows, and where the docs site has it (2026-12-15):
+
+| Jagel page | Docs site |
+|---|---|
+| Color, Typography, Spacing & radius, Elevation | Foundations |
+| Button, IconButton, TextLine | Stories and props, in React and Angular |
+| Icons (MDI on the page) | Foundations / Icons (Phosphor) |
+| Usage rules | Design rules, and each component's docs |
+| Dark and light | The switcher in the toolbar, and Themes |
+| Dropdown, Dropdown button, NavBar, Table | **Missing:** planned for 0.x, with the components |
+| Decision log | **Missing:** decisions are in this plan and in GitHub issues |
+| Spanish text | **Missing:** the site is in English only |
+
+So the page can't be retired yet: it's still the source for the four components that are missing.
 
 ## Phase 8 — CI and release
 
@@ -177,5 +192,5 @@ ai/jagel-ui/
 4. Storybook is published on GitHub Pages.
 5. Routine tasks are delegated to the local qwen3-coder:30b model through Aider; Claude reviews every result.
 6. Halo removed (2026-12-04, #21): it was only an example and failed the [theme standard](theme-standard.md). Jagel is the theme in use. The Halo page stays in `design/` as a reference.
-7. Release mode (2026-12-04, until 0.1.0 is published): epics and stories go straight to GitHub issues, one branch and one PR per epic (`story/claude_qwen_<epic#>`). 0.1.0 ships the CSS for the foundations, Button, IconButton and TextLine; the other components follow in 0.x.
+7. Release mode (2026-12-04, until 0.1.0 is published): epics and stories go straight to GitHub issues (since 2026-12-10, drafts are reviewed in `user-stories/` first again), one branch and one PR per epic (`story/claude_qwen_<epic#>`). 0.1.0 ships the CSS for the foundations, Button, IconButton and TextLine; the other components follow in 0.x.
 8. Focus style (2026-12-04, #25): components follow the Jagel page (a focus-colored border with a 3px `--jgl-focus-soft` ring), not Nocturne's 2px outline, which stays as the base fallback.

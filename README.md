@@ -14,12 +14,12 @@ A standard UI kit for React and Angular projects. Jagel-UI provides one set of d
 | `packages/angular` | `@jagel/ui-angular`: Angular standalone components |
 | `apps/storybook-react`, `apps/storybook-angular` | Storybook for each framework |
 | `apps/docs` | The public docs site, combining both Storybooks |
+| `apps/storybook-config` | What the Storybooks share: theme switching and props tables |
+| `ai/jagel-ui` | The AI guide: teaches coding assistants how to use the kit; shipped with the packages |
 | `design/` | The original design reference: the Jagel guideline page (and the Halo example page), the Nocturne design system they're based on, and their viewer runtime. Never edited |
 | `docs/` | The implementation plan, the [theme standard](docs/theme-standard.md) and other design documents |
 | `tools/` | Repo tooling, such as the local-model task runner |
 | `user-stories/` | Story drafts, reviewed before they become GitHub issues |
-
-The packages are empty skeletons for now; Phase 1 of the plan starts with the tokens.
 
 ## Commands
 
@@ -31,6 +31,8 @@ pnpm build          # build every package
 pnpm test           # test every package
 pnpm lint           # ESLint
 pnpm format         # Prettier (format:check to only check)
+pnpm docs:dev       # the docs site on http://localhost:6006
+pnpm docs:build     # the docs site as static files, in apps/docs/storybook-static
 pnpm changeset      # describe a change to a published package, for the changelog
 ```
 
@@ -47,25 +49,23 @@ cd design && python3 -m http.server
 
 Double-clicking a page also works, but it shows the page as it was exported and doesn't pick up edits.
 
-## Planned usage
+## Usage
 
 ```bash
-npm i @jagel/ui-react     # or @jagel/ui-angular
+npm install @jagel/ui-css @jagel/ui-react @phosphor-icons/react   # React
+npm install @jagel/ui-css @jagel/ui-angular                       # Angular
 ```
 
 ```html
 <html data-theme="jagel-dark">   <!-- jagel-dark | jagel-light -->
 ```
 
-Also planned:
-- Phosphor icons.
-- Public Storybook docs at `https://jagel.github.io/ai-design/`.
-- A tool-agnostic AI guide (`SKILL.md` format) that teaches coding assistants how to use the kit.
+Setup and examples are in each package's README and on the docs site, which will be public at `https://jagel.github.io/ai-design/` from the first release.
 
 ## How work is done
 
 - **Stories:** drafted in `user-stories/`, then created as GitHub issues once accepted. See [user-stories/README.md](user-stories/README.md).
-- **Branches:** `story/<issue#>_<model>` from `feature/beta`, merged by pull request.
+- **Branches:** one per epic, `story/claude_qwen_<epic#>` from `feature/beta`, merged by pull request.
 - **Agents:** every coding agent follows [AGENTS.md](AGENTS.md).
 - **Local model:** routine tasks are delegated to qwen3-coder:30b through Aider with `tools/qwen-task.sh`. See [tools/aider/README.md](tools/aider/README.md).
 

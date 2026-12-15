@@ -3,7 +3,7 @@ import type { JglIconData } from '@jagel/ui-angular/icons';
 import type { JglSize } from './types';
 
 /** Icon sizes in px, from the IconButton sizes on the Jagel page (docs/icons.md). */
-export const JGL_ICON_SIZES: Record<JglSize, number> = { sm: 17, md: 20, lg: 23 };
+const JGL_ICON_SIZES: Record<JglSize, number> = { sm: 17, md: 20, lg: 23 };
 
 /**
  * A Phosphor icon with the Jagel defaults: `<jgl-icon [icon]="phTrash" />`.
