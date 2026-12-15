@@ -1,0 +1,58 @@
+import { Icon } from '@jagel/ui-react';
+import { StarIcon } from '@phosphor-icons/react';
+import { Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Jagel-UI uses [Phosphor](https://phosphoricons.com) icons, through the Icon component of each framework. An icon takes the text color around it, so never give it its own color.
+
+## Sizes and weight
+
+The sizes `sm`, `md` (the default) and `lg` match the control sizes. The weight is `regular`. Use `fill` only for a selected state, like the last icon here.
+
+<div className="sb-unstyled jgl-cluster" data-gap="3">
+  <Icon icon={StarIcon} size="sm" />
+  <Icon icon={StarIcon} />
+  <Icon icon={StarIcon} size="lg" />
+  <Icon icon={StarIcon} weight="fill" label="Starred" />
+</div>
+
+## Accessibility
+
+- Next to text, an icon is decorative: no `label`, and screen readers skip it.
+- An icon that stands alone and means something needs a `label`.
+- A button with only an icon is an IconButton. Its `label` is required, and is also the tooltip.
+
+## In React
+
+<Source
+  dark
+  language="tsx"
+  code={`import { Icon } from '@jagel/ui-react';
+import { StarIcon } from '@phosphor-icons/react';
+
+<Icon icon={StarIcon} size="sm" />`}
+/>
+
+## In Angular
+
+Import each icon by name, so only the icons you use are in your bundle. A template only sees what the class has, so assign the icon to a property.
+
+<Source
+  dark
+  language="ts"
+  code={`import { Component } from '@angular/core';
+import { JglIcon } from '@jagel/ui-angular';
+import { phStar } from '@jagel/ui-angular/icons';
+
+@Component({
+selector: 'app-star',
+imports: [JglIcon],
+template: '<jgl-icon [icon]="phStar" size="sm" />',
+})
+export class StarComponent {
+protected readonly phStar = phStar;
+}`}
+/>

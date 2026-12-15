@@ -1,14 +1,19 @@
 import api from '../generated/api.json';
 
 const LITERALS = /^'[^']*'( \| '[^']*')*$/;
+const FIELD_TYPES = ['text', 'email', 'password', 'number', 'search', 'tel'];
 
-/** @param {string} type */
-function controlFor(type) {
-  if (LITERALS.test(type)) {
-    return { control: { type: 'inline-radio' }, options: type.split(' | ').map((t) => t.slice(1, -1)) };
+/** @param {string} name @param {string} type */
+function controlFor(name, type) {
+  const literals = type.replace(/^number \| /, ''); // icon sizes: 'sm' | 'md' | 'lg', or a number of px
+  if (LITERALS.test(literals)) {
+    const options = literals.split(' | ').map((t) => t.slice(1, -1));
+    return { control: { type: options.length > 5 ? 'select' : 'inline-radio' }, options };
   }
-  if (type === 'boolean') return { control: { type: 'boolean' } };
-  if (type === 'string') return { control: { type: 'text' } };
+  if (type === 'HTMLInputTypeAttribute') return { control: { type: 'select' }, options: FIELD_TYPES };
+  if (type === 'boolean' || type === 'number') return { control: { type } };
+  if (type === 'string' || type === 'string | boolean') return { control: { type: 'text' } };
+  if (type === 'ReactNode' && name !== 'children') return { control: { type: 'text' } };
   return { control: false };
 }
 
@@ -23,7 +28,7 @@ function entry(framework, component) {
 /**
  * The props table and controls of a component, from its source.
  * @param {'react' | 'angular'} framework
- * @param {string} component the exported name: `Button`, `JglButton`
+ * @param {string} component the exported name: `Button`, `JglButton`, `JglThemeOptions`
  * @returns {Record<string, any>}
  */
 export function argTypesOf(framework, component) {
@@ -35,7 +40,7 @@ export function argTypesOf(framework, component) {
         description: p.description,
         type: { required: p.required },
         table: { type: { summary: p.type }, ...(p.default ? { defaultValue: { summary: p.default } } : {}) },
-        ...controlFor(p.type),
+        ...controlFor(p.name, p.type),
       },
     ]),
   );

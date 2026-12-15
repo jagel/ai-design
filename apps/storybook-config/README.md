@@ -4,7 +4,7 @@ What the three Jagel-UI Storybooks share (private, never published to npm).
 
 | Import | What it has |
 |---|---|
-| `@jagel/storybook-config/preview` | `jagelPreview`: the theme switcher, docs pages in the current theme, accessibility checks |
+| `@jagel/storybook-config/preview` | `jagelPreview`: the theme switcher, docs pages in the current theme, accessibility checks. `onTheme(listener)`: for the theme stories, which set the theme themselves |
 | `@jagel/storybook-config/manager` | `jagelManager()`: the sidebar in the current theme, and the theme for composed Storybooks |
 | `@jagel/storybook-config/api` | `argTypesOf(framework, component)` and `docsOf(framework, component)`: the props table, controls and intro of a component; `fixed`: hides the controls of a story without args |
 

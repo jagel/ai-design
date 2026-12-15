@@ -17,6 +17,9 @@ Copy `src/foundations/Color.mdx`. Values come from the tokens through the blocks
 
 - `<ColorTable group="neutral | primary | secondary | warning | error | focus" />`: each color variable, what it's for, and its value per theme.
 - `<TokenTable prefix="space" sample="width" />`: every `--jgl-<prefix>-*` token with its value. `sample` draws it: `width`, `height`, `radius` or `shadow`.
+- `<TypeTable />`: every text style with an example.
+
+For code, use `<Source dark language="tsx" code={`…`} />` from `@storybook/addon-docs/blocks`: dark in both themes, like the code of the stories.
 
 ## Theme
 
