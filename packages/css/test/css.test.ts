@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import stylelint from 'stylelint';
 import { describe, expect, it } from 'vitest';
-import { build, components, reports } from '../scripts/build.mjs';
+import { build, components } from '../scripts/build.mjs';
 
 const require = createRequire(import.meta.url);
 const tokens = readFileSync(require.resolve('@jagel/ui-tokens/tokens.css'), 'utf8');
@@ -37,34 +37,10 @@ describe('@jagel/ui-css build', () => {
   });
 });
 
-describe('reports', () => {
-  const templates = Object.entries(reports()).filter(([name]) => name.endsWith('.html'));
-  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-
+describe('report.css', () => {
   it('keeps the report styles out of the bundle', () => {
     expect(files['report.css']).toContain('.jgl-report');
     expect(files['jagel-ui.css']).not.toContain('.jgl-report');
-  });
-
-  it('publishes both templates and the script with the CSS of this exact version', () => {
-    expect(Object.keys(reports()).sort()).toEqual(['issues-found.html', 'jgl-report.py', 'stories-status.html']);
-    for (const [name, text] of Object.entries(reports())) {
-      expect(text, name).toContain(`https://cdn.jsdelivr.net/npm/@jagel/ui-css@${version}/dist/`);
-      expect(text, name).not.toContain('"../dist/');
-    }
-  });
-
-  it.each(templates)('%s uses only classes that exist, no styles or scripts, and closes every REPEAT', (_, html) => {
-    const known = new Set([...files['report.css'].matchAll(/\.(jgl-[\w-]+)/g)].map((m) => m[1]));
-    const used = [...html.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(' '));
-    expect(used.filter((c) => !known.has(c))).toEqual([]);
-    expect(html).not.toMatch(/<style|<script|\sstyle=/);
-    const open: string[] = [];
-    for (const [, end, name] of html.matchAll(/<!-- (END )?REPEAT: (.+?) -->/g)) {
-      if (end) expect(open.pop()).toBe(name);
-      else open.push(name);
-    }
-    expect(open).toEqual([]);
   });
 });
 

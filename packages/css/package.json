@@ -24,7 +24,6 @@
     "./base.css": "./dist/base.css",
     "./fonts.css": "./dist/fonts.css",
     "./report.css": "./dist/report.css",
-    "./reports/*": "./dist/reports/*",
     "./tokens.css": "./dist/tokens.css",
     "./components/*": "./dist/components/*",
     "./package.json": "./package.json"
@@ -37,7 +36,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs && node ../../tools/ai-guide/copy.mjs dist/ai",
-    "test": "stylelint \"src/**/*.css\" && node scripts/build.mjs && vitest run && python3 -B test/jgl_report_test.py"
+    "test": "stylelint \"src/**/*.css\" && node scripts/build.mjs && vitest run"
   },
   "repository": {
     "type": "git",

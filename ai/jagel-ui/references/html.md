@@ -8,19 +8,30 @@ Reports and mockups need no Node, no npm and no framework: one HTML file that lo
 
 ## Reports
 
-Start from a template, and don't write your own styles. Download the latest one:
+A report is one HTML file that loads `jagel-ui.css` and `report.css`. If the project or its guideline has a report template, start from it. Don't write your own styles.
 
-| File | For |
-|---|---|
-| `https://cdn.jsdelivr.net/npm/@jagel/ui-css@latest/dist/reports/issues-found.html` | Issues found in a repository |
-| `https://cdn.jsdelivr.net/npm/@jagel/ui-css@latest/dist/reports/stories-status.html` | Status of the stories of a project or epic |
-| `https://cdn.jsdelivr.net/npm/@jagel/ui-css@latest/dist/reports/jgl-report.py` | Markdown to HTML, and the CSS inside a finished report (Python 3 only) |
+- Keep the exact version in the addresses, so a finished report doesn't change later.
+- Use `data-theme="jagel-light"` on `<html>` for a report that will be printed.
+- Escape text that comes from outside (code, issues, command output): `&amp;`, `&lt;`, `&gt;`.
 
-1. Follow the comment at the top of the template: replace every `{{placeholder}}`, copy the `REPEAT` blocks, and remove the sections with nothing to say.
-2. Escape text that comes from outside (code, issues, command output): `&amp;`, `&lt;`, `&gt;`.
-3. Finish it, so it's one file that opens offline: `python3 jgl-report.py filled.html -o report.html`.
-
-For any other report, write Markdown and convert it: `python3 jgl-report.py report.md`. Keep the `.md` next to the HTML: it's the source.
+```html
+<!doctype html>
+<html lang="en" data-theme="jagel-light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report title</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/fonts.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/jagel-ui.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/report.css" />
+  </head>
+  <body>
+    <main class="jgl-report">
+      <h1>Report title</h1>
+    </main>
+  </body>
+</html>
+```
 
 Inside `<main class="jgl-report">`, headings, paragraphs, lists, tables, quotes and code need no classes. These parts have one:
 

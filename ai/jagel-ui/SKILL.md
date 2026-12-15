@@ -17,7 +17,7 @@ This guide ships in `@jagel/ui-react`, `@jagel/ui-angular` and `@jagel/ui-css`. 
 |---|---|
 | `references/react.md` | Every React component and its props, with examples |
 | `references/angular.md` | Every Angular component, its selector and inputs, with examples |
-| `references/html.md` | Plain HTML with no Node or framework: reports (with templates) and mockups |
+| `references/html.md` | Plain HTML with no Node or framework: reports and mockups |
 | `references/patterns.md` | Whole pieces of UI built from the components (forms, toolbars, dialog footers), in React and Angular |
 | `references/tokens.md` | Every `--jgl-*` variable and what it's for |
 | `references/themes.md` | The themes, how to switch them, and the values that change per theme |

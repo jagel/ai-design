@@ -118,23 +118,16 @@ Toolbars use ghost and neutral. Use soft, outline or solid only for emphasis.
 
 ## Reports
 
-Reports in plain HTML or Markdown, with no Node and nothing to install. The files come from the CDN:
+`report.css` gives reports the Jagel-UI look: plain HTML, with no Node and nothing to install. Load it after `jagel-ui.css`, and keep the exact version, so a finished report doesn't change later:
 
-```sh
-CDN=https://cdn.jsdelivr.net/npm/@jagel/ui-css@latest/dist/reports
-curl -O $CDN/issues-found.html     # template: issues found in a repository
-curl -O $CDN/stories-status.html   # template: status of the stories
-curl -O $CDN/jgl-report.py         # needs only Python 3
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/jagel-ui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@jagel/ui-css@0.2.0/dist/report.css">
 ```
 
-- **HTML:** fill in a template, following the comment at its top. To send it or keep it, put the CSS inside: `python3 jgl-report.py filled.html -o report.html`.
-- **Markdown:** `python3 jgl-report.py report.md` writes `report.html`, with the CSS inside.
+It styles plain elements inside `<main class="jgl-report">`, and adds `.jgl-report-meta` and `.jgl-report-stats` (a `<dl>`), `.jgl-report-table` (a scrolling box for a wide table), `.jgl-report-progress` and `.jgl-report-tag` (`data-color="neutral|primary|secondary|info|warning|error"`).
 
-Each published template uses the CSS of its exact version, so a finished report keeps its look after later releases. The fonts come from Google Fonts; offline, the report uses a system font.
-
-`report.css` styles plain elements inside `<main class="jgl-report">`, and adds `.jgl-report-meta` and `.jgl-report-stats` (a `<dl>`), `.jgl-report-table` (a scrolling box for a wide table), `.jgl-report-progress` and `.jgl-report-tag` (`data-color="neutral|primary|secondary|info|warning|error"`).
-
-The sources are in `packages/css/reports/`. They use `../dist/`, so run `pnpm build` before you open one.
+The package has the styles only. Report templates belong to each team: jagel's are in `jgl-code-guideline`.
 
 ## Stylelint
 
