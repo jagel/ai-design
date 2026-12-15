@@ -19,6 +19,24 @@ function apply(theme) {
 }
 
 apply(defaultTheme);
+
+// The theme stories set the theme themselves (ThemeProvider, JglThemeService): follow them, so docs pages match.
+new MutationObserver(() => {
+  const { theme } = document.documentElement.dataset;
+  if (theme !== current) apply(theme);
+}).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
+/**
+ * Calls `listener` with the current theme now and after every change, so a theme story follows the toolbar.
+ * @param {(theme: import('@jagel/ui-tokens').Theme) => void} listener
+ * @returns {() => void} stops it
+ */
+export function onTheme(listener) {
+  const call = () => listener(current);
+  call();
+  return subscribe(call);
+}
+
 addons.ready().then((channel) => {
   const fromToolbar = (/** @type {{ globals: Record<string, unknown> }} */ { globals }) => {
     if (!embedded) apply(globals.theme);
@@ -38,10 +56,12 @@ if (window.parent !== window) {
 }
 
 /** @param {() => void} listener */
-const subscribe = (listener) => {
+function subscribe(listener) {
   listeners.add(listener);
-  return () => listeners.delete(listener);
-};
+  return () => {
+    listeners.delete(listener);
+  };
+}
 
 /** Docs pages in the current theme. @param {any} props */
 function ThemedDocsContainer(props) {

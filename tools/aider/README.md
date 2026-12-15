@@ -37,3 +37,5 @@ After a run: review `git diff`, run `pnpm lint`, `pnpm format:check`, `pnpm buil
 | Small task (12 skeleton files, #5) | 43 s |
 | One-line edit | 5 s |
 | Whole `tokens.json` rewrite (10 KB in, about 5.8k tokens out, #15) | about 6.5 min |
+- **One framework per task.** Given a React and an Angular file in one task, qwen left the second one empty (#41). Split it.
+- **Angular Storybook templates are strings, so nothing checks them.** qwen left out icon `props` and required `label`s, and the build passed (#41). Check these stories in a browser.

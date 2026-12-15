@@ -9,7 +9,16 @@ const preview: Preview = {
   parameters: {
     ...jagelPreview.parameters,
     options: {
-      storySort: { order: ['Introduction', 'Themes', 'Foundations', ['Color'], 'Design rules', 'Changelog'] },
+      storySort: {
+        order: [
+          'Introduction',
+          'Themes',
+          'Foundations',
+          ['Color', 'Typography', 'Space and sizing', 'Elevation', 'Icons'],
+          'Design rules',
+          'Changelog',
+        ],
+      },
     },
   },
 };
