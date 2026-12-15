@@ -1,6 +1,6 @@
 # Jagel-UI — implementation plan
 
-Status: **in progress.** Phases 0 to 8 are done; Phase 9 (the first release) is in progress. Nothing is published yet. Last updated 2026-12-15.
+Status: **0.1.0 is released** (2026-12-15), and phases 0 to 9 are done. Next: the other components, in 0.x. Last updated 2026-12-15.
 
 ## Decisions
 
