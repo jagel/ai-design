@@ -13,8 +13,7 @@
   "dependencies": {
     "@jagel/storybook-config": "workspace:*",
     "@jagel/ui-css": "workspace:*",
-    "@jagel/ui-react": "workspace:*",
-    "@jagel/ui-tokens": "workspace:*"
+    "@jagel/ui-react": "workspace:*"
   },
   "devDependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -23,7 +22,6 @@
     "@storybook/react-vite": "^11.0.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.5",

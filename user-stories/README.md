@@ -49,9 +49,9 @@ qwen is rated **Good** only when the story copies a finished pattern from small 
 ## After acceptance
 
 1. Claude creates the issue from the story using the matching template in `.github/ISSUE_TEMPLATE/`, with the labels and milestone listed in the story.
-2. The branch is `story/<issue#>_<model>` from `feature/beta`: `local-qwen3coder30b` for qwen, `cloud-claude-opus55` for Claude, `human-jagel` for jagel.
+2. The branch is one per epic, `story/claude_qwen_<epic#>` from `feature/beta`. Every commit says which story it's for (`Refs #N`).
 3. For a qwen story, Claude runs Aider with the story as the task, reviews the result, and opens the PR with its review notes. jagel squash-merges.
 4. From then on, **GitHub is the tracker**. Progress, comments and closing happen on the issue. The draft here is only a preview: it isn't updated anymore and gets no "done" status.
 5. When an epic's issue is closed, Claude deletes that epic's drafts (`pN-*.md`).
 
-Issues are created with `python3 -I user-stories/create_issues.py user-stories <pN-00-epic.md> [--dry-run]`. It refuses drafts that are not Accepted or still have review comments.
+Issues are created with `python3 -I user-stories/create_issues.py user-stories <pN-00-epic.md> [--dry-run]`. It refuses drafts that are not Accepted or still have review comments. If jagelbot can't create issues, jagel can run `create_issues_as_jagel.py` instead.

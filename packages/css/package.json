@@ -24,7 +24,6 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs && node ../../tools/ai-guide/copy.mjs dist/ai",
-    "lint:css": "stylelint \"src/**/*.css\"",
     "test": "stylelint \"src/**/*.css\" && node scripts/build.mjs && vitest run"
   },
   "repository": {

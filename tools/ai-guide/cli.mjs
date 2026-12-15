@@ -27,7 +27,7 @@ Usage: npx jagel-ui-ai --target <${Object.keys(TARGETS).join('|')}|path> [--forc
 const VERSION_RE = /Jagel-UI v(\d+)\.(\d+)\.(\d+)/;
 
 /** The guide's version from its SKILL.md: [major, minor, patch], or null. */
-export function guideVersion(skillFile) {
+function guideVersion(skillFile) {
   if (!existsSync(skillFile)) return null;
   const m = VERSION_RE.exec(readFileSync(skillFile, 'utf8'));
   return m ? m.slice(1).map(Number) : null;
@@ -36,7 +36,7 @@ export function guideVersion(skillFile) {
 const compare = (a, b) => a.map((n, i) => n - b[i]).find((d) => d !== 0) ?? 0;
 
 /** Copy the guide in `source` into `dest`. Returns the copied files. Throws when dest has a newer guide. */
-export function install(source, dest, { force = false } = {}) {
+function install(source, dest, { force = false } = {}) {
   const ours = guideVersion(join(source, 'SKILL.md'));
   if (!ours) throw new Error(`no guide found next to the command (${source})`);
   const theirs = guideVersion(join(dest, 'SKILL.md'));
@@ -56,7 +56,7 @@ export function install(source, dest, { force = false } = {}) {
   return { version: ours.join('.'), files: files.map((f) => join(dest, f)) };
 }
 
-export function parseArgs(argv) {
+function parseArgs(argv) {
   const opts = { target: null, force: false, help: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];

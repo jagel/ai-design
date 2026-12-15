@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { themes, tokenNames, tokenValue } from './tokens';
 
 /** How to draw a token: a bar as wide or a box as high as it, or a box with its corners or its shadow. */
-export type TokenSample = 'width' | 'height' | 'radius' | 'shadow';
+type TokenSample = 'width' | 'height' | 'radius' | 'shadow';
 
 const SAMPLE: Record<TokenSample, (cssVar: string) => CSSProperties> = {
   width: (v) => ({ width: v }),

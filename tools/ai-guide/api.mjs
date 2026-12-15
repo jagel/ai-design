@@ -18,7 +18,7 @@ export function version() {
 }
 
 /** A TypeScript program over one package, with its own tsconfig. */
-export function program(entry, tsconfig, extraFiles = [], host) {
+function program(entry, tsconfig, extraFiles = [], host) {
   const cfg = ts.getParsedCommandLineOfConfigFile(
     tsconfig,
     {},
@@ -161,7 +161,7 @@ export function reactApi() {
 }
 
 /** `button[jgl-button], a[jgl-button]` → [{ element: 'button', attribute: 'jgl-button' }, …]. */
-export function parseSelector(selector) {
+function parseSelector(selector) {
   return selector.split(',').map((part) => {
     const m = /^\s*([\w-]*)(?:\[([\w-]+)\])?\s*$/.exec(part);
     return { element: m[1] || null, attribute: m[2] ?? null };

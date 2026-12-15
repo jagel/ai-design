@@ -9,7 +9,7 @@ tools/qwen-task.sh --read packages/tokens/package.json \
   task.md packages/css/package.json packages/css/README.md
 ```
 
-- `task.md`: the instructions (for a story, its Task section). Name the exact files, the pattern to copy and the rules.
+- `task.md`: the instructions (for a story, its Task section). Write it in `tools/aider/tasks/`, which is git-ignored: once the work is merged, nobody needs it. Name the exact files, the pattern to copy and the rules.
 - The files after it are the **only** files qwen may create or change.
 - `--read FILE` adds read-only context, such as the pattern. `AGENTS.md` is added automatically when it exists.
 - `--edit-format whole` is the default. Try `diff` only for small edits in large files.
