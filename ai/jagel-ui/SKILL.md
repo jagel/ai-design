@@ -3,7 +3,7 @@ name: jagel-ui
 description: Build user interfaces with Jagel-UI (@jagel/ui-css, @jagel/ui-react, @jagel/ui-angular). Use when writing or changing pages, forms or components in a project that uses Jagel-UI, when making an HTML report or mockup, or when asked to style something "the Jagel way".
 ---
 
-<!-- Jagel-UI v0.1.0 -->
+<!-- Jagel-UI v0.2.0 -->
 
 # Jagel-UI
 

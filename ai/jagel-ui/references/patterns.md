@@ -1,8 +1,8 @@
-<!-- Jagel-UI v0.1.0 -->
+<!-- Jagel-UI v0.2.0 -->
 
 # Jagel-UI patterns
 
-Jagel-UI v0.1.0
+Jagel-UI v0.2.0
 
 Whole pieces of UI built from the Jagel-UI components, each in React and Angular. Copy the structure, then change the content. Every pattern follows the rules in `SKILL.md`: components first, `--jgl-*` variables only, one solid button per view, visible labels, errors after blur or submit.
 
