@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: jagel
+Issue: #40
 
 # Storybooks, theme switcher, composition, and the Button and Color patterns
 

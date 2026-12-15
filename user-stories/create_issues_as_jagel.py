@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""TEMPORARY: create GitHub issues from Accepted drafts under YOUR account (not jagelbot).
+"""BACKUP: create GitHub issues from Accepted drafts under YOUR account (not jagelbot).
 
-Delete this file once jagelbot is reinstated and create_issues.py works again.
+create_issues.py (as jagelbot) is the normal way. Use this one only if jagelbot can't create issues.
 
 usage (from the repo root, in your own clone):
     python3 -I user-stories/create_issues_as_jagel.py user-stories/p6-00-epic.md [--dry-run]

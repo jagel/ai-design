@@ -1,5 +1,6 @@
 Status: Accepted
 Reviewed by: jagel
+Issue: #41
 
 # Component stories and Foundations pages, copied from the patterns
 
