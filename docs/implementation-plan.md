@@ -176,6 +176,7 @@ So the page can't be retired yet: it's still the source for the four components 
   1. publishes the four packages to npm with provenance (through npm trusted publishing from GitHub Actions, so no long-lived token is needed);
   2. creates a GitHub Release with the changelog and attaches the AI guide zip;
   3. deploys Storybook to GitHub Pages.
+- How to release, and the settings to turn on first: [releasing.md](releasing.md).
 - The four packages are versioned **together** (a fixed group), so `ui-react@1.4.0` always goes with `ui-css@1.4.0`.
 
 ## Phase 9 — First release

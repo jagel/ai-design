@@ -36,7 +36,7 @@ pnpm docs:build     # the docs site as static files, in apps/docs/storybook-stat
 pnpm changeset      # describe a change to a published package, for the changelog
 ```
 
-The four `@jagel/ui-*` packages are versioned together. Changes are compared against `development`; releases are published from `master`.
+The four `@jagel/ui-*` packages are versioned together. Changes are compared against `development`; releases are published from `master`. See [docs/releasing.md](docs/releasing.md).
 
 ## Viewing the design
 

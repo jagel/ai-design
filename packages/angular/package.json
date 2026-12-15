@@ -16,7 +16,9 @@
     "directory": "packages/angular"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "directory": "dist",
+    "linkDirectory": false
   },
   "peerDependencies": {
     "@angular/core": ">=22.0.0",
