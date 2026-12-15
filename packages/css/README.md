@@ -33,6 +33,7 @@ Or load only what you need. Tokens and base come first:
 | `@jagel/ui-css/base.css` | Reset, page base, focus fallback, type classes, layout helpers |
 | `@jagel/ui-css/components/<name>.css` | One component |
 | `@jagel/ui-css/fonts.css` | Optional: loads the fonts from Google Fonts |
+| `@jagel/ui-css/report.css` | Optional: styles for reports (see [Reports](#reports)) |
 
 ## Fonts
 
@@ -114,6 +115,26 @@ Toolbars use ghost and neutral. Use soft, outline or solid only for emphasis.
 - `placeholder=" "` (one space) is required: the label floats when the field is focused or has a value. The label goes **after** the input.
 - `data-has-errors="true"` on the wrapper switches the border, label and helper to the error colors. Set it, and `aria-invalid`, after blur or submit, not on the first keystroke.
 - `disabled` and `required` go on the input.
+
+## Reports
+
+Reports in plain HTML or Markdown, with no Node and nothing to install. The files come from the CDN:
+
+```sh
+CDN=https://cdn.jsdelivr.net/npm/@jagel/ui-css@latest/dist/reports
+curl -O $CDN/issues-found.html     # template: issues found in a repository
+curl -O $CDN/stories-status.html   # template: status of the stories
+curl -O $CDN/jgl-report.py         # needs only Python 3
+```
+
+- **HTML:** fill in a template, following the comment at its top. To send it or keep it, put the CSS inside: `python3 jgl-report.py filled.html -o report.html`.
+- **Markdown:** `python3 jgl-report.py report.md` writes `report.html`, with the CSS inside.
+
+Each published template uses the CSS of its exact version, so a finished report keeps its look after later releases. The fonts come from Google Fonts; offline, the report uses a system font.
+
+`report.css` styles plain elements inside `<main class="jgl-report">`, and adds `.jgl-report-meta` and `.jgl-report-stats` (a `<dl>`), `.jgl-report-table` (a scrolling box for a wide table), `.jgl-report-progress` and `.jgl-report-tag` (`data-color="neutral|primary|secondary|info|warning|error"`).
+
+The sources are in `packages/css/reports/`. They use `../dist/`, so run `pnpm build` before you open one.
 
 ## Stylelint
 
