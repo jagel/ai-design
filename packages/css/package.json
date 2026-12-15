@@ -1,6 +1,6 @@
 {
   "name": "@jagel/ui-css",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Jagel-UI component styles (.jgl-* classes); also usable with plain HTML",
   "keywords": [
     "jagel-ui",
