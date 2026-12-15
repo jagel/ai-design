@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: jagel
 
 # Storybooks, theme switcher, composition, and the Button and Color patterns
 

@@ -1,5 +1,5 @@
-Status: Created
-Reviewed by:
+Status: Accepted
+Reviewed by: jagel
 
 # Introduction, Themes, Design rules and Changelog pages; final site review
 
