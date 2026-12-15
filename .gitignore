@@ -57,3 +57,6 @@ packages/angular/out-tsc/
 
 # AI guide example checker (tools/ai-guide/check-examples.mjs), removed after each run
 packages/angular/.ai-examples/
+
+# Props tables for the Storybooks (apps/storybook-config/scripts/api.mjs)
+apps/storybook-config/generated/

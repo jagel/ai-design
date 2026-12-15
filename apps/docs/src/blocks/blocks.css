@@ -1,0 +1,64 @@
+/* The token tables of the Foundations pages. Only --jgl-* variables, like the components. */
+
+.docs-table {
+  margin-block: var(--jgl-space-6);
+  overflow-x: auto;
+  color: var(--jgl-text);
+  font-family: var(--jgl-text-small-font-family);
+  font-size: var(--jgl-text-small-size);
+  line-height: var(--jgl-text-small-line-height);
+}
+
+.docs-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.docs-table :is(th, td) {
+  padding: var(--jgl-space-3) var(--jgl-space-4) var(--jgl-space-3) 0;
+  border-bottom: 1px solid var(--jgl-border);
+  font-weight: var(--jgl-text-small-weight);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.docs-table thead th {
+  color: var(--jgl-muted);
+}
+
+.docs-table th code {
+  white-space: nowrap;
+}
+
+.docs-swatch {
+  display: block;
+  width: var(--jgl-space-16);
+  height: var(--jgl-space-8);
+  margin-bottom: var(--jgl-space-1);
+  border: 1px solid var(--jgl-border-strong);
+  border-radius: var(--jgl-radius-sm);
+}
+
+.docs-sample {
+  display: block;
+  width: var(--jgl-control-navbar);
+  height: var(--jgl-control-md);
+  background: var(--jgl-primary-soft);
+  border: 1px solid var(--jgl-primary);
+}
+
+.docs-sample[data-sample='width'] {
+  height: var(--jgl-space-4);
+}
+
+.docs-sample[data-sample='shadow'] {
+  margin: var(--jgl-space-4);
+  background: var(--jgl-surface);
+  border: 0;
+  border-radius: var(--jgl-radius-md);
+}
+
+/* Variable names read better without ligatures: two separate dashes in --jgl-*. */
+:is(.docs-table, .sbdocs) code {
+  font-variant-ligatures: none;
+}

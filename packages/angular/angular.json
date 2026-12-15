@@ -32,7 +32,8 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
-            "watch": false
+            "watch": false,
+            "polyfills": []
           }
         }
       }
