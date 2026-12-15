@@ -1,0 +1,17 @@
+name: Set up
+description: Installs Node (.nvmrc), pnpm (packageManager in package.json) and the dependencies
+inputs:
+  cache:
+    description: Reuse the pnpm store between runs. Keep it off in jobs that build or publish a release
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+        package-manager-cache: false
+    - run: pnpm install --frozen-lockfile
+      shell: bash

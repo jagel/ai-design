@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../blocks/TokenTable';
+
+<Meta title="Foundations/Space and sizing" />
+
+# Space and sizing
+
+Layouts are compact and aligned to the left. Always use a variable, never your own value.
+
+## Space
+
+Use the space steps for gaps, padding and margins. Two classes cover most layouts: `jgl-stack` is a column and `jgl-cluster` is a row that wraps. Both take the step in `data-gap`, such as `data-gap="6"`. The default is 4.
+
+<TokenTable prefix="space" sample="width" />
+
+## Radius
+
+- `sm`: tags
+- `md`: fields and menu items
+- `lg`: cards and popovers
+- `full`: buttons and chips
+
+<TokenTable prefix="radius" sample="radius" />
+
+## Control sizes
+
+`sm`, `md` and `lg` are the heights of Button and IconButton. Give the controls in a row the same size and they line up. `field` is the height of a text field, and the `navbar` heights are for the top bar of the page.
+
+<TokenTable prefix="control" sample="height" />

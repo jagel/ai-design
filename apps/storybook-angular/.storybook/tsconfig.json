@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "files": ["./preview.ts"],
+  "include": ["../src/**/*.ts"]
+}

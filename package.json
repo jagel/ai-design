@@ -1,0 +1,37 @@
+{
+  "name": "jagel-ui",
+  "private": true,
+  "description": "Jagel-UI monorepo: design tokens, CSS, and React and Angular components",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm --filter @jagel/ui-tokens build && pnpm ai:generate",
+    "icons:check": "node tools/icons/check.mjs",
+    "ai:generate": "node tools/ai-guide/generate.mjs",
+    "ai:check-examples": "node tools/ai-guide/check-examples.mjs",
+    "ai:test": "node --test tools/ai-guide/test/",
+    "release:test": "node --test tools/release/test/",
+    "docs:dev": "node apps/docs/scripts/site.mjs dev",
+    "docs:build": "node apps/docs/scripts/site.mjs build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "declaration": false,
+    "exactOptionalPropertyTypes": false,
+    "paths": {
+      "@jagel/ui-angular": ["../../packages/angular/dist"],
+      "@jagel/ui-angular/icons": ["../../packages/angular/dist/icons"],
+      "@angular/*": ["./node_modules/@angular/*"]
+    }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "include": ["src"]
+}

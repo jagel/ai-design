@@ -1,0 +1,33 @@
+{
+  "name": "@jagel/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Jagel-UI docs site: composes the React and Angular Storybooks",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --ci",
+    "storybook:build": "storybook build --quiet",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jagel/storybook-config": "workspace:*",
+    "@jagel/ui-css": "workspace:*",
+    "@jagel/ui-react": "workspace:*",
+    "@jagel/ui-tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/react-vite": "^11.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.0.5",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.1"
+  }
+}

@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../blocks/TokenTable';
+
+<Meta title="Foundations/Elevation" />
+
+# Elevation
+
+Three levels, each with its own shadow. Never stack shadows, and don't write your own: the values change with the theme.
+
+## Shadows
+
+- `sm`: resting cards, code blocks and tables
+- `md`: menus, dropdown lists and navbar panels
+- `lg`: drawers and dialogs, the top layer only
+
+Each shadow starts with a thin edge, and `md` and `lg` add a soft shadow. The edge does most of the work in the dark theme, where a shadow is hard to see.
+
+<TokenTable prefix="shadow" sample="shadow" />
+
+## Surfaces
+
+A shadow goes with a background: `--jgl-surface` for cards and panels on the page. The Color page lists every surface color and what it's for.

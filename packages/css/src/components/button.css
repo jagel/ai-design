@@ -1,0 +1,170 @@
+/* Button: <button class="jgl-btn"> or <a class="jgl-btn">.
+   data-size: sm | md (default) | lg
+   data-color: primary (default) | secondary | warning | error
+   data-variant: outline (default) | solid | soft | ghost
+   data-block: full width. disabled / aria-disabled="true": 45% opacity.
+   From the Button section of the Jagel page; the pressed (:active) state follows Nocturne
+   (accent mixed at 22%), since the page shows only hover and focus. */
+
+.jgl-btn {
+  --_jgl-c: var(--jgl-primary);
+  --_jgl-c-text: var(--jgl-primary-text);
+  --_jgl-c-soft: var(--jgl-primary-soft);
+  --_jgl-c-on: var(--jgl-on-primary);
+  --_jgl-pad: 16px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--jgl-control-md);
+  padding: 0 var(--_jgl-pad);
+  border: 1px solid var(--_jgl-c);
+  border-radius: var(--jgl-radius-full);
+  background: transparent;
+  color: var(--_jgl-c-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color var(--jgl-duration-fast),
+    border-color var(--jgl-duration-fast),
+    color var(--jgl-duration-fast),
+    box-shadow var(--jgl-duration-fast),
+    filter var(--jgl-duration-fast);
+}
+
+.jgl-btn[data-size='sm'] {
+  --_jgl-pad: 12px;
+
+  height: var(--jgl-control-sm);
+  font-size: var(--jgl-text-small-size);
+}
+
+.jgl-btn[data-size='lg'] {
+  --_jgl-pad: 22px;
+
+  height: var(--jgl-control-lg);
+  font-size: var(--jgl-text-body-size);
+}
+
+.jgl-btn[data-color='secondary'] {
+  --_jgl-c: var(--jgl-secondary);
+  --_jgl-c-text: var(--jgl-secondary-text);
+  --_jgl-c-soft: var(--jgl-secondary-soft);
+  --_jgl-c-on: var(--jgl-on-secondary);
+}
+
+.jgl-btn[data-color='warning'] {
+  --_jgl-c: var(--jgl-warning);
+  --_jgl-c-text: var(--jgl-warning-text);
+  --_jgl-c-soft: var(--jgl-warning-soft);
+  --_jgl-c-on: var(--jgl-on-warning);
+}
+
+.jgl-btn[data-color='error'] {
+  --_jgl-c: var(--jgl-error);
+  --_jgl-c-text: var(--jgl-error-text);
+  --_jgl-c-soft: var(--jgl-error-soft);
+  --_jgl-c-on: var(--jgl-on-error);
+}
+
+/* Outline (default) */
+.jgl-btn:hover {
+  background: var(--_jgl-c-soft);
+}
+
+.jgl-btn:active {
+  background: color-mix(in srgb, var(--_jgl-c) 22%, transparent);
+}
+
+.jgl-btn:focus-visible {
+  border-color: var(--jgl-focus);
+  color: var(--jgl-focus-text);
+  box-shadow: 0 0 0 3px var(--jgl-focus-soft);
+}
+
+/* Solid: at most one per view */
+.jgl-btn[data-variant='solid'] {
+  background: var(--_jgl-c);
+  color: var(--_jgl-c-on);
+}
+
+.jgl-btn[data-variant='solid']:hover {
+  filter: brightness(1.08);
+}
+
+.jgl-btn[data-variant='solid']:active {
+  filter: brightness(0.94);
+}
+
+.jgl-btn[data-variant='solid']:focus-visible {
+  border-color: var(--jgl-focus);
+  background: var(--jgl-focus);
+  color: var(--jgl-on-focus);
+}
+
+/* Soft */
+.jgl-btn[data-variant='soft'] {
+  border-color: transparent;
+  background: var(--_jgl-c-soft);
+}
+
+.jgl-btn[data-variant='soft']:hover {
+  border-color: var(--_jgl-c);
+}
+
+.jgl-btn[data-variant='soft']:active {
+  background: color-mix(in srgb, var(--_jgl-c) 22%, transparent);
+}
+
+.jgl-btn[data-variant='soft']:focus-visible {
+  border-color: var(--jgl-focus);
+}
+
+/* Ghost: 4px less padding than the size, as on the page (md: 12px) */
+.jgl-btn[data-variant='ghost'] {
+  padding: 0 calc(var(--_jgl-pad) - 4px);
+  border-color: transparent;
+}
+
+.jgl-btn[data-variant='ghost']:focus-visible {
+  border-color: var(--jgl-focus);
+}
+
+.jgl-btn[data-block] {
+  display: flex;
+  width: 100%;
+}
+
+.jgl-btn:disabled,
+.jgl-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Icons: 17px, pulled 3px toward the edge when next to a label */
+.jgl-btn > :is(svg, i, .jgl-icon) {
+  flex: none;
+  /* stylelint-disable-next-line jgl/token-values -- icon size; equals the title text size by chance */
+  font-size: 17px;
+}
+
+.jgl-btn > svg {
+  width: 17px;
+  height: 17px;
+}
+
+.jgl-btn > :is(svg, i, .jgl-icon):first-child:not(:only-child) {
+  margin-inline-start: -3px;
+}
+
+.jgl-btn > :is(svg, i, .jgl-icon):last-child:not(:only-child) {
+  margin-inline-end: -3px;
+}

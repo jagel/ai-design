@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ThemeSwitcher } from './blocks/ThemeSwitcher';
+
+<Meta title="Themes" />
+
+# Themes
+
+There are two themes: `jagel-dark`, the default, and `jagel-light`. Try them here. The whole site follows, like with the switcher in the toolbar:
+
+<ThemeSwitcher />
+
+## How it works
+
+The theme is the `data-theme` attribute on `<html>`. Every `--jgl-*` variable changes with it, so components need no theme code.
+
+```html
+<html data-theme="jagel-light"></html>
+```
+
+**Never write CSS for one theme.** No `[data-theme=…]` rules and no `prefers-color-scheme` queries: use the variables, and the same CSS works in every theme.
+
+## React
+
+Wrap the app in `ThemeProvider`. Anywhere inside it, `useTheme` gives you the current theme and changes it:
+
+```tsx
+import { Button, useTheme } from '@jagel/ui-react';
+
+export function LightThemeButton() {
+  const { setTheme } = useTheme();
+  return <Button onClick={() => setTheme('jagel-light')}>Use the light theme</Button>;
+}
+```
+
+## Angular
+
+Inject `JglThemeService`. `theme()` is a signal, and `setTheme` changes it:
+
+```ts
+import { Component, inject } from '@angular/core';
+import { JglButton, JglThemeService } from '@jagel/ui-angular';
+
+@Component({
+  selector: 'app-light-theme-button',
+  imports: [JglButton],
+  template: '<button jgl-button (click)="themes.setTheme(light)">Use the light theme</button>',
+})
+export class LightThemeButtonComponent {
+  protected readonly themes = inject(JglThemeService);
+  protected readonly light = 'jagel-light';
+}
+```
+
+Both remember the choice in the browser. A ready-made switch for each framework is in the Theme stories: <a href="./?path=/docs/react_components-theme--docs" target="_top">React</a> and <a href="./?path=/docs/angular_components-theme--docs" target="_top">Angular</a>.
+
+## What every theme guarantees
+
+Each theme is tested on every build:
+
+- Body, secondary and hint text has a contrast of at least 4.5:1 on the page, on cards and on raised surfaces.
+- Accent text (`--jgl-<role>-text`) reaches 4.5:1 on the page and on cards. The accents themselves reach 3:1 on the page, enough for borders and icons.
+- Headings never weigh more than 500.
+- No color is pure black or pure white.
+
+The full list is in the [theme standard](https://github.com/jagel/ai-design/blob/master/docs/theme-standard.md), and the values of each theme are on the <a href="./?path=/docs/foundations-color--docs" target="_top">Color</a> page.

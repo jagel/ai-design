@@ -1,0 +1,4 @@
+{
+  "$comment": "Contrast pairs that fail today and are waiting for a decision by jagel. Empty means every theme passes. The test fails if a pair fails that is not listed here, or a listed pair starts passing (then remove it).",
+  "failures": []
+}
