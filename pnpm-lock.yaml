@@ -286,9 +286,6 @@ importers:
       '@angular/animations':
         specifier: ^22.3.3
         version: 22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))
-      '@angular/cdk':
-        specifier: ^22.3.2
-        version: 22.3.2(8b2eda08e523b4723403d47be3eb5ee5)
       '@angular/cli':
         specifier: ^22.3.0
         version: 22.3.0(@types/node@26.6.12)(chokidar@6.0.0)
@@ -408,9 +405,6 @@ importers:
       '@angular/build':
         specifier: ^22.3.0
         version: 22.3.0(ed0321b4f0a809e9c66e43db39f4334c)
-      '@angular/cdk':
-        specifier: ^22.3.2
-        version: 22.3.2(8b2eda08e523b4723403d47be3eb5ee5)
       '@angular/cli':
         specifier: ^22.3.0
         version: 22.3.0(@types/node@26.6.12)(chokidar@6.0.0)
@@ -737,15 +731,6 @@ packages:
         optional: true
       vitest:
         optional: true
-
-  '@angular/cdk@22.3.2':
-    resolution: {integrity: sha512-lX0S2HLATGJh2zaIZm2eqCgD3/O16QnEs2Jz4AITLAgqTit5xjenqGAuLR+Me48QbPXf3FoDlvh2Hi8DBC37Zw==}
-    peerDependencies:
-      '@angular/common': ^22.0.0 || ^23.0.0
-      '@angular/core': ^22.0.0 || ^23.0.0
-      '@angular/forms': ^22.0.0 || ^23.0.0
-      '@angular/platform-browser': ^22.0.0 || ^23.0.0
-      rxjs: ^6.5.3 || ^7.4.0
 
   '@angular/cli@22.3.0':
     resolution: {integrity: sha512-3nKo+5JvcMTJTI472WGV66x+rAgU5pTdbjJYgGT8CWi+7QCwhu5DCqNP8aWpfW4PcJeaRVul+P9yyLZfynT/ag==}
@@ -7161,16 +7146,6 @@ snapshots:
       - tsx
       - vue-tsc
       - yaml
-
-  '@angular/cdk@22.3.2(8b2eda08e523b4723403d47be3eb5ee5)':
-    dependencies:
-      '@angular/common': 22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
-      '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4)
-      '@angular/forms': 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.3(@angular/animations@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4)))(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
-      '@angular/platform-browser': 22.3.3(@angular/animations@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4)))(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.16.4))
-      parse5: 8.1.1
-      rxjs: 7.8.2
-      tslib: 2.9.1
 
   '@angular/cli@22.3.0(@types/node@26.6.12)(chokidar@6.0.0)':
     dependencies:

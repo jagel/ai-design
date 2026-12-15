@@ -117,7 +117,7 @@ ai-design/
 
 ## Phase 5 — `@jagel/ui-angular`
 
-- Build: ng-packagr (Angular Package Format), standalone components, signals inputs, `@angular/core` and `@angular/cdk` as peer dependencies.
+- Build: ng-packagr (Angular Package Format), standalone components, signals inputs, `@angular/core` as a peer dependency. `@angular/cdk` becomes one too when the first component that uses it (Dropdown) arrives in 0.x.
 - Selectors `<jgl-button>`, `<jgl-text-line>`, `<jgl-dropdown>`… with the same names and options as the React props.
 - Form controls implement `ControlValueAccessor`, so they work with both reactive and template-driven forms.
 - Overlays, menus and focus trapping use the Angular CDK (`overlay`, `menu`, `a11y`).
