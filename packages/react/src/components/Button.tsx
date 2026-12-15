@@ -5,13 +5,13 @@ export type ButtonVariant = 'outline' | 'solid' | 'soft' | 'ghost';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Height 30 / 36 / 44px. Default `md`. */
-  size?: Size;
+  size?: Size | undefined;
   /** Palette role. Default `primary`. Use `error` only for destructive actions. */
-  color?: Role;
+  color?: Role | undefined;
   /** Visual weight. Default `outline`; use `solid` for at most one action per view. */
-  variant?: ButtonVariant;
+  variant?: ButtonVariant | undefined;
   /** Stretch to the container width. */
-  block?: boolean;
+  block?: boolean | undefined;
 }
 
 /** Renders `<button class="jgl-btn">`. Styles come from @jagel/ui-css. */

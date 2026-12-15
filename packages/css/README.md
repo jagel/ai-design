@@ -1,11 +1,13 @@
 # @jagel/ui-css
 
-The component styles of [Jagel-UI](https://github.com/jagel/ai-design) as plain CSS: `.jgl-*` classes that read only the `--jgl-*` variables from [`@jagel/ui-tokens`](../tokens/README.md). They work with plain HTML, React or Angular.
+The component styles of [Jagel-UI](https://github.com/jagel/ai-design) as plain CSS: `.jgl-*` classes that read only the `--jgl-*` variables from [`@jagel/ui-tokens`](https://www.npmjs.com/package/@jagel/ui-tokens). They work with plain HTML, React or Angular.
+
+[Documentation](https://jagel.github.io/ai-design/) · [Changelog](https://github.com/jagel/ai-design/releases)
 
 ## Install
 
 ```sh
-pnpm add @jagel/ui-css
+npm install @jagel/ui-css
 ```
 
 ## Use

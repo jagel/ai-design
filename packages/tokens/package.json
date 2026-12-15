@@ -2,6 +2,14 @@
   "name": "@jagel/ui-tokens",
   "version": "0.0.0",
   "description": "Jagel-UI design tokens (colors, type, spacing, radii, shadows) as CSS variables, SCSS and TypeScript",
+  "keywords": [
+    "jagel-ui",
+    "design-tokens",
+    "css-variables",
+    "scss"
+  ],
+  "homepage": "https://jagel.github.io/ai-design/",
+  "bugs": "https://github.com/jagel/ai-design/issues",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

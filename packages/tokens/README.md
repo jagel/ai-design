@@ -2,13 +2,15 @@
 
 The design tokens of [Jagel-UI](https://github.com/jagel/ai-design) (colors, spacing, radius, control heights, type, shadows and motion) as CSS variables, with SCSS and TypeScript access. Every variable starts with `--jgl-`.
 
+[Documentation](https://jagel.github.io/ai-design/) · [Changelog](https://github.com/jagel/ai-design/releases)
+
 ## Install
 
 ```sh
-pnpm add @jagel/ui-tokens
+npm install @jagel/ui-tokens
 ```
 
-npm works too.
+Using [`@jagel/ui-css`](https://www.npmjs.com/package/@jagel/ui-css)? It already includes these tokens, so you don't need to install them too.
 
 | Import path | What it is |
 |---|---|
@@ -87,8 +89,8 @@ Set `data-theme` on the `html` element. The themes are `jagel-dark` (the default
 
 ## More
 
-- [Token naming map](../../docs/tokens-naming.md): every token, its CSS variable and its value
-- [Theme standard](../../docs/theme-standard.md): the rules every theme must meet
+- [Token naming map](https://github.com/jagel/ai-design/blob/master/docs/tokens-naming.md): every token, its CSS variable and its value
+- [Theme standard](https://github.com/jagel/ai-design/blob/master/docs/theme-standard.md): the rules every theme must meet
 
 ## License
 

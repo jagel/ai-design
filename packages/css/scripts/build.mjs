@@ -38,5 +38,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(new URL('components/', dist), { recursive: true });
   const files = build();
   for (const [name, css] of Object.entries(files)) writeFileSync(new URL(name, dist), css);
+  // For TypeScript apps: without types, `import '@jagel/ui-css'` is an error (TS2882).
+  writeFileSync(new URL('index.d.ts', dist), 'export {};\n');
   console.log(`built dist/: ${Object.keys(files).join(', ')}`);
 }

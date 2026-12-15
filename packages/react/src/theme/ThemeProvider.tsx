@@ -10,11 +10,11 @@ export interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export interface ThemeProviderProps {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /** Used when nothing is stored. Default `jagel-dark`. */
-  defaultTheme?: Theme;
+  defaultTheme?: Theme | undefined;
   /** localStorage key for the user's choice. Pass `null` to not store it. Default `jgl-theme`. */
-  storageKey?: string | null;
+  storageKey?: string | null | undefined;
 }
 
 const isTheme = (v: unknown): v is Theme => typeof v === 'string' && (themes as readonly string[]).includes(v);

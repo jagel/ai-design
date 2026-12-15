@@ -7,15 +7,15 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   /** The action name. Set as both aria-label and data-tooltip. */
   label: string;
   /** Diameter 30 / 36 / 44px. Default `md`. Match neighbouring Buttons. */
-  size?: Size;
+  size?: Size | undefined;
   /** Palette role or 'neutral'. Default `neutral`. */
-  color?: 'neutral' | Role;
+  color?: 'neutral' | Role | undefined;
   /** Visual weight. Default `ghost`. */
-  variant?: IconButtonVariant;
+  variant?: IconButtonVariant | undefined;
   /** Tooltip placement. Default `top`. */
-  tooltipPlacement?: 'top' | 'bottom';
+  tooltipPlacement?: 'top' | 'bottom' | undefined;
   /** A count in the top-right corner. Hidden when 0. */
-  badge?: number;
+  badge?: number | undefined;
   /** One icon, e.g. `<Icon icon={PencilIcon} />`. No text. */
   children: ReactNode;
 }
