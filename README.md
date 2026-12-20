@@ -18,8 +18,7 @@ A standard UI kit for React and Angular projects. Jagel-UI provides one set of d
 | `ai/jagel-ui` | The AI guide: teaches coding assistants how to use the kit; shipped with the packages |
 | `design/` | The original design reference: the Jagel guideline page (and the Halo example page), the Nocturne design system they're based on, and their viewer runtime. Never edited |
 | `docs/` | The implementation plan, the [theme standard](docs/theme-standard.md) and other design documents |
-| `tools/` | Repo tooling, such as the local-model task runner |
-| `user-stories/` | Story drafts, reviewed before they become GitHub issues |
+| `tools/` | Repo tooling: the AI guide generator, the icon check and the release notes |
 
 ## Commands
 
@@ -64,10 +63,9 @@ Setup and examples are in each package's README and on the docs site, <https://j
 
 ## How work is done
 
-- **Stories:** drafted in `user-stories/`, then created as GitHub issues once accepted. See [user-stories/README.md](user-stories/README.md).
-- **Branches:** one per epic, `story/claude_qwen_<epic#>` from `feature/beta`, merged by pull request.
+- **Process:** stories, branches, reviews and report templates follow [jgl-code-guideline](https://github.com/jagel/jgl-code-guideline) (a private repo).
+- **Branches:** `story/<issue#>_<model>` from `development`, merged by pull request.
 - **Agents:** every coding agent follows [AGENTS.md](AGENTS.md).
-- **Local model:** routine tasks are delegated to qwen3-coder:30b through Aider with `tools/qwen-task.sh`. See [tools/aider/README.md](tools/aider/README.md).
 
 ## License
 
